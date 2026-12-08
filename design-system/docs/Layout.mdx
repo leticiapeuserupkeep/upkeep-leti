@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Text } from '../components/atoms/Text';
+
+<Meta title="Foundations/Layout" />
+
+export const SpaceBar = ({ token, value }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', padding: 'var(--space-2xs) 0' }}>
+    <code style={{ fontSize: 13, width: 130, flexShrink: 0 }}>{token}</code>
+    <div style={{
+      height: 'var(--size-sm)',
+      width: `var(${token})`,
+      backgroundColor: 'var(--color-surface-accent-soft-rest)',
+      borderRadius: 'var(--radius-2xs)',
+      minWidth: 'var(--space-2xs)',
+    }} />
+    <Text variant="body3" color="muted">{value}</Text>
+  </div>
+);
+
+export const SizeBlock = ({ token, value }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', padding: 'var(--space-2xs) 0' }}>
+    <code style={{ fontSize: 13, width: 110, flexShrink: 0 }}>{token}</code>
+    <div style={{
+      width: `var(${token})`,
+      height: `var(${token})`,
+      backgroundColor: 'var(--color-surface-accent-soft-rest)',
+      borderRadius: 'var(--radius-2xs)',
+    }} />
+    <Text variant="body3" color="muted">{value}</Text>
+  </div>
+);
+
+export const RadiusCard = ({ token, value }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-xs)' }}>
+    <div style={{
+      width: 'var(--space-ultra)',
+      height: 'var(--space-ultra)',
+      backgroundColor: 'var(--color-surface-accent-soft-rest)',
+      border: '1px solid var(--color-border-accent-soft-rest)',
+      borderRadius: `var(${token})`,
+    }} />
+    <code style={{ fontSize: 'var(--text-font-size-xs)' }}>{token.replace('--radius-', '')}</code>
+    <Text variant="body3" color="muted">{value}</Text>
+  </div>
+);
+
+# Layout
+
+Spacing, sizing, and border-radius tokens that control the geometry of every component.
+
+---
+
+## Spacing Scale
+
+Spacing values are derived from an **11-step scale**. Use `--space-*` tokens for margins, paddings, and gaps.
+
+<div style={{ padding: 'var(--space-md) 0' }}>
+  <SpaceBar token="--space-2xs" value="4px" />
+  <SpaceBar token="--space-xs" value="8px" />
+  <SpaceBar token="--space-sm" value="12px" />
+  <SpaceBar token="--space-md" value="16px" />
+  <SpaceBar token="--space-lg" value="20px" />
+  <SpaceBar token="--space-xl" value="24px" />
+  <SpaceBar token="--space-2xl" value="32px" />
+  <SpaceBar token="--space-3xl" value="40px" />
+  <SpaceBar token="--space-wide" value="60px" />
+  <SpaceBar token="--space-huge" value="72px" />
+  <SpaceBar token="--space-ultra" value="80px" />
+</div>
+
+---
+
+## Size Scale
+
+Use `--size-*` tokens for icon dimensions, component heights, and other fixed measurements.
+
+<div style={{ padding: 'var(--space-md) 0' }}>
+  <SizeBlock token="--size-2xs" value="12px" />
+  <SizeBlock token="--size-xs" value="16px" />
+  <SizeBlock token="--size-sm" value="20px" />
+  <SizeBlock token="--size-md" value="24px" />
+  <SizeBlock token="--size-lg" value="32px" />
+  <SizeBlock token="--size-xl" value="40px" />
+  <SizeBlock token="--size-2xl" value="48px" />
+  <SizeBlock token="--size-3xl" value="60px" />
+</div>
+
+---
+
+## Border Radius
+
+The library uses **9 different radius scales**: `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, and `full`.
+
+Use smaller radius (`2xs`-`xs`) for inputs and checkboxes, medium radius (`sm`-`md`) for cards and modals, and `full` for pills and avatars.
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xl)', padding: 'var(--space-md) 0' }}>
+  <RadiusCard token="--radius-2xs" value="4px" />
+  <RadiusCard token="--radius-xs" value="8px" />
+  <RadiusCard token="--radius-sm" value="12px" />
+  <RadiusCard token="--radius-md" value="16px" />
+  <RadiusCard token="--radius-lg" value="20px" />
+  <RadiusCard token="--radius-xl" value="32px" />
+  <RadiusCard token="--radius-2xl" value="40px" />
+  <RadiusCard token="--radius-3xl" value="60px" />
+  <RadiusCard token="--radius-full" value="9999px" />
+</div>

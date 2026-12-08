@@ -1,0 +1,22 @@
+/**
+ * Plain CSS (not styled-components): stylis can drop nested `::-ms-reveal`
+ * rules, which leaves Edge/Chromium’s native password eye visible next to ours.
+ */
+[data-password-field] input[type='password']::-ms-reveal,
+[data-password-field] input[type='password']::-ms-clear {
+  display: none !important;
+  width: 0;
+  height: 0;
+}
+
+[data-password-field] input[type='password']::-webkit-credentials-auto-fill-button,
+[data-password-field] input[type='password']::-webkit-contacts-auto-fill-button,
+[data-password-field] input[type='password']::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,98 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Text } from '../components/atoms/Text';
+import { StoryLink } from './components/StoryLink';
+
+<Meta title="Foundations/Typography" />
+
+export const TypeRow = ({ name, variant, size, lineHeight, weightName }) => (
+  <tr>
+    <td><Text variant={variant}>{name}</Text></td>
+    <td><code>{size}</code></td>
+    <td>{weightName}</td>
+    <td><code>{lineHeight}</code></td>
+  </tr>
+);
+
+# Typography
+
+This Figma file uses **Inter** as the base system font. The typographic system is based on a semantic scale - every token has a corresponding font-size, line-height, and font-weight value designed to be used in combination.
+
+---
+
+## Font Family
+
+```css
+--font-system: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+```
+
+The `--font-system` token is applied globally to `html`, `body`, and Radix Themes via the `--default-font-family` override.
+
+---
+
+## Font Weights
+
+<table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 'var(--space-md)' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Token</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Value</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style={{ padding: '6px 12px' }}><code>--font-weight-regular</code></td><td style={{ padding: '6px 12px' }}>400</td><td style={{ padding: '6px 12px', fontWeight: 400 }}>Regular</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>--font-weight-medium</code></td><td style={{ padding: '6px 12px' }}>500</td><td style={{ padding: '6px 12px', fontWeight: 500 }}>Medium</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>--font-weight-semibold</code></td><td style={{ padding: '6px 12px' }}>600</td><td style={{ padding: '6px 12px', fontWeight: 600 }}>Semi Bold</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>--font-weight-bold</code></td><td style={{ padding: '6px 12px' }}>700</td><td style={{ padding: '6px 12px', fontWeight: 700 }}>Bold</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>--font-weight-extrabold</code></td><td style={{ padding: '6px 12px' }}>800</td><td style={{ padding: '6px 12px', fontWeight: 800 }}>Extra Bold</td></tr>
+  </tbody>
+</table>
+
+---
+
+## Type Scale
+
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Variant</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Font Size</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Font Weight</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Line Height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <TypeRow name="Subtext" variant="subtext" size="--text-font-size-xs" lineHeight="--text-line-height-xs" weightName="Regular" />
+    <TypeRow name="Caption" variant="caption" size="--text-font-size-xs" lineHeight="--text-line-height-xs" weightName="Medium" />
+    <TypeRow name="Body xs" variant="bodyXs" size="--text-font-size-xs" lineHeight="--text-line-height-xs" weightName="Regular" />
+    <TypeRow name="Body sm" variant="bodySm" size="--text-font-size-sm" lineHeight="--text-line-height-sm" weightName="Regular" />
+    <TypeRow name="Body md" variant="bodyMd" size="--text-font-size-md" lineHeight="--text-line-height-md" weightName="Regular" />
+    <TypeRow name="Body Emphasis xs" variant="bodyEmphasisXs" size="--text-font-size-xs" lineHeight="--text-line-height-xs" weightName="Medium" />
+    <TypeRow name="Body Emphasis sm" variant="bodyEmphasisSm" size="--text-font-size-sm" lineHeight="--text-line-height-sm" weightName="Medium" />
+    <TypeRow name="Body Emphasis md" variant="bodyEmphasisMd" size="--text-font-size-md" lineHeight="--text-line-height-md" weightName="Medium" />
+    <TypeRow name="Label xs" variant="labelXs" size="--text-font-size-xs" lineHeight="--text-line-height-xs" weightName="Semi Bold" />
+    <TypeRow name="Label sm" variant="labelSm" size="--text-font-size-sm" lineHeight="--text-line-height-sm" weightName="Semi Bold" />
+    <TypeRow name="Label md" variant="labelMd" size="--text-font-size-md" lineHeight="--text-line-height-md" weightName="Semi Bold" />
+    <TypeRow name="Title lg" variant="titleLg" size="--text-font-size-lg" lineHeight="--text-line-height-lg" weightName="Bold" />
+    <TypeRow name="Title xl" variant="titleXl" size="--text-font-size-xl" lineHeight="--text-line-height-xl" weightName="Bold" />
+    <TypeRow name="Title 2xl" variant="title2xl" size="--text-font-size-2xl" lineHeight="--text-line-height-2xl" weightName="Bold" />
+    <TypeRow name="Heading 3xl" variant="heading3xl" size="--text-font-size-3xl" lineHeight="--text-line-height-3xl" weightName="Extra Bold" />
+    <TypeRow name="Heading huge" variant="headingHuge" size="--text-font-size-huge" lineHeight="--text-line-height-huge" weightName="Extra Bold" />
+  </tbody>
+</table>
+
+---
+
+## Text Component
+
+The design system ships a polymorphic `Text` component that maps each variant above to its correct tokens. Use the `variant` prop to select a step from the scale, and the `as` prop to override the rendered HTML element.
+
+```tsx
+import { Text } from 'design-system/components/atoms/Text';
+
+<Text variant="headingHuge">Page Title</Text>
+<Text variant="bodyMd" as="p">Paragraph text</Text>
+<Text variant="labelSm" color="accent">Accent label</Text>
+```
+
+See the <StoryLink path="/story/components-atoms-text--playground">Components / Atoms / Text</StoryLink> stories for a full interactive reference.

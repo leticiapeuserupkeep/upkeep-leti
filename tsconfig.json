@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "design-system/*": ["./design-system/*"]
     }
   },
   "include": [
@@ -30,5 +31,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "ds-migration-hub"]
+  "exclude": ["node_modules", "ds-migration-hub", "design-system/**/*.stories.tsx", "design-system/**/__tests__/**"]
 }

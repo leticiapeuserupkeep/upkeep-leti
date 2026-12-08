@@ -1,0 +1,31 @@
+/*
+ * Control size scale (DES-587).
+ *
+ * One height scale for every sized control: Button, IconButton, Badge, Chip,
+ * Dropdown, Select, Text field, Segmented control. The same size name always
+ * means the same height, so an `lg` Button, Chip, Dropdown and Badge in one
+ * header line up. Each component offers only the sizes that make sense for it
+ * and keeps its own text and icon sizes (e.g. Button lg text is 16px, Badge lg
+ * text is 14px) — only the height is shared.
+ *
+ * Semantic layer over the Figma-synced size tokens; never put raw pixel
+ * values here.
+ */
+:root {
+  --control-height-xs: var(--size-sm); /* 20px — dense tables */
+  --control-height-sm: var(--size-md); /* 24px — compact toolbars, filters */
+  --control-height-md: var(--size-lg); /* 32px — default */
+  --control-height-lg: var(--size-xl); /* 40px — headers, primary forms */
+  --control-height-xl: var(--size-2xl); /* 48px — primary CTAs, touch */
+
+  /*
+   * Field rings: a soft glow outside the border (x 0, y 0, blur 0,
+   * spread 3px, 12%). Accent for focus, red for error (same while focused).
+   * Use with the matching border color.
+   */
+  --control-ring-focus: 0 0 0 3px
+    color-mix(in srgb, var(--color-surface-accent-strong-rest) 12%, transparent);
+  --control-ring-error: 0 0 0 3px
+    color-mix(in srgb, var(--color-surface-error-strong-rest) 12%, transparent);
+  --control-ring-error-focus: var(--control-ring-error);
+}

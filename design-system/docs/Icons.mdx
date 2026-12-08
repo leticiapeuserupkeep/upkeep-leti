@@ -1,0 +1,284 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Text } from '../components/atoms/Text';
+import {
+  IconHome,
+  IconClock,
+  IconStar,
+  IconUser,
+  IconBell,
+  IconBookmark,
+  IconHeart,
+  IconShield,
+  IconLightning,
+  IconSparkle,
+  IconPlusSmall,
+  IconCheckmark2Small,
+  IconCrossSmall,
+  IconPencil,
+  IconLock,
+  IconPin,
+  IconTag,
+  IconRuler,
+  IconCircle,
+  IconDiamond,
+} from '@central-icons-react/round-outlined-radius-2-stroke-1.5';
+import {
+  IconStar as IconStarFilled,
+  IconHeart as IconHeartFilled,
+  IconBell as IconBellFilled,
+  IconBookmark as IconBookmarkFilled,
+  IconShield as IconShieldFilled,
+  IconLightning as IconLightningFilled,
+  IconSparkle as IconSparkleFilled,
+  IconCheckmark2Small as IconCheckmark2SmallFilled,
+} from '@central-icons-react/round-filled-radius-2-stroke-1.5';
+
+<Meta title="Foundations/Icons" />
+
+export const IconCell = ({ icon: Icon, label, size = 24, color }) => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 'var(--space-xs)',
+    padding: 'var(--space-md)',
+    borderRadius: 'var(--radius-xs)',
+    border: '1px solid var(--color-border-neutral-base)',
+    minWidth: 'var(--space-ultra)',
+  }}>
+    <Icon size={size} style={{ color: color || 'var(--color-icon-default)' }} />
+    <Text variant="subtext" color="muted" style={{ textAlign: 'center' }}>{label}</Text>
+  </div>
+);
+
+export const SizeDemo = ({ icon: Icon, size, label }) => {
+  const padding = 12;
+  const boxSize = size + padding * 2;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-xs)' }}>
+      <div style={{
+        width: boxSize,
+        height: boxSize,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 'var(--radius-xs)',
+        backgroundColor: 'var(--color-surface-neutral-soft-rest)',
+      }}>
+        <Icon size={size} style={{ color: 'var(--color-icon-default)' }} />
+      </div>
+      <Text variant="label3">{size}px</Text>
+      <Text variant="subtext" color="muted">{label}</Text>
+    </div>
+  );
+};
+
+export const VariantPair = ({ outlined: Outlined, filled: Filled, label }) => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 'var(--space-xs)',
+    padding: 'var(--space-md)',
+    borderRadius: 'var(--radius-xs)',
+    border: '1px solid var(--color-border-neutral-base)',
+    minWidth: 120,
+  }}>
+    <div style={{ display: 'flex', gap: 'var(--space-md)', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-2xs)' }}>
+        <Outlined size={24} style={{ color: 'var(--color-icon-default)' }} />
+        <Text variant="subtext" color="soft">outlined</Text>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-2xs)' }}>
+        <Filled size={24} style={{ color: 'var(--color-icon-accent)' }} />
+        <Text variant="subtext" color="soft">filled</Text>
+      </div>
+    </div>
+    <Text variant="body3" color="muted">{label}</Text>
+  </div>
+);
+
+# Icons
+
+The UpKeep design system uses the **Central Icon System**, a licensed icon set optimized for flexibility and consistency across the product. Central offers over 1,300 symbols with 30 variants per symbol (filled, outlined, rounded, sharp, etc.), allowing us to adapt icons to match different UI contexts and visual styles.
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', padding: 'var(--space-lg) 0' }}>
+  <IconCell icon={IconHome} label="Home" />
+  <IconCell icon={IconClock} label="Clock" />
+  <IconCell icon={IconStar} label="Star" />
+  <IconCell icon={IconUser} label="User" />
+  <IconCell icon={IconBell} label="Bell" />
+  <IconCell icon={IconHeart} label="Heart" />
+  <IconCell icon={IconShield} label="Shield" />
+  <IconCell icon={IconLightning} label="Lightning" />
+  <IconCell icon={IconSparkle} label="Sparkle" />
+  <IconCell icon={IconPencil} label="Pencil" />
+  <IconCell icon={IconBookmark} label="Bookmark" />
+  <IconCell icon={IconLock} label="Lock" />
+  <IconCell icon={IconPin} label="Pin" />
+  <IconCell icon={IconTag} label="Tag" />
+  <IconCell icon={IconPlusSmall} label="Plus" />
+  <IconCell icon={IconCheckmark2Small} label="Check" />
+  <IconCell icon={IconCrossSmall} label="Close" />
+  <IconCell icon={IconRuler} label="Ruler" />
+  <IconCell icon={IconCircle} label="Circle" />
+  <IconCell icon={IconDiamond} label="Diamond" />
+</div>
+
+> Figma reference: <a href="https://www.figma.com/design/5JtLxTEzJmRYyB1Hj2RJKE/UpKeep-%E2%80%A2-Web-Kit?node-id=1-5126&m=dev" target="_blank" rel="noopener noreferrer">UpKeep Web Kit - Icons</a>
+>
+> Central Icon System: <a href="https://iconists.co/central" target="_blank" rel="noopener noreferrer">iconists.co/central</a>
+
+---
+
+## Why Central?
+
+- **Scalable coverage** - 40,000+ icon variants cover complex CMMS concepts (work orders, assets, vendors, parts, EHS).
+- **Adaptable variants** - corner radius and stroke weight can flex to match the design language (e.g., rounded for mobile, sharp for data-heavy tables).
+- **Cross-platform support** - available for Figma, React, and as a plugin across the design/dev stack.
+
+---
+
+## Outlined vs. Filled
+
+Every icon ships in both an **outlined** and **filled** variant. Use outlined as the default and filled for active or selected states.
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', padding: 'var(--space-md) 0' }}>
+  <VariantPair outlined={IconStar} filled={IconStarFilled} label="Star" />
+  <VariantPair outlined={IconHeart} filled={IconHeartFilled} label="Heart" />
+  <VariantPair outlined={IconBell} filled={IconBellFilled} label="Bell" />
+  <VariantPair outlined={IconBookmark} filled={IconBookmarkFilled} label="Bookmark" />
+  <VariantPair outlined={IconShield} filled={IconShieldFilled} label="Shield" />
+  <VariantPair outlined={IconLightning} filled={IconLightningFilled} label="Lightning" />
+  <VariantPair outlined={IconSparkle} filled={IconSparkleFilled} label="Sparkle" />
+</div>
+
+---
+
+## Standard Sizes
+
+<div style={{ display: 'flex', gap: 'var(--space-2xl)', padding: 'var(--space-md) 0', alignItems: 'flex-end' }}>
+  <SizeDemo icon={IconStar} size={16} label="Small" />
+  <SizeDemo icon={IconStar} size={20} label="Medium" />
+  <SizeDemo icon={IconStar} size={24} label="Large" />
+</div>
+
+- **16px** — Compact UI: table cells, badges, inline labels
+- **20px** — Default: buttons, inputs, navigation items
+- **24px** — Prominent: page headers, empty states, cards
+
+Always align to a square bounding box to ensure consistency in tables and buttons.
+
+---
+
+## Best Practices
+
+### 1. Default Style
+
+- Use **outline icons**, medium stroke (1.5-2px) as the system default.
+- Keep **filled/solid icons** for emphasis (e.g., status, alerts, destructive actions).
+
+### 2. Icon + Text
+
+- Maintain **8px spacing** between icon and label.
+- Leading icon = primary usage (e.g., "Save").
+- Trailing icon = directional/secondary (e.g., "Next").
+
+<div style={{
+  display: 'flex',
+  gap: 'var(--space-xl)',
+  padding: 'var(--space-md) 0',
+}}>
+  <div style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 'var(--space-xs)',
+    padding: '2px var(--space-xs)',
+    borderRadius: 'var(--radius-full)',
+    backgroundColor: 'var(--color-surface-accent-soft-rest)',
+  }}>
+    <IconPlusSmall size={16} style={{ color: 'var(--color-icon-accent)' }} />
+    <Text variant="bodyEmphasis3" color="accent">Add</Text>
+  </div>
+  <div style={{
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 'var(--space-xs)',
+    padding: '2px var(--space-xs)',
+    borderRadius: 'var(--radius-full)',
+    backgroundColor: 'var(--color-surface-success-soft-rest)',
+  }}>
+    <IconCheckmark2SmallFilled size={16} style={{ color: 'var(--color-icon-success)' }} />
+    <Text variant="bodyEmphasis3" color="success">Done</Text>
+  </div>
+</div>
+
+### 3. Accessibility
+
+- Every icon must have an accessible label when used without text.
+- Avoid using color alone for meaning — pair with shape or text.
+
+### 4. Consistency Rules
+
+- Use the **same variant family** (e.g., outline vs. filled) within a single flow.
+- Don't mix rounded and sharp icon sets in the same screen.
+
+---
+
+## Available Packages
+
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Package</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Style</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Use case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style={{ padding: '6px 12px' }}><code>round-outlined-radius-2-stroke-1.5</code></td><td style={{ padding: '6px 12px' }}>Outlined, rounded</td><td style={{ padding: '6px 12px' }}>Default for most UI</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>round-filled-radius-2-stroke-1.5</code></td><td style={{ padding: '6px 12px' }}>Filled, rounded</td><td style={{ padding: '6px 12px' }}>Active/selected states, emphasis</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>round-outlined-radius-1-stroke-1.5</code></td><td style={{ padding: '6px 12px' }}>Outlined, sharper</td><td style={{ padding: '6px 12px' }}>Data-dense contexts</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>round-filled-radius-1-stroke-1.5</code></td><td style={{ padding: '6px 12px' }}>Filled, sharper</td><td style={{ padding: '6px 12px' }}>Active states in sharp contexts</td></tr>
+  </tbody>
+</table>
+
+### Usage
+
+```tsx
+// Outlined (default for most UI elements)
+import { IconClock, IconPlusSmall } from '@central-icons-react/round-outlined-radius-2-stroke-1.5';
+
+// Filled (for active/selected states)
+import { IconClock, IconPlusSmall } from '@central-icons-react/round-filled-radius-2-stroke-1.5';
+
+<IconClock size={20} />
+<IconPlusSmall size={16} />
+```
+
+---
+
+## Do / Don't
+
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', width: 60, borderBottom: '2px solid var(--color-border-neutral-base)' }}></th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Guidance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style={{ padding: '6px 12px', color: 'var(--color-text-success)' }}>Do</td><td style={{ padding: '6px 12px' }}>Use a filled red trash icon for "Delete"</td></tr>
+    <tr><td style={{ padding: '6px 12px', color: 'var(--color-text-success)' }}>Do</td><td style={{ padding: '6px 12px' }}>Use outlined icons in filter menus and tables</td></tr>
+    <tr><td style={{ padding: '6px 12px', color: 'var(--color-text-error)' }}>Don't</td><td style={{ padding: '6px 12px' }}>Mix rounded and sharp icon sets in the same view</td></tr>
+    <tr><td style={{ padding: '6px 12px', color: 'var(--color-text-error)' }}>Don't</td><td style={{ padding: '6px 12px' }}>Use multiple different icon sizes side by side in a toolbar</td></tr>
+  </tbody>
+</table>
+
+---
+
+## Tips for Usage
+
+- Use the React package for implementation — tokens map stroke/size automatically.
+- For **status and priority icons** (flags, alerts, badges), default to the filled variant to reinforce visibility.
+- Avoid overloading UIs with too many icons — use sparingly to guide, not decorate.

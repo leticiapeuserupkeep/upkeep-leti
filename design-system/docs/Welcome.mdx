@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { StoryLink } from './components/StoryLink';
+
+<Meta title="Welcome" />
+
+# UpKeep Design System
+
+The UpKeep Design System provides a shared vocabulary of **tokens**, **components**, and **guidelines** for building consistent, accessible interfaces across the UpKeep web platform.
+
+It is built on top of <a href="https://www.radix-ui.com/themes" target="_blank" rel="noopener noreferrer">Radix UI Themes</a> with **Indigo** as the primary accent color and **Slate** as the neutral scale.
+
+---
+
+## Figma Source of Truth
+
+All components and tokens originate from the <a href="https://www.figma.com/design/5JtLxTEzJmRYyB1Hj2RJKE/UpKeep-%E2%80%A2-Web-Kit?node-id=14-2&m=dev" target="_blank" rel="noopener noreferrer">UpKeep Web Kit</a> in Figma. Every new component should be designed in Figma first and then implemented in code following the specifications, token mappings, and interaction patterns defined there. This ensures visual consistency between design and production.
+
+---
+
+## Foundations
+
+Design tokens are the atomic values that drive every visual decision - color, spacing, typography, radius, and sizing. They are defined as CSS custom properties in `src/design-system/styles/` and synced 1-to-1 from Figma.
+
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Foundation</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>What it covers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style={{ padding: '6px 12px' }}><StoryLink path="/docs/foundations-colors--docs">Colors</StoryLink></td><td style={{ padding: '6px 12px' }}>Semantic color tokens for surfaces, borders, text, and icons</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><StoryLink path="/docs/foundations-typography--docs">Typography</StoryLink></td><td style={{ padding: '6px 12px' }}>Font family, weights, and the full type-scale (17 variants)</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><StoryLink path="/docs/foundations-layout--docs">Layout</StoryLink></td><td style={{ padding: '6px 12px' }}>Spacing, sizing, and border-radius scales</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><StoryLink path="/docs/foundations-icons--docs">Icons</StoryLink></td><td style={{ padding: '6px 12px' }}>Central Icon System packages, sizes, and best practices</td></tr>
+  </tbody>
+</table>
+
+---
+
+## Getting Started
+
+All foundation tokens are loaded globally. For React components, use the design-system `Text` atom for all typography:
+
+```tsx
+import { Text } from 'design-system/components/atoms/Text';
+
+<Text variant="headingHuge">Page Title</Text>
+<Text variant="bodyMd" color="subtle">Supporting copy</Text>
+```
+
+---
+
+## Token Files
+
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>File</th>
+      <th style={{ textAlign: 'left', padding: 'var(--space-xs) var(--space-sm)', borderBottom: '2px solid var(--color-border-neutral-base)' }}>Tokens</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style={{ padding: '6px 12px' }}><code>{'color-tokens.css'}</code></td><td style={{ padding: '6px 12px' }}><code>{'--color-*'}</code>{' (surface, border, text, icon, overlay)'}</td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>{'text-tokens.css'}</code></td><td style={{ padding: '6px 12px' }}><code>{'--font-*'}</code>{', '}<code>{'--text-font-size-*'}</code>{', '}<code>{'--text-line-height-*'}</code></td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>{'space-tokens.css'}</code></td><td style={{ padding: '6px 12px' }}><code>{'--space-*'}</code></td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>{'size-tokens.css'}</code></td><td style={{ padding: '6px 12px' }}><code>{'--size-*'}</code></td></tr>
+    <tr><td style={{ padding: '6px 12px' }}><code>{'radius-tokens.css'}</code></td><td style={{ padding: '6px 12px' }}><code>{'--radius-*'}</code></td></tr>
+  </tbody>
+</table>
