@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm --prefix ds-migration-hub run build:embed --silent || echo \"DS Migration Hub not built: run npm install in ds-migration-hub\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

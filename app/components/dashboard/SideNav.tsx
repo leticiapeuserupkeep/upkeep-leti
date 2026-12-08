@@ -19,6 +19,7 @@ import {
   BarChart3, Gauge,
   Car, ClipboardCheck, FileClock, AlertTriangle,
   Package, ScrollText, Building2,
+  Palette,
   ChevronDown,
   Bell, Check, ChevronUp, Smartphone, LayoutGrid, CircleHelp, MessagesSquare, CreditCard, Settings, Sparkles,
 } from 'lucide-react'
@@ -34,6 +35,8 @@ interface NavItem {
   /** Paid feature, open during the trial — shown with a PRO badge. */
   plan?: PlanId
   onClick?: () => void
+  /** Static page outside the Next.js app: opened in a new tab with a plain anchor. */
+  external?: boolean
 }
 
 interface SideNavProps {
@@ -49,6 +52,8 @@ interface NavSection {
   plan?: PlanId
   items: NavItem[]
 }
+
+const DS_HUB_HREF = '/ds-hub/index.html'
 
 const sections: NavSection[] = [
   {
@@ -108,6 +113,13 @@ const sections: NavSection[] = [
       { label: 'Parts & Inventory', icon: Package, href: '/parts' },
       { label: 'Purchase Orders', icon: ScrollText },
       { label: 'Vendors & Customers', icon: Building2 },
+    ],
+  },
+  {
+    // Internal tool: the DS Migration Hub, built from /ds-migration-hub into /public/ds-hub by `npm run dev`.
+    title: 'DESIGN SYSTEM',
+    items: [
+      { label: 'Migration Hub', icon: Palette, href: DS_HUB_HREF, external: true },
     ],
   },
   {
@@ -238,6 +250,9 @@ function CollapsedIcon({ item, active, label }: { item: NavItem; active: boolean
     </Tooltip>
   )
 
+  if (item.href && item.external) {
+    return <a href={item.href} target="_blank" rel="noopener">{inner}</a>
+  }
   if (item.href) {
     return <Link href={item.href}>{inner}</Link>
   }
@@ -269,6 +284,9 @@ function NavRow({ item, active, collapsed }: { item: NavItem; active: boolean; c
       {item.dot && <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-9)] shrink-0" />}
     </>
   )
+  if (item.href && item.external) {
+    return <a href={item.href} target="_blank" rel="noopener" className={classes}>{inner}</a>
+  }
   return item.href
     ? <Link href={item.href} className={classes}>{inner}</Link>
     : <button type="button" className={classes}>{inner}</button>

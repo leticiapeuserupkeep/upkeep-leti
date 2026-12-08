@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:embed": "vite build --outDir ../public/ds-hub --emptyOutDir",
     "preview": "vite preview",
     "audit": "node engine/run.cjs",
     "sync-tokens": "node engine/sync-tokens.cjs"
