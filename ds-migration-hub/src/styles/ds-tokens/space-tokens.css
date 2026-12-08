@@ -1,0 +1,15 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-2xs-plus: 6px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-wide: 60px;
+  --space-huge: 72px;
+  --space-ultra: 80px;
+}

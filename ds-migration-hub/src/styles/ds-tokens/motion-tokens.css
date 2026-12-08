@@ -1,0 +1,40 @@
+/*
+ * Motion tokens (DES-587).
+ *
+ * Every change of state, position or visibility animates, softly:
+ * - state (hover, checked, colors): fast
+ * - small things appearing (menus, popovers, tooltips, a check mark): base
+ * - big things appearing (dialogs, drawers): slow
+ * Enter with `ease-out` (fast start, gentle stop), leave with `ease-in` and
+ * a shorter duration, move or resize with `ease-standard`.
+ *
+ * Only animate opacity, transform, colors, box-shadow (never width, height,
+ * top or left). Under prefers-reduced-motion every duration becomes 0, so
+ * components need no extra media query when they use these tokens.
+ */
+:root {
+  --motion-duration-instant: 0ms;
+  --motion-duration-fast: 120ms; /* hover, color, checked */
+  --motion-duration-base: 180ms; /* menus, popovers, tooltips, toggles */
+  --motion-duration-slow: 240ms; /* dialogs, drawers, toasts */
+
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1); /* move, resize, toggle */
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1); /* enter */
+  --motion-ease-in: cubic-bezier(0.4, 0, 1, 1); /* leave */
+
+  /* Distances for enter/leave: small slide plus a hint of scale. */
+  --motion-distance-sm: 4px; /* menus slide out of their trigger */
+  --motion-distance-md: 8px; /* dialogs rise into place */
+  --motion-scale-enter: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-distance-sm: 0px;
+    --motion-distance-md: 0px;
+    --motion-scale-enter: 1;
+  }
+}

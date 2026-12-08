@@ -1,0 +1,53 @@
+:root {
+  /* Font family */
+  --font-system: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Font sizes */
+  --text-font-size-xxs: 11px;
+  --text-font-size-xs: 12px;
+  --text-font-size-sm: 14px;
+  --text-font-size-md: 16px;
+  --text-font-size-lg: 18px;
+  --text-font-size-xl: 20px;
+  --text-font-size-2xl: 24px;
+  --text-font-size-3xl: 28px;
+  --text-font-size-huge: 40px;
+
+  /* Line heights */
+  --text-line-height-xxs: 16px;
+  --text-line-height-xs: 16px;
+  --text-line-height-sm: 20px;
+  --text-line-height-md: 24px;
+  --text-line-height-lg: 28px;
+  --text-line-height-xl: 28px;
+  --text-line-height-2xl: 32px;
+  --text-line-height-3xl: 36px;
+  --text-line-height-huge: 48px;
+}
+
+.radix-themes {
+  --default-font-family: var(--font-system);
+  /* Radix Themes defaults menu items to the arrow cursor; every dropdown in the
+     app should show the pointer, like the design-system Dropdown does. */
+  --cursor-menu-item: pointer;
+}
+
+html,
+body {
+  font-family: var(--font-system, 'Inter', system-ui, sans-serif);
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}

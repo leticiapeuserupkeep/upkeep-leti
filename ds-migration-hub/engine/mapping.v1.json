@@ -1,0 +1,468 @@
+{
+ "version": "1.1",
+ "generatedFrom": {
+  "repo": "upkeepapp/web-app",
+  "productRef": "main@ee248e1",
+  "dsRef": "DES-587@74c88d2",
+  "date": "2026-12-04"
+ },
+ "notes": "Ordered rules, first match wins. layer + name are regexes on the probe's import-resolved components. All rows are 'inferred' until props are compared and Design + Engineering review them.",
+ "rules": [
+  {
+   "id": "radix-layout",
+   "layer": "radix-themes",
+   "name": "^(Flex|Box|Grid|Container|Section|Inset)$",
+   "ds": "—",
+   "action": "exclude",
+   "why": "Layout primitive. Radix Themes is the documented fallback when the DS has no equivalent; not counted in adoption."
+  },
+  {
+   "id": "radix-scroll",
+   "layer": "radix-themes",
+   "name": "^(ScrollArea|VisuallyHidden|Portal|Theme)$",
+   "ds": "—",
+   "action": "exclude",
+   "why": "Utility primitive with no visual design surface."
+  },
+  {
+   "id": "text",
+   "layer": ".*",
+   "name": "^(Text|Heading|TextContent|FormText|CellBaseText|StyledLabel|Label)$",
+   "ds": "Text",
+   "action": "replace",
+   "why": "Typography. DS Text covers size, weight and color tokens."
+  },
+  {
+   "id": "universal-message",
+   "layer": "atomic",
+   "name": "^UniversalMessage$",
+   "ds": "Text + TruncationTooltip",
+   "action": "adapt",
+   "why": "It is text, not a message: i18n key lookup (value + config), hover-on-truncate and link props. Needs an i18n-aware wrapper over DS Text."
+  },
+  {
+   "id": "link",
+   "layer": ".*",
+   "name": "^(Link|Anchor)$",
+   "ds": "Link",
+   "action": "replace",
+   "why": "DS Link atom exists on DES-587."
+  },
+  {
+   "id": "button",
+   "layer": ".*",
+   "name": "^(Button|CoreButton|ButtonOutline|ButtonCircle|ActionButton)$",
+   "ds": "Button",
+   "action": "replace",
+   "why": "Same role. Central adapter candidate: point legacy Button exports at DS Button."
+  },
+  {
+   "id": "icon-button",
+   "layer": ".*",
+   "name": "^IconButton$",
+   "ds": "IconButton",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "icon",
+   "layer": "atomic",
+   "name": "^Icon$",
+   "ds": "@central-icons-react (DS icon set)",
+   "action": "adapt",
+   "why": "Legacy SVG map with size, fill, spin and tooltip props. Needs an icon-name map to the DS icon set."
+  },
+  {
+   "id": "badge",
+   "layer": ".*",
+   "name": "^(Badge|NumberBadge|PriorityBadge|StatusLabel|WorkOrderStatusBadge)$",
+   "ds": "Badge / StatusBadge",
+   "action": "replace",
+   "why": "Same role. Status variants go to StatusBadge."
+  },
+  {
+   "id": "chip",
+   "layer": ".*",
+   "name": "^(Chip|Tag|TagPill)$",
+   "ds": "Chip",
+   "action": "replace",
+   "why": "Same role. README says Chip is not piloted yet (~15 local chips)."
+  },
+  {
+   "id": "avatar",
+   "layer": ".*",
+   "name": "^(Avatar|AvatarGroup|AssigneeGroup)$",
+   "ds": "Avatar",
+   "action": "replace",
+   "why": "Same role; group variant to confirm."
+  },
+  {
+   "id": "divider",
+   "layer": ".*",
+   "name": "^(Separator|Divider|Hr)$",
+   "ds": "Divider",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "tooltip",
+   "layer": ".*",
+   "name": "^(Tooltip|InfoTooltip|TruncatedTooltip|HoverCard)$",
+   "ds": "Tooltip / TruncationTooltip",
+   "action": "replace",
+   "why": "Same role. HoverCard with rich content goes to Popover instead (review)."
+  },
+  {
+   "id": "loader",
+   "layer": ".*",
+   "name": "^(Loader|Spinner|SpinnerLoader|GearLoader|LayoutLoader|PageLoader|TableRowLoader)$",
+   "ds": "Spinner",
+   "action": "replace",
+   "why": "Spinner type maps directly. 'gears' and 'button' loader types need a decision."
+  },
+  {
+   "id": "skeleton",
+   "layer": ".*",
+   "name": "^(Skeleton|LoadingSkeleton)$",
+   "ds": "Skeleton",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "progress",
+   "layer": ".*",
+   "name": "^Progress$",
+   "ds": "Progress",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "checkbox",
+   "layer": ".*",
+   "name": "^(Checkbox|FormCheckbox)$",
+   "ds": "Checkbox",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "radio",
+   "layer": ".*",
+   "name": "^(RadioGroup|RadioButton|FormRadio|Radio)$",
+   "ds": "Radio",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "switch",
+   "layer": ".*",
+   "name": "^(Switch|Toggle)$",
+   "ds": "Toggle",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "toggle-row",
+   "layer": ".*",
+   "name": "^ToggleRow$",
+   "ds": "Toggle + ChoiceRow",
+   "action": "adapt",
+   "why": "Composition of DS pieces."
+  },
+  {
+   "id": "input",
+   "layer": ".*",
+   "name": "^(Input|TextField|FormInput|Inputs)$",
+   "ds": "Input",
+   "action": "replace",
+   "why": "Same role. Radix TextField.Slot patterns to check."
+  },
+  {
+   "id": "input-special",
+   "layer": ".*",
+   "name": "^(NumberInput|CurrencyInput|BarcodeInput)$",
+   "ds": "Input",
+   "action": "adapt",
+   "why": "DS Input has no number, currency or barcode variant yet. Missing variant."
+  },
+  {
+   "id": "textarea",
+   "layer": ".*",
+   "name": "^(TextArea|FormTextArea)$",
+   "ds": "TextArea",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "rich-text",
+   "layer": ".*",
+   "name": "^(EmphasisEditor|RichText.*)$",
+   "ds": "RichTextArea",
+   "action": "adapt",
+   "why": "Different editor engine (DS uses tiptap)."
+  },
+  {
+   "id": "form-field",
+   "layer": ".*",
+   "name": "^(FormField|FormGroup|ErrorMessage|RequiredAsterisk)$",
+   "ds": "Field / FormField",
+   "action": "replace",
+   "why": "Label, hint, error and required marker live in DS Field."
+  },
+  {
+   "id": "search",
+   "layer": ".*",
+   "name": "^(SearchBar|SearchTextbox|SearchInput)$",
+   "ds": "SearchField",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "select",
+   "layer": ".*",
+   "name": "^(Select|SelectDropdown|DropdownSelect|SortOrderSelect)$",
+   "ds": "Select",
+   "action": "replace",
+   "why": "Single choice from a static list."
+  },
+  {
+   "id": "date",
+   "layer": ".*",
+   "name": "^(DatePicker|DateTimePicker|DateRangePicker)$",
+   "ds": "DatePicker",
+   "action": "replace",
+   "why": "Range and time variants to confirm."
+  },
+  {
+   "id": "time",
+   "layer": ".*",
+   "name": "^(TimePicker|TimeRangePicker)$",
+   "ds": "TimePicker",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "entity-picker",
+   "layer": "atomic|legacy-shared|core",
+   "name": "^(?!Dropdown$|DropdownMenu$|DropdownSelect$|ActionDropdown$)(.+Dropdown|.*Picker.*|.+Select(ion)?Modal|MultiSelect(Dropdown)?|Select(User|Asset|Location|Part|Team|Vendor|Customer)s?|DataSelection.*)$",
+   "ds": "Combobox",
+   "action": "adapt",
+   "why": "Entity pickers (users, teams, locations, assets, parts) need async search per entity. Hierarchy pickers need a DS hierarchy variant (create)."
+  },
+  {
+   "id": "segmented",
+   "layer": ".*",
+   "name": "^SegmentedControl$",
+   "ds": "SegmentedControl",
+   "action": "replace",
+   "why": "Same role; not piloted."
+  },
+  {
+   "id": "tabs",
+   "layer": ".*",
+   "name": "^(Tabs|TabRow|Tab|TabNav)$",
+   "ds": "Tabs",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "menu",
+   "layer": ".*",
+   "name": "^(DropdownMenu|ContextMenu|ListItemMenu|NestedMenu|Menu|MenuList|MenuListButton|ActionDropdown)$",
+   "ds": "Dropdown",
+   "action": "replace",
+   "why": "Action menus. Nested menus to confirm."
+  },
+  {
+   "id": "atomic-dropdown",
+   "layer": "atomic",
+   "name": "^Dropdown$",
+   "ds": "Dropdown / Select",
+   "action": "review",
+   "why": "@atomic Dropdown is used both as a menu and as a picker. Split per usage."
+  },
+  {
+   "id": "popover",
+   "layer": ".*",
+   "name": "^(Popover|ImagePopover|PopupButton|Popup)$",
+   "ds": "Popover",
+   "action": "adapt",
+   "why": "DS Popover not piloted (~96 scene files)."
+  },
+  {
+   "id": "dialog",
+   "layer": ".*",
+   "name": "^(Dialog|Modal|ModalHeader|ModalBody|ModalFooter|ListModal|UniversalModal)$",
+   "ds": "Dialog",
+   "action": "adapt",
+   "why": "Compound APIs differ (header, body, footer slots). Dialog missing from the README inventory."
+  },
+  {
+   "id": "confirm",
+   "layer": ".*",
+   "name": "^(AlertDialog|DeleteModal|DiscardFormModal|AlertModal|ConfirmModal)$",
+   "ds": "ConfirmDialog",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "toast",
+   "layer": ".*",
+   "name": "^(Toast|Snackbar)$",
+   "ds": "Toast",
+   "action": "replace",
+   "why": "useToasts().addToast already renders the DS Toast; no screen change needed."
+  },
+  {
+   "id": "banner",
+   "layer": ".*",
+   "name": "^(BannerMessage|AlertBar|PaywallBanner)$",
+   "ds": "Banner",
+   "action": "replace",
+   "why": "DS Banner added on DES-587 (Dec 2026)."
+  },
+  {
+   "id": "callout",
+   "layer": ".*",
+   "name": "^(Callout|SectionMessage)$",
+   "ds": "Callout",
+   "action": "replace",
+   "why": "DS Callout added on DES-587 (Dec 2026)."
+  },
+  {
+   "id": "alert",
+   "layer": ".*",
+   "name": "^(Warning)$",
+   "ds": "Alert",
+   "action": "replace",
+   "why": "Inline feedback. PaywallBanner content stays product-owned."
+  },
+  {
+   "id": "empty",
+   "layer": ".*",
+   "name": "^(EmptyState|NoResults)$",
+   "ds": "EmptyState",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "page-header",
+   "layer": ".*",
+   "name": "^(PageHeader|ControlBar)$",
+   "ds": "PageHeader",
+   "action": "replace",
+   "why": "Same role."
+  },
+  {
+   "id": "filter-bar",
+   "layer": ".*",
+   "name": "^FilterBar$",
+   "ds": "FilterBar",
+   "action": "adapt",
+   "why": "@atomic FilterBar is ~4.5k lines; DS FilterBar is visual only. Logic stays in screens."
+  },
+  {
+   "id": "filter-builder",
+   "layer": ".*",
+   "name": "^(FilterBuilder|FilterData.*)$",
+   "ds": "—",
+   "action": "create",
+   "why": "No DS filter builder.",
+   "gap": "Filter builder"
+  },
+  {
+   "id": "table",
+   "layer": ".*",
+   "name": "^(Table|TableCell|TableResizer|CellCopier|BodyRow|DataList)$",
+   "ds": "DataTable",
+   "action": "adapt",
+   "why": "DataTable piloted only in Fleet warranties. Radix Table.* parts count here."
+  },
+  {
+   "id": "card",
+   "layer": ".*",
+   "name": "^(Card|CardContent|CardHeader|CardFooter|CollapsibleCard|CollapsibleTile|DetailTile|SidebarSection|SidebarError)$",
+   "ds": "—",
+   "action": "create",
+   "why": "No DS Card or section container.",
+   "gap": "Card"
+  },
+  {
+   "id": "collapsible",
+   "layer": ".*",
+   "name": "^(Accordian|Accordion|CollapsibleDetailSection|ToggleSection|Collapsible)$",
+   "ds": "Accordion",
+   "action": "adapt",
+   "why": "DS Accordion added on DES-587 (Dec 2026)."
+  },
+  {
+   "id": "drawer",
+   "layer": ".*",
+   "name": "^(SidePanel|SidePanelHeader|Drawer|Sheet)$",
+   "ds": "Drawer",
+   "action": "adapt",
+   "why": "DS Drawer added on DES-587 (Dec 2026): record-detail header, sections, pager."
+  },
+  {
+   "id": "uploader",
+   "layer": ".*",
+   "name": "^(FileDropzone|FileUploader|UploadedFile)$",
+   "ds": "Uploader",
+   "action": "adapt",
+   "why": "DS Uploader added on DES-587 (Dec 2026)."
+  },
+  {
+   "id": "files",
+   "layer": ".*",
+   "name": "^(Image|ImageLightbox|Gallery)$",
+   "ds": "Thumbnail (partial)",
+   "action": "review",
+   "why": "Upload, file rows and lightbox have no DS equivalent; Thumbnail covers images only."
+  },
+  {
+   "id": "scroll",
+   "layer": "atomic",
+   "name": "^(ScrollPortal|Portal)$",
+   "ds": "—",
+   "action": "exclude",
+   "why": "Behavioral wrapper (SimpleBar scrolling, portals), no visual surface."
+  },
+  {
+   "id": "action",
+   "layer": "atomic",
+   "name": "^(Action|ActionInternals)$",
+   "ds": "Button / Dropdown.Item",
+   "action": "review",
+   "why": "Action resolves a registered action by path and renders a Button, divider or entity. Behavior wrapper; decide per action type."
+  },
+  {
+   "id": "templates",
+   "layer": "atomic",
+   "name": "^(PartsSection|.*Section)$",
+   "ds": "—",
+   "action": "review",
+   "why": "Product template composed of other components; migrates through its children."
+  },
+  {
+   "id": "domain",
+   "layer": ".*",
+   "name": "^(ImportBulkOps|ChatRoom|Message|MessageInput|DromoImporter|SignaturePad|SavedViewsMenu|MUITimeline|Timeline|CurrencyLoadStatus)$",
+   "ds": "—",
+   "action": "review",
+   "why": "Product pattern with its own scope."
+  }
+ ],
+ "default": {
+  "action": "classified",
+  "why": "Components no rule matches are classified by what they render (classify.js). Results per component in longtail.v1.json."
+ },
+ "fallbackClasses": {
+  "styled-layout": "keep — layout wrapper, token compliance only",
+  "composite / composite-local": "keep — migrates through its children",
+  "styled-primitive:<X>": "replace with DS X — styled re-implementation of a primitive",
+  "styled-primitive:DS * (override)": "review — local override of a DS component",
+  "icon": "adapt — map to DS icon set",
+  "custom-visual": "review — custom UI from raw HTML",
+  "third-party": "review",
+  "behavior": "exclude"
+ }
+}

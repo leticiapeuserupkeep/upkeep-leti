@@ -1,0 +1,35 @@
+/*
+ * Elevation (DES-587). Matches the Figma Web Kit effect styles
+ * Shadows/shadow-1 … shadow-6, which use Neutral Alpha (slate-a*) and
+ * Black Alpha (black-a*) colors. Defined here so DS components get the same
+ * shadow inside and outside a Radix Theme.
+ *
+ *   1  inset: wells, pressed inputs
+ *   2  cards resting on the page
+ *   3  raised cards, hover
+ *   4  sticky bars, small popovers
+ *   5  menus, select lists, popovers
+ *   6  dialogs, drawers
+ */
+:root {
+  --elevation-1: inset 0 0 0 1px var(--slate-a5),
+    inset 0 1.5px 2px 0 var(--slate-a2), inset 0 1.5px 2px 0 var(--black-a2);
+  --elevation-2: 0 0 0 1px var(--slate-a3), 0 0 0 0.5px var(--black-a1),
+    0 1px 4px 0 var(--slate-a4), 0 2px 1px -1px var(--black-a1),
+    0 1px 3px 0 var(--black-a1);
+  --elevation-3: 0 0 0 1px var(--slate-a3), 0 2px 3px -2px var(--slate-a3),
+    0 3px 12px -4px var(--black-a2), 0 4px 16px -8px var(--black-a2);
+  --elevation-4: 0 0 0 1px var(--slate-a3), 0 8px 40px var(--black-a1),
+    0 12px 32px -16px var(--slate-a3);
+  --elevation-5: 0 0 0 1px var(--slate-a3), 0 12px 60px var(--black-a3),
+    0 12px 32px -16px var(--slate-a5);
+  --elevation-6: 0 0 0 1px var(--slate-a3), 0 12px 60px var(--black-a3),
+    0 16px 64px var(--slate-a2), 0 16px 36px -20px var(--slate-a7);
+
+  /*
+   * Layers. Must match src/constants/uiLayers.ts: floating lists, menus and
+   * popovers sit with Radix poppers and dialogs (10250), above drawers
+   * (10101); being portaled later, they paint over an open dialog.
+   */
+  --layer-popover: 10250;
+}

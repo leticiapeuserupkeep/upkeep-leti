@@ -1,0 +1,25 @@
+{
+  "name": "ds-migration-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "audit": "node engine/run.cjs",
+    "sync-tokens": "node engine/sync-tokens.cjs"
+  },
+  "dependencies": {
+    "@radix-ui/themes": "^3.2.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.3.5"
+  }
+}

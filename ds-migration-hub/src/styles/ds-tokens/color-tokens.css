@@ -1,0 +1,172 @@
+:root {
+  /* Overlay */
+  --color-overlay-light: var(--slate-a3);
+  --color-overlay-heavy: var(--slate-a6);
+  --color-overlay-scrim: var(--black-a6);
+
+  /* Panel — opaque surface of floating layers (dialogs, menus, lists).
+     Figma "Panel/solid". Radix Themes' --color-panel-solid only exists inside
+     .radix-themes, and these layers portal outside it. */
+  --color-surface-panel: white;
+
+  /* Background */
+  --color-background-base: var(--slate-1);
+  --color-background-soft: var(--slate-1);
+  --color-background-subtle: var(--slate-2);
+  --color-background-medium: var(--slate-3);
+
+  /* Surface — Neutral Contrast */
+  --color-surface-neutral-contrast-light: white;
+  --color-surface-neutral-contrast-medium: var(--slate-5);
+  --color-surface-neutral-contrast-dark: var(--slate-12);
+
+  /* Surface — Neutral Soft */
+  --color-surface-neutral-soft-rest: var(--slate-3);
+  --color-surface-neutral-soft-hover: var(--slate-5);
+  --color-surface-neutral-soft-active: var(--slate-7);
+
+  /* Surface — Neutral Strong */
+  --color-surface-neutral-strong-rest: var(--slate-7);
+  --color-surface-neutral-strong-hover: var(--slate-9);
+  --color-surface-neutral-strong-active: var(--slate-11);
+
+  /* Surface — Accent Soft */
+  --color-surface-accent-soft-rest: var(--indigo-3);
+  --color-surface-accent-soft-hover: var(--indigo-4);
+  --color-surface-accent-soft-active: var(--indigo-5);
+
+  /* Surface — Accent Strong */
+  --color-surface-accent-strong-rest: var(--indigo-9);
+  --color-surface-accent-strong-hover: var(--indigo-11);
+  --color-surface-accent-strong-active: var(--indigo-12);
+
+  /* Surface — Success Soft */
+  --color-surface-success-soft-rest: var(--green-2);
+  --color-surface-success-soft-hover: var(--green-3);
+  --color-surface-success-soft-active: var(--green-4);
+
+  /* Surface — Success Strong */
+  --color-surface-success-strong-rest: var(--green-9);
+  --color-surface-success-strong-hover: var(--green-10);
+  --color-surface-success-strong-active: var(--green-12);
+
+  /* Surface — Warning Soft */
+  --color-surface-warning-soft-rest: var(--amber-2);
+  --color-surface-warning-soft-hover: var(--amber-3);
+  --color-surface-warning-soft-active: var(--amber-4);
+
+  /* Surface — Warning Strong */
+  --color-surface-warning-strong-rest: var(--amber-10);
+  --color-surface-warning-strong-hover: var(--amber-11);
+  --color-surface-warning-strong-active: var(--amber-12);
+
+  /* Surface — Error Soft */
+  --color-surface-error-soft-rest: var(--red-2);
+  --color-surface-error-soft-hover: var(--red-3);
+  --color-surface-error-soft-active: var(--red-4);
+
+  /* Surface — Error Strong */
+  --color-surface-error-strong-rest: var(--red-9);
+  --color-surface-error-strong-hover: var(--red-10);
+  --color-surface-error-strong-active: var(--red-12);
+
+  /* Surface — On Hold Soft */
+  --color-surface-on-hold-soft-rest: var(--orange-2);
+  --color-surface-on-hold-soft-hover: var(--orange-3);
+  --color-surface-on-hold-soft-active: var(--orange-4);
+
+  /* Surface — On Hold Strong */
+  --color-surface-on-hold-strong-rest: var(--orange-10);
+  --color-surface-on-hold-strong-hover: var(--orange-11);
+  --color-surface-on-hold-strong-active: var(--orange-12);
+
+  /* Border — Neutral */
+  --color-border-neutral-base: var(--slate-3);
+  --color-border-neutral-rest: var(--slate-5);
+  --color-border-neutral-hover: var(--slate-6);
+  --color-border-neutral-active: var(--slate-7);
+
+  /* Border — Accent Soft */
+  --color-border-accent-soft-rest: var(--indigo-7);
+  --color-border-accent-soft-hover: var(--indigo-8);
+  --color-border-accent-soft-active: var(--indigo-9);
+
+  /* Border — Accent Strong */
+  --color-border-accent-strong-rest: var(--indigo-9);
+  --color-border-accent-strong-hover: var(--indigo-10);
+  --color-border-accent-strong-active: var(--indigo-12);
+
+  /* Border — Success */
+  --color-border-success-rest: var(--green-6);
+  --color-border-success-hover: var(--green-7);
+  --color-border-success-active: var(--green-8);
+
+  /* Border — Warning */
+  --color-border-warning-rest: var(--amber-6);
+  --color-border-warning-hover: var(--amber-7);
+  --color-border-warning-active: var(--amber-8);
+
+  /* Border — Error */
+  --color-border-error-rest: var(--red-6);
+  --color-border-error-hover: var(--red-7);
+  --color-border-error-active: var(--red-8);
+
+  /* Border — On Hold */
+  --color-border-on-hold-rest: var(--orange-6);
+  --color-border-on-hold-hover: var(--orange-7);
+  --color-border-on-hold-active: var(--orange-8);
+
+  /* Text */
+  --color-text-default: var(--slate-12);
+  --color-text-subtle: var(--slate-11);
+  --color-text-muted: var(--slate-9);
+  --color-text-soft: var(--slate-8);
+  --color-text-accent: var(--indigo-11);
+  --color-text-accent-strong: var(--indigo-12);
+  --color-text-success: var(--green-11);
+  --color-text-warning: var(--amber-11);
+  --color-text-error: var(--red-11);
+  --color-text-on-hold: var(--orange-11);
+  --color-text-in-progress: var(--blue-11);
+  --color-text-keep-white: white;
+  --color-text-keep-black: black;
+
+  /* Icon */
+  --color-icon-default: var(--slate-12);
+  --color-icon-subtle: var(--slate-11);
+  --color-icon-muted: var(--slate-9);
+  --color-icon-soft: var(--slate-8);
+  --color-icon-accent: var(--indigo-11);
+  --color-icon-accent-strong: var(--indigo-12);
+  --color-icon-success: var(--green-11);
+  --color-icon-warning: var(--amber-11);
+  --color-icon-error: var(--red-11);
+  --color-icon-on-hold: var(--orange-11);
+  --color-icon-in-progress: var(--blue-11);
+  --color-icon-keep-white: white;
+  --color-icon-keep-black: black;
+
+  /*
+   * Categorical — Avatar colors. Visual identification only: never status,
+   * priority, permission, action or alert. Fixed in light and dark (white
+   * letters, all >= 4.5:1). Assigned from a stable user id (see Avatar).
+   * 04, 07 and 10 are the proposed hues lowered just enough to pass AA.
+   */
+  --color-avatar-01: #9146c5; /* Purple    5.40 */
+  --color-avatar-02: #b54d96; /* Magenta   4.70 */
+  --color-avatar-03: #087e91; /* Teal      4.77 */
+  --color-avatar-04: #ba5730; /* Tangerine 4.67 (was #C25B32, 4.34) */
+  --color-avatar-05: #946044; /* Copper    5.23 */
+  --color-avatar-06: #39806b; /* Jade      4.69 */
+  --color-avatar-07: #9c6915; /* Amber     4.72 (was #AD7519, 3.94) */
+  --color-avatar-08: #a34cb5; /* Lilac     4.93 */
+  --color-avatar-09: #537e43; /* Leaf      4.74 */
+  --color-avatar-10: #bf4c6f; /* Rose      4.69 (was #C34F73, 4.48) */
+}
+
+/* Dark mode: only the tokens that are fixed white/black need swapping (other scales adapt via Radix dark CSS) */
+.dark,
+.dark-theme {
+  --color-surface-neutral-contrast-light: black;
+  --color-surface-panel: var(--slate-2);
+}

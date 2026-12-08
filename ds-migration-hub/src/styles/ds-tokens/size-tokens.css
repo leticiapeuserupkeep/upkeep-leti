@@ -1,0 +1,10 @@
+:root {
+  --size-2xs: 12px;
+  --size-xs: 16px;
+  --size-sm: 20px;
+  --size-md: 24px;
+  --size-lg: 32px;
+  --size-xl: 40px;
+  --size-2xl: 48px;
+  --size-3xl: 60px;
+}
