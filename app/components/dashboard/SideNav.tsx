@@ -116,7 +116,7 @@ const sections: NavSection[] = [
     ],
   },
   {
-    // Internal tool: the DS Migration Hub, built from /ds-migration-hub into /public/ds-hub by `npm run dev`.
+    // Internal tool: the DS Migration Hub, built from /ds-migration-hub into /public/ds-hub by `npm run dev` and `npm run build`.
     title: 'DESIGN SYSTEM',
     items: [
       { label: 'Migration Hub', icon: Palette, href: DS_HUB_HREF, external: true },
