@@ -42,7 +42,7 @@ export function NovaText({ text, variant = 'body', emphasis, className: extra = 
 
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
-    <div className="self-end max-w-[80%] rounded-[var(--radius-2xl)] rounded-br-[var(--radius-sm)] bg-[var(--color-accent-2)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-base)] text-[var(--color-neutral-12)] nova-enter">
+    <div className="self-end max-w-[80%] rounded-[var(--radius-md)] rounded-br-[var(--radius-2xs)] bg-[var(--color-surface-neutral-soft-rest)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-base)] text-[var(--color-neutral-12)] nova-enter">
       {children}
     </div>
   )

@@ -283,7 +283,7 @@ function MateCard({
 
   return (
     <div
-      className={`rounded-[var(--radius-lg)] border bg-[var(--surface-primary)] transition-all duration-300 overflow-hidden ${
+      className={`rounded-[var(--radius-xs)] border bg-[var(--surface-primary)] transition-all duration-300 overflow-hidden ${
         isInputActive
           ? 'border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]'
           : 'border-[var(--border-default)]'

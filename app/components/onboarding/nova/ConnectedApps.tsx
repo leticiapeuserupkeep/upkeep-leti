@@ -16,7 +16,7 @@ export function ConnectedApps({ connected }: { connected: SourceId[] }) {
           <span
             key={app.id}
             title={app.name}
-            className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] nova-row-pop"
+            className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] nova-row-pop"
           >
             <Image src={app.logo} alt={app.name} width={18} height={18} />
           </span>

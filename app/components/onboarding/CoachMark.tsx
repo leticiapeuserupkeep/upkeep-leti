@@ -38,7 +38,7 @@ export function CoachMark({ open, targetRef, title, description, onDismiss, side
           <TooltipPrimitive.Content
             side={side}
             sideOffset={10}
-            className="z-[var(--z-toast)] w-[260px] rounded-[var(--radius-lg)] bg-[var(--color-neutral-12)] px-[var(--space-md)] py-[var(--space-sm)] text-white shadow-[var(--shadow-lg)]"
+            className="z-[var(--z-toast)] w-[260px] rounded-[var(--radius-xs)] bg-[var(--color-neutral-12)] px-[var(--space-md)] py-[var(--space-sm)] text-white shadow-[var(--shadow-lg)]"
           >
             <p className="text-[length:var(--font-size-sm)] font-semibold">{title}</p>
             <p className="mt-1 text-[length:var(--font-size-sm)] text-white/80">{description}</p>

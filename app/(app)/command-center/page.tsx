@@ -117,7 +117,7 @@ export default function CommandCenterPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => window.dispatchEvent(new Event('toggle-sidebar'))}
-            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors"
+            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors"
             aria-label="Toggle sidebar"
           >
             <PanelLeft size={20} className="text-[var(--color-neutral-7)]" />
@@ -139,7 +139,7 @@ export default function CommandCenterPage() {
           </button>
           <button
             onClick={() => toggleSidebar('chat')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-lg)] text-[13px] font-semibold cursor-pointer transition-all duration-150 ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-xs)] text-[13px] font-semibold cursor-pointer transition-all duration-150 ${
               activeSidebar === 'chat'
                 ? 'bg-[var(--color-accent-10)] text-white shadow-sm'
                 : 'bg-[var(--color-accent-9)] text-white hover:bg-[var(--color-accent-10)]'

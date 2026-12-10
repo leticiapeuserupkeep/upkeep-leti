@@ -202,11 +202,11 @@ function PartsTab() {
           {parts.map(p => (
             <li
               key={p.id}
-              className={`flex items-center gap-3 rounded-[var(--radius-xl)] border bg-[var(--surface-primary)] px-4 py-3 nova-enter ${
+              className={`flex items-center gap-3 rounded-[var(--radius-sm)] border bg-[var(--surface-primary)] px-4 py-3 nova-enter ${
                 highlighted === p.id ? 'nova-row-pop border-[var(--color-accent-7)]' : 'border-[var(--border-default)]'
               }`}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-10)]"><Package size={16} /></span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-10)]"><Package size={16} /></span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{p.name}</span>
                 <span className="truncate text-[length:var(--font-size-sm)] text-[var(--color-neutral-9)]">{p.detail}</span>

@@ -542,7 +542,7 @@ function SubRowName({ name, workOrders }: { name: string; workOrders?: WorkOrder
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
           <Dialog.Content
-            className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[520px] max-h-[70vh] flex flex-col bg-[var(--surface-primary)] rounded-[var(--radius-xl)] shadow-[var(--shadow-xl)] border border-[var(--border-default)]"
+            className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[520px] max-h-[70vh] flex flex-col bg-[var(--surface-primary)] rounded-[var(--radius-sm)] shadow-[var(--shadow-xl)] border border-[var(--border-default)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
@@ -659,7 +659,7 @@ function RowActionMenu({ status, isSubRow }: { status: ExportStatus; isSubRow?: 
     return (
       <button
         onClick={(e) => e.stopPropagation()}
-        className="inline-flex items-center justify-center h-7 px-3 rounded-[var(--radius-md)] border border-[var(--border-default)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-error)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] cursor-pointer whitespace-nowrap"
+        className="inline-flex items-center justify-center h-7 px-3 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-error)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] cursor-pointer whitespace-nowrap"
       >
         Cancel
       </button>
@@ -697,13 +697,13 @@ export default function ExportsPage() {
           {hideExpired ? mockExports.filter(r => r.status !== 'Expired').length : mockExports.length} Exports
         </span>
         <div className="flex items-center gap-[var(--space-sm)]">
-          <button className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
+          <button className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-legacy-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
             <ArrowUpDown size={14} />
             Sort
           </button>
           <button
             onClick={() => setHideExpired(v => !v)}
-            className="inline-flex items-center gap-2 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
+            className="inline-flex items-center gap-2 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-legacy-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
           >
             <span
               className={`relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full transition-colors duration-200 ${
@@ -718,7 +718,7 @@ export default function ExportsPage() {
             </span>
             Hide Expired
           </button>
-          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
+          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
             <Search size={14} className="text-[var(--color-neutral-7)] shrink-0" />
             <input
               type="text"

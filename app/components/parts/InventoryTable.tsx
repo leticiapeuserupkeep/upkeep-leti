@@ -104,12 +104,12 @@ export function InventoryTable({ rows }: { rows: InventoryRow[] }) {
                 <td className="py-3 pl-6 pr-2"><Checkbox checked={selected.has(r.id)} onChange={() => toggle(r.id)} /></td>
                 <TableCell className="pl-2 whitespace-nowrap text-[var(--color-neutral-12)]">{r.name}</TableCell>
                 <TableCell>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-legacy-md)] border border-[var(--border-subtle)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)]">
                     <ImageIcon size={16} />
                   </span>
                 </TableCell>
                 <TableCell>
-                  <span className={`inline-flex h-6 items-center whitespace-nowrap rounded-[var(--radius-sm)] px-2 text-[length:var(--font-size-sm)] font-medium ${STATUS_STYLE[r.status]}`}>{r.status}</span>
+                  <span className={`inline-flex h-6 items-center whitespace-nowrap rounded-[var(--radius-2xs)] px-2 text-[length:var(--font-size-sm)] font-medium ${STATUS_STYLE[r.status]}`}>{r.status}</span>
                 </TableCell>
                 <TableCell className="text-right tabular-nums text-[var(--color-neutral-11)]">{qty(r.available)}</TableCell>
                 <TableCell className="text-right tabular-nums text-[var(--color-neutral-11)]">{qty(r.allocated)}</TableCell>

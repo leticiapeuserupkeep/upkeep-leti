@@ -136,7 +136,7 @@ export function MeterConfigModal({
                     <Info size={14} className="text-[var(--color-neutral-7)]" />
                   </div>
                   <div className="flex items-center gap-[var(--space-sm)] pt-1 pb-3">
-                    <div className="flex items-center flex-1 h-9 rounded-[var(--radius-lg)] border border-[var(--border-default)] overflow-hidden transition-colors hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]">
+                    <div className="flex items-center flex-1 h-9 rounded-[var(--radius-xs)] border border-[var(--border-default)] overflow-hidden transition-colors hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]">
                       <input
                         type="number"
                         value={threshold}
@@ -200,7 +200,7 @@ export function MeterConfigModal({
                       <select
                         value={meterName}
                         onChange={(e) => setMeterName(e.target.value)}
-                        className="w-full appearance-none px-[var(--space-md)] py-[10px] pr-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none cursor-pointer"
+                        className="w-full appearance-none px-[var(--space-md)] py-[10px] pr-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none cursor-pointer"
                       >
                         <option value={meterName}>{meterName}</option>
                       </select>
@@ -212,7 +212,7 @@ export function MeterConfigModal({
                     <label className="block text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)] pb-1">
                       Total runtime
                     </label>
-                    <div className="flex items-center rounded-[var(--radius-lg)] border border-[var(--border-default)] overflow-hidden">
+                    <div className="flex items-center rounded-[var(--radius-xs)] border border-[var(--border-default)] overflow-hidden">
                       <input
                         type="text"
                         value={totalRuntime.toFixed(2)}
@@ -364,7 +364,7 @@ export function MeterConfigModal({
     </Modal>
 
     {showResetToast && (
-      <div className="fixed bottom-6 left-1/2 z-[var(--z-toast)] flex items-center gap-2 px-4 py-3 rounded-[var(--radius-lg)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-lg)] toast-animate">
+      <div className="fixed bottom-6 left-1/2 z-[var(--z-toast)] flex items-center gap-2 px-4 py-3 rounded-[var(--radius-xs)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-lg)] toast-animate">
         <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
         <span className="text-[length:var(--font-size-sm)] font-medium">
           Configuration reset to defaults
@@ -382,7 +382,7 @@ function TimeSelect({ value, onChange, disabled = false }: { value: string; onCh
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        className="w-full appearance-none px-[var(--space-sm)] py-[6px] pr-7 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full appearance-none px-[var(--space-sm)] py-[6px] pr-7 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {TIME_OPTIONS.map((t) => (
           <option key={t} value={t}>{t}</option>

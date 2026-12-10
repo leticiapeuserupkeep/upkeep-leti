@@ -39,7 +39,7 @@ export function CompanyReportCard({ bare = false }: { bare?: boolean }) {
   const usShare = Math.round((r.workforce.us / r.workforce.total) * 100)
 
   return (
-    <div className={bare ? 'flex w-full flex-col gap-6' : 'flex w-full max-w-[720px] flex-col gap-6 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'}>
+    <div className={bare ? 'flex w-full flex-col gap-6' : 'flex w-full max-w-[720px] flex-col gap-6 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'}>
       {!bare && <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">Deere &amp; Company · Setup report</span>
@@ -50,7 +50,7 @@ export function CompanyReportCard({ bare = false }: { bare?: boolean }) {
       {/* KPIs */}
       <div className="grid grid-cols-4 gap-2">
         {r.kpis.map((kpi, i) => (
-          <div key={kpi.label} className="flex flex-col gap-1 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] px-3 py-2.5 nova-enter" style={{ animationDelay: `${i * 90}ms` }}>
+          <div key={kpi.label} className="flex flex-col gap-1 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] px-3 py-2.5 nova-enter" style={{ animationDelay: `${i * 90}ms` }}>
             <span className="whitespace-nowrap text-[length:var(--font-size-xl)] font-semibold leading-7 tabular-nums text-[var(--color-neutral-12)]">{kpi.value}</span>
             <span className="flex flex-wrap items-center gap-1.5 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)]">
               {kpi.label}
@@ -104,7 +104,7 @@ export function CompanyReportCard({ bare = false }: { bare?: boolean }) {
 
       {/* US plants */}
       <Section title={`US plants · ${r.usPlants.length}`} delay={360}>
-        <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+        <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
           {(allPlants ? r.usPlants : r.usPlants.slice(0, PLANTS_PREVIEW)).map(p => (
             <li key={p.name} className="flex items-center gap-3 px-3 py-2">
               <MapPin size={14} className="shrink-0 text-[var(--color-neutral-8)]" />
@@ -223,7 +223,7 @@ export function ActionPlanCard({ plan, generated, generating, skipped, gmailConn
   }
 
   return (
-    <div className="flex w-full max-w-[720px] flex-col gap-5 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
+    <div className="flex w-full max-w-[720px] flex-col gap-5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
       <Section title="Action plan">
         <div className="flex flex-col gap-2">
           {plan.map(item => {
@@ -234,7 +234,7 @@ export function ActionPlanCard({ plan, generated, generating, skipped, gmailConn
             const needsGmail = item.id === 'team' && !gmailConnected
             const isOpen = open === item.id && !needsGmail
             return (
-              <div key={item.id} className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--border-default)]">
+              <div key={item.id} className="flex flex-col rounded-[var(--radius-xs)] border border-[var(--border-default)]">
                 <div className="flex items-center gap-2 px-3 py-2">
                   <button
                     type="button"
@@ -386,7 +386,7 @@ export function PlanStepCard({ step, items, done, onAdd, onSkip }: {
   return (
     // No outer card: the options sit right in the conversation.
     <div className="flex w-full max-w-[720px] flex-col gap-3 nova-enter">
-        <ul className="flex flex-col divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+        <ul className="flex flex-col divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
           {rows.map(r => (
             <CheckRow key={r.key} checked={selected.has(r.key)} disabled={done} onToggle={() => toggle(r.key)}>
               {Icon && <Icon size={14} className="shrink-0 text-[var(--color-neutral-8)]" />}
@@ -405,14 +405,14 @@ export function PlanStepCard({ step, items, done, onAdd, onSkip }: {
                 onChange={e => setOtherName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') addOther() }}
                 placeholder={step === 'assets' ? 'Asset name, e.g. Boiler #2' : step === 'workOrders' ? 'What needs doing, e.g. Repair dock door' : 'Location name, e.g. North building'}
-                className="h-8 rounded-[var(--radius-md)] border border-[var(--border-default)] px-2.5 text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none placeholder:text-[var(--color-neutral-7)] focus:border-[var(--color-accent-7)]"
+                className="h-8 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] px-2.5 text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none placeholder:text-[var(--color-neutral-7)] focus:border-[var(--color-accent-7)]"
               />
               <input
                 value={otherDetail}
                 onChange={e => setOtherDetail(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') addOther() }}
                 placeholder={step === 'assets' ? 'Extra info (optional): make, model, where it is…' : step === 'workOrders' ? 'Extra info (optional): where, which asset, how urgent…' : 'Extra info (optional): address, what happens there…'}
-                className="h-8 rounded-[var(--radius-md)] border border-[var(--border-default)] px-2.5 text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none placeholder:text-[var(--color-neutral-7)] focus:border-[var(--color-accent-7)]"
+                className="h-8 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] px-2.5 text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none placeholder:text-[var(--color-neutral-7)] focus:border-[var(--color-accent-7)]"
               />
               <div className="flex justify-end gap-2">
                 <Button variant="secondary" size="sm" onClick={() => { setOtherOpen(false); setOtherName(''); setOtherDetail('') }}>Cancel</Button>

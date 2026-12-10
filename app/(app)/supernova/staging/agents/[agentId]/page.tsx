@@ -70,7 +70,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 function RecommendedStepsCard({ onPick, headingId }: { onPick: (text: string) => void; headingId: string }) {
   return (
     <div
-      className="w-full max-w-[min(100%,560px)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 shadow-[var(--shadow-xs)]"
+      className="w-full max-w-[min(100%,560px)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 shadow-[var(--shadow-xs)]"
       role="region"
       aria-labelledby={headingId}
     >
@@ -83,7 +83,7 @@ function RecommendedStepsCard({ onPick, headingId }: { onPick: (text: string) =>
             <button
               type="button"
               onClick={() => onPick(step)}
-              className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-3)]"
+              className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-3)]"
             >
               <span>{step}</span>
               <ChevronRight size={16} className="shrink-0 text-[var(--color-neutral-7)]" aria-hidden />
@@ -304,8 +304,8 @@ export default function SuperNovaStagingAgentChatPage() {
                       <div
                         className={
                           m.text.startsWith('/')
-                            ? 'max-w-[min(100%,85%)] rounded-[var(--radius-xl)] border border-[var(--color-accent-6)] bg-[var(--color-accent-1)] px-4 py-2.5 text-[length:var(--font-size-sm)] font-mono leading-relaxed text-[var(--color-accent-11)]'
-                            : 'max-w-[min(100%,85%)] rounded-[var(--radius-xl)] bg-[var(--color-neutral-4)] px-4 py-2.5 text-[length:var(--font-size-base)] leading-relaxed text-[var(--color-neutral-12)]'
+                            ? 'max-w-[min(100%,85%)] rounded-[var(--radius-sm)] border border-[var(--color-accent-6)] bg-[var(--color-accent-1)] px-4 py-2.5 text-[length:var(--font-size-sm)] font-mono leading-relaxed text-[var(--color-accent-11)]'
+                            : 'max-w-[min(100%,85%)] rounded-[var(--radius-sm)] bg-[var(--color-neutral-4)] px-4 py-2.5 text-[length:var(--font-size-base)] leading-relaxed text-[var(--color-neutral-12)]'
                         }
                       >
                         {m.text}
@@ -324,7 +324,7 @@ export default function SuperNovaStagingAgentChatPage() {
                         <p className="mb-1 text-[length:var(--font-size-xs)] font-semibold text-[var(--color-neutral-10)]">
                           {m.name ?? agent.name}
                         </p>
-                        <div className="inline-block max-w-[min(100%,560px)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 text-[length:var(--font-size-base)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)]">
+                        <div className="inline-block max-w-[min(100%,560px)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 text-[length:var(--font-size-base)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)]">
                           {m.text}
                         </div>
                       </div>
@@ -356,7 +356,7 @@ export default function SuperNovaStagingAgentChatPage() {
               <SuperNovaStagingIntegrationsContent />
             </div>
           ) : (
-            <div className="mx-auto max-w-[min(100%,720px)] rounded-[var(--radius-xl)] border border-dashed border-[var(--border-default)] bg-[var(--surface-primary)]/80 px-6 py-10 text-center">
+            <div className="mx-auto max-w-[min(100%,720px)] rounded-[var(--radius-sm)] border border-dashed border-[var(--border-default)] bg-[var(--surface-primary)]/80 px-6 py-10 text-center">
               <p className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)]">
                 {AGENT_TABS.find((t) => t.id === activeTab)?.label} — coming soon in staging.
               </p>
@@ -367,7 +367,7 @@ export default function SuperNovaStagingAgentChatPage() {
 
         {activeTab === 'chat' && (
           <div className="shrink-0 border-t border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-xl)] py-[var(--space-md)]">
-            <div className="flex w-full items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
+            <div className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
               <button
                 type="button"
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--color-neutral-7)] transition-colors hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)]"

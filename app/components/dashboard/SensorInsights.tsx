@@ -38,7 +38,7 @@ function SensorCard({ reading }: { reading: SensorReading | AnomalyResult }) {
     : 'var(--color-accent-9)'
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] p-3">
+    <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] p-3">
       <div className="flex items-start justify-between mb-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">

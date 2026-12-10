@@ -180,7 +180,7 @@ function ReadingTile({ r }: { r: TelemetryReading }) {
   const tone = effectiveReadingVariant(r)
   return (
     <div
-      className={`flex flex-col gap-1 rounded-[var(--radius-lg)] border p-2 min-w-0 w-full ${readingShell[tone]}`}
+      className={`flex flex-col gap-1 rounded-[var(--radius-xs)] border p-2 min-w-0 w-full ${readingShell[tone]}`}
     >
       <ReadingTileLabel text={r.label} />
       <span className={`text-[14px] font-semibold leading-snug ${readingValue[tone]}`}>
@@ -216,7 +216,7 @@ export function EdgeSensorCard({ sensor }: EdgeSensorCardProps) {
 
   /** 4px left corners (--radius-sm); 16px right corners (--radius-2xl). 1px border + 3px left bar. */
   const shellCorners =
-    'rounded-tl-[var(--radius-sm)] rounded-bl-[var(--radius-sm)] rounded-tr-[var(--radius-2xl)] rounded-br-[var(--radius-2xl)]'
+    'rounded-tl-[var(--radius-2xs)] rounded-bl-[var(--radius-2xs)] rounded-tr-[var(--radius-md)] rounded-br-[var(--radius-md)]'
   const shellFrameClass = {
     success: `${shellCorners} border border-[var(--border-default)] border-l-[3px] border-l-[var(--color-success)]`,
     warning: `${shellCorners} border border-[var(--border-default)] border-l-[3px] border-l-[var(--color-warning)]`,
@@ -291,7 +291,7 @@ export function EdgeSensorCard({ sensor }: EdgeSensorCardProps) {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
+                className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
                 aria-label="Sensor actions"
               >
                 <EllipsisVertical size={16} className="text-[var(--color-neutral-9)]" />
@@ -341,7 +341,7 @@ export function EdgeSensorCard({ sensor }: EdgeSensorCardProps) {
             <div
               role={readingsExpanded ? 'region' : undefined}
               aria-label={readingsExpanded ? 'All telemetry readings' : undefined}
-              className={`min-w-0 rounded-[var(--radius-md)] pr-0.5 transition-[max-height,border-color] duration-[var(--duration-normal)] motion-reduce:transition-none [transition-timing-function:var(--ease-default)] ${
+              className={`min-w-0 rounded-[var(--radius-legacy-md)] pr-0.5 transition-[max-height,border-color] duration-[var(--duration-normal)] motion-reduce:transition-none [transition-timing-function:var(--ease-default)] ${
                 readingsExpanded
                   ? `border border-[var(--border-subtle)] overflow-y-auto overscroll-y-contain ${READINGS_REGION_EXPANDED_MAX_H_CLASS}`
                   : `border border-transparent overflow-hidden ${READINGS_REGION_COLLAPSED_MAX_H_CLASS}`

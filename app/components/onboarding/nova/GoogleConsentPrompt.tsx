@@ -53,12 +53,12 @@ export function GoogleConsentPrompt(props: ConsentPromptProps) {
     <div
       role="dialog"
       aria-label={copy.title}
-      className="flex flex-col gap-3 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3.5 shadow-[var(--shadow-lg)] nova-panel-up"
+      className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3.5 shadow-[var(--shadow-lg)] nova-panel-up"
     >
       <div className="flex items-center gap-3">
         {access.length > 0 && <span className="flex shrink-0 items-center -space-x-1">
           {access.map(a => (
-            <span key={a.logo} className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+            <span key={a.logo} className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
               <Image src={a.logo} alt="" width={16} height={16} />
             </span>
           ))}
@@ -69,7 +69,7 @@ export function GoogleConsentPrompt(props: ConsentPromptProps) {
       <p className="text-[length:var(--font-size-sm)] leading-5 text-[var(--color-neutral-11)]">{copy.why}</p>
 
       {/* What keeps it safe — short, scannable. */}
-      <ul className="flex flex-col gap-1.5 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] px-3 py-2.5">
+      <ul className="flex flex-col gap-1.5 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] px-3 py-2.5">
         {copy.safety.map(line => (
           <li key={line} className="flex items-start gap-2 text-[length:var(--font-size-sm)] leading-4 text-[var(--color-neutral-11)]">
             <ShieldCheck size={14} className="mt-px shrink-0 text-[var(--color-success)]" /> {line}

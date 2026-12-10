@@ -28,7 +28,7 @@ export function MaintenanceOverviewCard({ sources, bare = false }: { sources: So
   const maxAsset = Math.max(...o.byAsset.map(l => l.value))
 
   return (
-    <div className={bare ? 'flex w-full flex-col gap-5' : 'flex w-full max-w-[720px] flex-col gap-5 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'}>
+    <div className={bare ? 'flex w-full flex-col gap-5' : 'flex w-full max-w-[720px] flex-col gap-5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           {!bare && <span className="text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">This week&rsquo;s maintenance overview</span>}
@@ -48,7 +48,7 @@ export function MaintenanceOverviewCard({ sources, bare = false }: { sources: So
             return (
               <li
                 key={f.title}
-                className="relative flex items-center gap-3 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-3 pl-4 pr-3 nova-enter"
+                className="relative flex items-center gap-3 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-3 pl-4 pr-3 nova-enter"
                 style={{ animationDelay: `${i * 120}ms` }}
               >
                 <span className={`absolute inset-y-0 left-0 w-1 ${tone.rail}`} aria-hidden />
@@ -72,7 +72,7 @@ export function MaintenanceOverviewCard({ sources, bare = false }: { sources: So
         {o.metrics.map((m, i) => (
           <div
             key={m.label}
-            className={`flex flex-col gap-1 rounded-[var(--radius-lg)] px-3 py-2.5 nova-enter ${m.highlight ? 'bg-[var(--color-error-light)]' : 'bg-[var(--color-neutral-2)]'}`}
+            className={`flex flex-col gap-1 rounded-[var(--radius-xs)] px-3 py-2.5 nova-enter ${m.highlight ? 'bg-[var(--color-error-light)]' : 'bg-[var(--color-neutral-2)]'}`}
             style={{ animationDelay: `${300 + i * 80}ms` }}
           >
             <span className={`text-[length:var(--font-size-xl)] font-semibold leading-7 tabular-nums ${m.highlight ? 'text-[var(--color-error)]' : 'text-[var(--color-neutral-12)]'}`}>{m.value}</span>
@@ -141,7 +141,7 @@ export function OverviewTeaserCard({ open, onToggle }: {
     { value: stat('Recurring'), label: 'Recurring issues' },
   ]
   return (
-    <div className="flex w-full max-w-[720px] flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
+    <div className="flex w-full max-w-[720px] flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
       <div className="flex items-center justify-between gap-3">
         <Heading>Your first maintenance overview</Heading>
         <Button variant="secondary" size="sm" className="shrink-0" onClick={onToggle}>
@@ -152,7 +152,7 @@ export function OverviewTeaserCard({ open, onToggle }: {
         {stats.map((s, i) => (
           <div
             key={s.label}
-            className={`flex flex-col gap-0.5 rounded-[var(--radius-lg)] px-3 py-2.5 nova-enter ${s.highlight ? 'bg-[var(--color-error-light)]' : 'bg-[var(--color-neutral-2)]'}`}
+            className={`flex flex-col gap-0.5 rounded-[var(--radius-xs)] px-3 py-2.5 nova-enter ${s.highlight ? 'bg-[var(--color-error-light)]' : 'bg-[var(--color-neutral-2)]'}`}
             style={{ animationDelay: `${i * 90}ms` }}
           >
             <span className={`text-[length:var(--font-size-xl)] font-semibold tabular-nums ${s.highlight ? 'text-[var(--color-error)]' : 'text-[var(--color-neutral-12)]'}`}>{s.value}</span>
@@ -186,7 +186,7 @@ export function MaintenancePlanCard({ items, added, adding, skipped, onCreate, o
   })
   return (
     <div className="flex w-full max-w-[720px] flex-col gap-3 nova-enter">
-      <ul className="flex flex-col divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+      <ul className="flex flex-col divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
         {items.map(item => {
           const done = added.includes(item.id)
           const busy = adding.includes(item.id)

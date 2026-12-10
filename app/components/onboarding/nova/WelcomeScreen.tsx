@@ -513,7 +513,7 @@ export function WelcomeScreen() {
                   key={option}
                   type="button"
                   onClick={() => nova.answerChoice(m.key, option)}
-                  className="flex h-10 w-full items-center gap-2.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
+                  className="flex h-10 w-full items-center gap-2.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
                   <Icon size={16} className="shrink-0 text-[var(--color-neutral-9)]" />
@@ -750,7 +750,7 @@ export function WelcomeScreen() {
                 key={idea}
                 type="button"
                 onClick={() => nova.ask(idea)}
-                className="flex min-h-10 w-full items-center rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[length:var(--font-size-base)] font-medium leading-5 text-[var(--color-neutral-12)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
+                className="flex min-h-10 w-full items-center rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[length:var(--font-size-base)] font-medium leading-5 text-[var(--color-neutral-12)] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
                 style={{ animationDelay: `${i * 70}ms` }}
               >
                 {idea}
@@ -811,10 +811,10 @@ export function WelcomeScreen() {
                       <button
                         type="button"
                         onClick={() => setChatOpen(true)}
-                        className="group shrink-0 rounded-[var(--radius-lg)] p-px cursor-pointer nova-label-in"
+                        className="group shrink-0 rounded-[var(--radius-xs)] p-px cursor-pointer nova-label-in"
                         style={{ background: 'linear-gradient(45deg, #E93D82, #8E4EC6 45%, var(--color-accent-9))' }}
                       >
-                        <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[calc(var(--radius-lg)-1px)] bg-[var(--surface-primary)] px-3 text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] transition-colors group-hover:bg-[var(--color-accent-1)]">
+                        <span className="inline-flex h-[30px] items-center gap-1.5 rounded-[calc(var(--radius-xs)-1px)] bg-[var(--surface-primary)] px-3 text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] transition-colors group-hover:bg-[var(--color-accent-1)]">
                           <Sparkles size={14} className="text-[var(--color-accent-9)]" /> {ready ? 'Ask Nova' : 'Set Up with Nova'}
                         </span>
                       </button>
@@ -851,7 +851,7 @@ export function WelcomeScreen() {
                           {!skippedV2 && READY_OPENING.map((line, i) => <NovaText key={line} text={line} className="nova-text-in" style={{ animationDelay: `${(i + 1) * 300}ms` }} />)}
                           {!skippedV2 && <NovaText text={READY_BUILDING} variant="heading" className="nova-text-in mt-2" style={{ animationDelay: '600ms' }} />}
                           {(readySummary.length > 0 || buildingLine) && (
-                            <ul className="nova-text-in flex flex-col gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3">
+                            <ul className="nova-text-in flex flex-col gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3">
                               {readySummary.map(line => (
                                 <li key={line} className="nova-text-in flex items-center gap-2">
                                   <CircleCheck size={16} className="shrink-0 text-[var(--color-success)]" />
@@ -879,7 +879,7 @@ export function WelcomeScreen() {
                                       key={goal.id}
                                       type="button"
                                       onClick={() => startWithNova(goal.label)}
-                                      className="group flex w-fit items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] shadow-[var(--shadow-sm)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer"
+                                      className="group flex w-fit items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] shadow-[var(--shadow-sm)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer"
                                     >
                                       <span>{goal.label}</span>
                                       <ArrowRight size={16} className="shrink-0 text-[var(--color-accent-9)] transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5" />
@@ -896,7 +896,7 @@ export function WelcomeScreen() {
                               <button
                                 type="button"
                                 onClick={() => startWithNova(READY_RECOMMENDATION.prompt)}
-                                className="nova-text-in group flex w-full items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3 text-left shadow-[var(--shadow-sm)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer"
+                                className="nova-text-in group flex w-full items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-3 text-left shadow-[var(--shadow-sm)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer"
                                 style={{ animationDelay: '900ms' }}
                               >
                                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">

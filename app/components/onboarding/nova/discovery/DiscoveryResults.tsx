@@ -55,7 +55,7 @@ function ItemRow({ item, checked, onToggle, onRename }: { item: DiscoveryItem; c
     else setDraft(item.name)
   }
   return (
-    <li className="group flex min-h-9 items-center gap-2.5 rounded-[var(--radius-lg)] px-2 transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-2)] nova-enter">
+    <li className="group flex min-h-9 items-center gap-2.5 rounded-[var(--radius-xs)] px-2 transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-2)] nova-enter">
       <Checkbox checked={checked} onChange={onToggle} className="shrink-0" />
       {item.email && <Avatar name={item.name} size="sm" />}
       {editing ? (
@@ -354,7 +354,7 @@ export function DiscoveryResults({ result, onConfirm, onSkip, leaving = false }:
         <button type="button" onClick={onSkip} className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] underline underline-offset-2 transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-neutral-12)] cursor-pointer">
           I’ll set this up later
         </button>
-        <Button variant="primary" size="lg" className="rounded-[var(--radius-xl)] px-5" onClick={confirm}>
+        <Button variant="primary" size="lg" className="rounded-[var(--radius-sm)] px-5" onClick={confirm}>
           Create My Workspace <ArrowRight size={16} />
         </Button>
       </footer>

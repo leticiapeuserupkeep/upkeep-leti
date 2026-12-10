@@ -12,7 +12,7 @@ export function StagingPageHeader({ title, actions }: { title: string; actions?:
       <button
         type="button"
         onClick={toggleSidebar}
-        className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+        className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
         aria-label="Toggle sidebar"
       >
         <PanelLeft size={20} className="text-[color:var(--color-neutral-7)]" aria-hidden />

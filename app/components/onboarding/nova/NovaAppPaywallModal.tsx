@@ -32,7 +32,7 @@ export function NovaAppPaywallModal({ open, onOpenChange, onUpgrade, pitch = MON
   return (
     <Modal open={open} onOpenChange={onOpenChange} maxWidth="460px" srTitle={pitch.title}>
       <div className="flex flex-col gap-[var(--space-lg)] p-[var(--space-xl)]">
-        <span className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-xl)] bg-gradient-to-br from-[var(--color-accent-9)] to-[var(--color-purple)] text-white shadow-[var(--shadow-md)]" style={{ animation: 'ai-pulse 2.4s var(--ease-default) infinite' }}>
+        <span className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-sm)] bg-gradient-to-br from-[var(--color-accent-9)] to-[var(--color-purple)] text-white shadow-[var(--shadow-md)]" style={{ animation: 'ai-pulse 2.4s var(--ease-default) infinite' }}>
           <Sparkles size={22} />
         </span>
         <div className="flex flex-col gap-2">

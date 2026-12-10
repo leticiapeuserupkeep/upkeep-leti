@@ -89,7 +89,7 @@ export function NovaHomePanel() {
         </header>
 
         {/* Composer shell — prompt block fixed 80px; toolbar row below; integration strip 30px */}
-        <div className="overflow-hidden rounded-[var(--radius-3xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-sm)]">
+        <div className="overflow-hidden rounded-[var(--radius-legacy-3xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-sm)]">
           <div className="flex flex-col bg-[var(--surface-primary)]">
             {/* Prompt area: exactly 80px tall (incl. pt-3); stops flex-1 from stretching to ~108px */}
             <div className="flex h-[80px] shrink-0 flex-col px-[var(--space-md)] pt-3">
@@ -167,7 +167,7 @@ export function NovaHomePanel() {
               <button
                 type="button"
                 onClick={goNext}
-                className="ml-0.5 inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-4)] hover:text-[var(--color-neutral-11)] transition-colors"
+                className="ml-0.5 inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[var(--radius-2xs)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-4)] hover:text-[var(--color-neutral-11)] transition-colors"
                 aria-label="More integrations"
               >
                 <ChevronRight size={14} strokeWidth={2} />
@@ -195,12 +195,12 @@ export function NovaHomePanel() {
     <div className="flex w-full shrink-0 justify-center px-[var(--space-md)] pb-5 pt-2">
       <div className="pointer-events-auto flex w-full max-w-[720px] flex-col items-center gap-3">
         <div
-          className="w-full rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--color-neutral-3)] px-[var(--space-lg)] py-[var(--space-lg)] shadow-[var(--shadow-md)]"
+          className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--color-neutral-3)] px-[var(--space-lg)] py-[var(--space-lg)] shadow-[var(--shadow-md)]"
           role="region"
           aria-label="Nova tips"
         >
           <div className="flex gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-xl)] bg-[#ffe3e8] text-[#e03131]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[#ffe3e8] text-[#e03131]">
               <Mail size={22} strokeWidth={2} />
             </div>
             <div className="min-w-0 flex-1">

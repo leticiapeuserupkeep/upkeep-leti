@@ -27,9 +27,9 @@ export function TemplatePickerModal({ open, onOpenChange, description, templates
             key={t.name}
             type="button"
             onClick={() => { onPick(t); onOpenChange(false) }}
-            className="flex items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] px-3 py-2.5 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer"
+            className="flex items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] px-3 py-2.5 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] cursor-pointer"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-10)]"><t.icon size={16} /></span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-10)]"><t.icon size={16} /></span>
             <span className="flex flex-col">
               <span className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{t.name}</span>
               <span className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-9)]">{t.detail}</span>

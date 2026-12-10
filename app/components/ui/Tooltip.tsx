@@ -45,7 +45,7 @@ export function Tooltip({
         <TooltipPrimitive.Content
           side={side}
           sideOffset={sideOffset}
-          className={`px-2.5 py-1.5 rounded-[var(--radius-md)] bg-[var(--color-neutral-12)] text-white text-[length:var(--font-size-sm)] shadow-[var(--shadow-lg)] z-[var(--z-toast)] ${className}`}
+          className={`px-2.5 py-1.5 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-12)] text-white text-[length:var(--font-size-sm)] shadow-[var(--shadow-lg)] z-[var(--z-toast)] ${className}`}
           style={maxWidth ? { maxWidth } : undefined}
         >
           {content}

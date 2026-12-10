@@ -173,15 +173,15 @@ export default function WorkflowsPage() {
               className="grid grid-cols-3 gap-4 mb-6 opacity-0"
               style={{ animation: 'fadeInUp 0.35s var(--ease-default) 0.02s forwards' }}
             >
-              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
+              <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
                 <p className="text-[12px] font-medium text-[var(--color-neutral-8)] mb-1">Total Workflows</p>
                 <p className="text-[24px] font-semibold text-[var(--color-neutral-12)]">{workflows.length}</p>
               </div>
-              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
+              <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
                 <p className="text-[12px] font-medium text-[var(--color-neutral-8)] mb-1">Active</p>
                 <p className="text-[24px] font-semibold text-emerald-600">{activeCount}</p>
               </div>
-              <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
+              <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
                 <p className="text-[12px] font-medium text-[var(--color-neutral-8)] mb-1">Total Runs</p>
                 <p className="text-[24px] font-semibold text-[var(--color-neutral-12)]">{totalRuns.toLocaleString()}</p>
               </div>
@@ -205,7 +205,7 @@ export default function WorkflowsPage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search workflows…"
-                    className="h-8 px-3 text-[13px] rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors w-[200px]"
+                    className="h-8 px-3 text-[13px] rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors w-[200px]"
                   />
                   <Button variant="primary" size="sm" className="gap-1.5">
                     <Plus size={14} />
@@ -280,7 +280,7 @@ export default function WorkflowsPage() {
                         <TableCell>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors opacity-0 group-hover:opacity-100">
+                              <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors opacity-0 group-hover:opacity-100">
                                 <MoreHorizontal size={15} className="text-[var(--color-neutral-7)]" />
                               </button>
                             </DropdownMenuTrigger>

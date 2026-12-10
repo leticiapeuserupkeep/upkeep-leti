@@ -17,7 +17,7 @@ function TypingBubble() {
       <div className="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-[var(--color-neutral-3)] flex items-center justify-center">
         <SuperNovaStagingOrb size="sm" />
       </div>
-      <div className="rounded-[var(--radius-xl)] rounded-tl-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 shadow-[var(--shadow-xs)]">
+      <div className="rounded-[var(--radius-sm)] rounded-tl-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 shadow-[var(--shadow-xs)]">
         <div className="flex items-center gap-1 h-4">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-neutral-6)] animate-bounce" style={{ animationDelay: '0ms', animationDuration: '900ms' }} />
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-neutral-6)] animate-bounce" style={{ animationDelay: '180ms', animationDuration: '900ms' }} />
@@ -127,7 +127,7 @@ export default function NewWorkflowPage() {
                   <SuperNovaStagingOrb size="sm" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="rounded-[var(--radius-xl)] rounded-tl-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)] whitespace-pre-line">
+                  <div className="rounded-[var(--radius-sm)] rounded-tl-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)] whitespace-pre-line">
                     {m.text}
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export default function NewWorkflowPage() {
 
             {m.role === 'user' && (
               <div className="flex justify-end sn-fade-in">
-                <div className="max-w-[75%] rounded-[var(--radius-xl)] rounded-tr-[var(--radius-sm)] bg-[var(--color-neutral-4)] px-4 py-2.5 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-12)]">
+                <div className="max-w-[75%] rounded-[var(--radius-sm)] rounded-tr-[var(--radius-2xs)] bg-[var(--color-neutral-4)] px-4 py-2.5 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-12)]">
                   {m.text}
                 </div>
               </div>
@@ -156,9 +156,9 @@ export default function NewWorkflowPage() {
                         key={idea.label}
                         type="button"
                         onClick={() => handleIdeaSelect(idea)}
-                        className="flex items-center gap-2.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-accent-1)] hover:border-[var(--color-accent-4)] transition-colors cursor-pointer group/idea"
+                        className="flex items-center gap-2.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-accent-1)] hover:border-[var(--color-accent-4)] transition-colors cursor-pointer group/idea"
                       >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] group-hover/idea:bg-[var(--color-accent-2)] transition-colors">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] group-hover/idea:bg-[var(--color-accent-2)] transition-colors">
                           <Icon size={13} className="text-[var(--color-neutral-7)] group-hover/idea:text-[var(--color-accent-9)] transition-colors" aria-hidden />
                         </span>
                         <span className="flex-1 truncate">{idea.label}</span>
@@ -181,7 +181,7 @@ export default function NewWorkflowPage() {
 
       {/* Composer */}
       <div className="shrink-0 border-t border-[var(--border-default)] px-[var(--space-2xl)] py-4" style={{ maxWidth: 680, width: '100%', margin: '0 auto', alignSelf: 'center' }}>
-        <div className="flex items-end gap-2 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
+        <div className="flex items-end gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
           <textarea
             ref={composerRef}
             value={draft}

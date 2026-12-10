@@ -25,7 +25,7 @@ export function CreatedForYou({ items, creating, onOpenReport }: {
         const Icon = item.kind === 'pm' ? CalendarClock : isReport ? BarChart3 : FileText
         const body = (
           <>
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-accent-1)] text-[var(--color-accent-9)]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-accent-1)] text-[var(--color-accent-9)]">
               {isDoc ? <Image src="/images/integrations/google-docs.svg" alt="" width={12} height={16} /> : <Icon size={14} />}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -37,7 +37,7 @@ export function CreatedForYou({ items, creating, onOpenReport }: {
             {isDoc && <ExternalLink size={14} className="shrink-0 text-[var(--color-neutral-8)]" />}
           </>
         )
-        const cls = 'flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2 transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-neutral-6)] nova-row-pop'
+        const cls = 'flex shrink-0 items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2 transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-neutral-6)] nova-row-pop'
         if (isReport) {
           return (
             <button key={item.id} type="button" onClick={() => onOpenReport?.(item.id)} className={`${cls} text-left cursor-pointer`}>{body}</button>
@@ -51,7 +51,7 @@ export function CreatedForYou({ items, creating, onOpenReport }: {
       })}
 
       {creating && (
-        <div className="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2">
+        <div className="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2">
           <Skeleton className="h-7 w-7" rounded="lg" />
           <div className="flex flex-1 flex-col gap-1.5">
             <Skeleton className="h-3.5 w-3/4" />

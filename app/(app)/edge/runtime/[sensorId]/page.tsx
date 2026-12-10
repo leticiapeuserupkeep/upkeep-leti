@@ -176,7 +176,7 @@ export default function RuntimeDetailPage() {
           <div className="relative">
             <button
               onClick={() => setShowRangePicker((v) => !v)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
             >
               <Calendar size={14} className="text-[var(--color-neutral-7)]" />
               {getRangeLabel()}
@@ -186,14 +186,14 @@ export default function RuntimeDetailPage() {
             {showRangePicker && (
               <>
                 <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setShowRangePicker(false)} />
-                <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
+                <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
                   {/* Presets */}
                   <div className="flex flex-col gap-0.5 mb-[var(--space-sm)]">
                     {rangePresets.map((p) => (
                       <button
                         key={p.key}
                         onClick={() => selectPreset(p.key)}
-                        className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
+                        className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-legacy-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
                           rangePreset === p.key
                             ? 'bg-[var(--color-accent-1)] text-[var(--color-accent-9)]'
                             : 'text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'
@@ -217,14 +217,14 @@ export default function RuntimeDetailPage() {
                         type="date"
                         value={customFrom}
                         onChange={(e) => setCustomFrom(e.target.value)}
-                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                       />
                       <span className="text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)]">to</span>
                       <input
                         type="date"
                         value={customTo}
                         onChange={(e) => setCustomTo(e.target.value)}
-                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                       />
                     </div>
                     <Button variant="primary" size="sm" className="w-full mt-[var(--space-sm)]" onClick={applyCustomRange}>
@@ -304,12 +304,12 @@ export default function RuntimeDetailPage() {
 
             {/* Peak + Minimum stacked */}
             <div className="flex flex-col gap-[var(--space-sm)] hidden">
-              <div className="flex items-center gap-[var(--space-sm)] flex-1 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)]">
+              <div className="flex items-center gap-[var(--space-sm)] flex-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)]">
                 <TrendingUp size={16} className="text-[var(--color-error)] shrink-0" />
                 <span className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)] font-medium">Peak day</span>
                 <span className="text-[length:var(--font-size-base)] font-bold text-[var(--color-error)] ml-auto">{sensor.peakDay.hours} h</span>
               </div>
-              <div className="flex items-center gap-[var(--space-sm)] flex-1 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)]">
+              <div className="flex items-center gap-[var(--space-sm)] flex-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)]">
                 <Minus size={16} className="text-[var(--color-neutral-7)] shrink-0" />
                 <span className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)] font-medium">Minimum</span>
                 <span className="text-[length:var(--font-size-base)] font-bold text-[var(--color-neutral-12)] ml-auto">{chartMin} h</span>
@@ -326,7 +326,7 @@ export default function RuntimeDetailPage() {
           <CardHeader
             action={
               sensor.runtimeThreshold != null ? (
-                <span className="inline-flex items-center gap-1 px-3 py-2 rounded-[var(--radius-md)] bg-[var(--color-white)] border border-[var(--border-default)] text-[length:var(--font-size-xs)] font-semibold text-[var(--color-neutral-11)]">
+                <span className="inline-flex items-center gap-1 px-3 py-2 rounded-[var(--radius-legacy-md)] bg-[var(--color-white)] border border-[var(--border-default)] text-[length:var(--font-size-xs)] font-semibold text-[var(--color-neutral-11)]">
                   <Zap size={11} className="text-[var(--color-warning)]" />
                   Threshold: {sensor.runtimeThreshold} AMP
                 </span>
@@ -426,7 +426,7 @@ export default function RuntimeDetailPage() {
                         />
                         <button
                           onClick={() => setMeterDeleted(true)}
-                          className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-sm)] hover:bg-[var(--color-error-light)] cursor-pointer shrink-0 hidden"
+                          className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-2xs)] hover:bg-[var(--color-error-light)] cursor-pointer shrink-0 hidden"
                           aria-label="Delete meter"
                         >
                           <Trash2 size={13} className="text-[var(--color-error)]" />
@@ -684,7 +684,7 @@ function DayReadingsTable({ day, threshold, avgDailyHours }: { day: DailyRuntime
       </CardHeader>
       <CardBody>
         {/* Timeline visualisation */}
-        <div className="flex gap-[2px] mb-[var(--space-md)] rounded-[var(--radius-md)] overflow-hidden">
+        <div className="flex gap-[2px] mb-[var(--space-md)] rounded-[var(--radius-legacy-md)] overflow-hidden">
           {readings.map((r, i) => (
             <div
               key={i}
@@ -707,7 +707,7 @@ function DayReadingsTable({ day, threshold, avgDailyHours }: { day: DailyRuntime
         </div>
 
         {/* Scrollable table */}
-        <div className="max-h-[320px] overflow-y-auto rounded-[var(--radius-md)] border border-[var(--border-subtle)]">
+        <div className="max-h-[320px] overflow-y-auto rounded-[var(--radius-legacy-md)] border border-[var(--border-subtle)]">
           <Table>
             <TableHeader>
               <TableRow>

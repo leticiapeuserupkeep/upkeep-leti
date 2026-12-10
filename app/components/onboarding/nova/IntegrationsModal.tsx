@@ -49,13 +49,13 @@ export function IntegrationsModal({ open, onOpenChange, connected, onConnect }: 
           return (
             <section key={category} className="flex flex-col gap-[var(--space-xs)]">
               <h3 className="text-[length:var(--font-size-xs)] font-medium uppercase tracking-[0.04em] text-[var(--color-neutral-9)]">{category}</h3>
-              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xl)] border border-[var(--border-default)]">
+              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-sm)] border border-[var(--border-default)]">
                 {group.map(app => {
                   const isConnected = connected.includes(app.id)
                   const isAuthorizing = authorizing === app.id
                   return (
                     <li key={app.id} className="flex items-center gap-2 px-3 py-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
                         <Image src={app.logo} alt="" width={18} height={18} />
                       </span>
                       <span className="min-w-0 flex-1 truncate text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{app.name}</span>

@@ -435,7 +435,7 @@ export default function AgentsPage() {
         <div className="flex items-center gap-[var(--space-sm)] px-[var(--space-md)] h-12 border-b border-[var(--border-default)] shrink-0">
           <button
             onClick={() => window.dispatchEvent(new Event('toggle-sidebar'))}
-            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
             aria-label="Toggle sidebar"
           >
             <PanelLeft size={20} className="text-[color:var(--color-neutral-7)]" />
@@ -451,7 +451,7 @@ export default function AgentsPage() {
                 placeholder="Search"
                 value={rosterSearch}
                 onChange={(e) => setRosterSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-[length:var(--font-size-sm)] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors"
+                className="w-full pl-9 pr-3 py-2 text-[length:var(--font-size-sm)] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors"
               />
             </div>
           </div>
@@ -497,7 +497,7 @@ export default function AgentsPage() {
             {/* Multi Agent */}
             <button
               onClick={() => setSelectedId('team')}
-              className={`w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-xl)] mb-1 cursor-pointer transition-all duration-[var(--duration-fast)] ${
+              className={`w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-sm)] mb-1 cursor-pointer transition-all duration-[var(--duration-fast)] ${
                 isTeamChat
                   ? 'bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]'
                   : 'border border-transparent hover:bg-[var(--color-neutral-2)]'
@@ -524,7 +524,7 @@ export default function AgentsPage() {
             {isNewAgent && (
               <button
                 onClick={() => { setSelectedId('new'); resetToWelcome() }}
-                className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-xl)] mb-1 cursor-pointer transition-all duration-[var(--duration-fast)] bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]"
+                className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-sm)] mb-1 cursor-pointer transition-all duration-[var(--duration-fast)] bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]"
               >
                 <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-accent-9)] shrink-0">
                   <span className="text-[length:var(--font-size-md)] font-bold text-white">A</span>
@@ -560,7 +560,7 @@ export default function AgentsPage() {
             <span className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)]">
               {chatHeaderName}
             </span>
-            <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
+            <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
               <Settings size={16} className="text-[var(--color-neutral-7)]" />
             </button>
           </div>
@@ -766,7 +766,7 @@ function TeammateRosterCard({
 
   return (
     <div
-      className={`group relative w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-xl)] mb-1 cursor-pointer transition-colors duration-[var(--duration-fast)] ${
+      className={`group relative w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-sm)] mb-1 cursor-pointer transition-colors duration-[var(--duration-fast)] ${
         isSelected ? 'bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]' : 'border border-transparent hover:bg-[var(--color-neutral-2)]'
       }`}
       onClick={onSelect}
@@ -795,7 +795,7 @@ function TeammateRosterCard({
       <div className="flex items-center gap-0.5 shrink-0">
         <button
           onClick={(e) => { e.stopPropagation(); onToggleFavorite() }}
-          className={`flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] transition-all duration-[var(--duration-fast)] ${
+          className={`flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] transition-all duration-[var(--duration-fast)] ${
             isFavorite
               ? 'text-[var(--color-accent-9)] hover:bg-[var(--color-neutral-4)]'
               : 'text-[var(--color-neutral-8)] opacity-0 group-hover:opacity-100 hover:bg-[var(--color-neutral-4)] hover:text-[var(--color-accent-9)]'
@@ -807,7 +807,7 @@ function TeammateRosterCard({
         <div className="relative">
           <button
             onClick={(e) => { e.stopPropagation(); onMenuToggle() }}
-            className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] text-[var(--color-neutral-8)] opacity-0 group-hover:opacity-100 hover:bg-[var(--color-neutral-4)] hover:text-[var(--color-neutral-11)] transition-all duration-[var(--duration-fast)]"
+            className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-8)] opacity-0 group-hover:opacity-100 hover:bg-[var(--color-neutral-4)] hover:text-[var(--color-neutral-11)] transition-all duration-[var(--duration-fast)]"
             aria-label="More actions"
           >
             <MoreHorizontal size={14} />
@@ -924,7 +924,7 @@ function MessageBubble({
               return (
                 <span
                   key={s.id}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-md)] bg-[var(--color-neutral-2)] text-[length:var(--font-size-xs)] text-[var(--color-neutral-9)] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-2)] text-[length:var(--font-size-xs)] text-[var(--color-neutral-9)] font-medium"
                 >
                   {s.name} {stars}
                 </span>

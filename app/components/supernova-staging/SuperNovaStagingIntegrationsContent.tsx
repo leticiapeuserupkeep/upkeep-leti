@@ -314,7 +314,7 @@ function IntegrationLogo({ name, slug }: { name: string; slug: string }) {
   if (failed) {
     return (
       <span
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-xs)] font-semibold text-[var(--color-neutral-10)]"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-xs)] font-semibold text-[var(--color-neutral-10)]"
         aria-hidden
       >
         {name.slice(0, 1)}
@@ -363,7 +363,7 @@ function IntegrationCard({
   connected: boolean
 }) {
   return (
-    <div className="sn-staging-integration-card-enter relative flex gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 shadow-[var(--shadow-xs)] transition-shadow duration-[var(--duration-fast)] hover:shadow-[var(--shadow-sm)]">
+    <div className="sn-staging-integration-card-enter relative flex gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 shadow-[var(--shadow-xs)] transition-shadow duration-[var(--duration-fast)] hover:shadow-[var(--shadow-sm)]">
       {connected && (
         <span
           className="absolute right-2 top-2 z-[1] inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-success)] text-white shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-success)_25%,transparent)] ring-2 ring-[var(--surface-primary)]"
@@ -395,7 +395,7 @@ export function SuperNovaStagingIntegrationsContent() {
       </p>
 
       <div
-        className="flex w-full rounded-[var(--radius-xl)] bg-[var(--color-neutral-3)] p-1"
+        className="flex w-full rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] p-1"
         role="tablist"
         aria-label="Integration source"
       >
@@ -403,7 +403,7 @@ export function SuperNovaStagingIntegrationsContent() {
           type="button"
           role="tab"
           aria-selected={mainTab === 'apps'}
-          className={`min-h-10 flex-1 rounded-[var(--radius-lg)] px-3 py-2.5 text-[length:var(--font-size-sm)] font-medium transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-7)] focus-visible:ring-offset-2 ${
+          className={`min-h-10 flex-1 rounded-[var(--radius-xs)] px-3 py-2.5 text-[length:var(--font-size-sm)] font-medium transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-7)] focus-visible:ring-offset-2 ${
             mainTab === 'apps'
               ? 'bg-[var(--surface-primary)] text-[var(--color-neutral-12)] shadow-[var(--shadow-xs)]'
               : 'text-[var(--color-neutral-8)] hover:text-[var(--color-neutral-11)]'
@@ -416,7 +416,7 @@ export function SuperNovaStagingIntegrationsContent() {
           type="button"
           role="tab"
           aria-selected={mainTab === 'messaging'}
-          className={`min-h-10 flex-1 rounded-[var(--radius-lg)] px-3 py-2.5 text-[length:var(--font-size-sm)] font-medium transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-7)] focus-visible:ring-offset-2 ${
+          className={`min-h-10 flex-1 rounded-[var(--radius-xs)] px-3 py-2.5 text-[length:var(--font-size-sm)] font-medium transition-colors duration-[var(--duration-fast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-7)] focus-visible:ring-offset-2 ${
             mainTab === 'messaging'
               ? 'bg-[var(--surface-primary)] text-[var(--color-neutral-12)] shadow-[var(--shadow-xs)]'
               : 'text-[var(--color-neutral-8)] hover:text-[var(--color-neutral-11)]'

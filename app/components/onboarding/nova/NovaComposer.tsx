@@ -152,11 +152,11 @@ export const NovaComposer = forwardRef<NovaComposerHandle, {
     }
 
     return (
-      <div className={gradientBorder ? 'nova-glow w-full rounded-[var(--radius-2xl)]' : 'contents'}>
+      <div className={gradientBorder ? 'nova-glow w-full rounded-[var(--radius-md)]' : 'contents'}>
       <div className={`w-full bg-[var(--surface-primary)] transition-shadow duration-[var(--duration-fast)] ${
         gradientBorder
-          ? 'rounded-[calc(var(--radius-2xl)-1px)]'
-          : 'rounded-[var(--radius-2xl)] border border-[var(--color-accent-7)] shadow-[var(--shadow-sm)] focus-within:shadow-[var(--shadow-brand-glow)]'
+          ? 'rounded-[calc(var(--radius-md)-1px)]'
+          : 'rounded-[var(--radius-md)] border border-[var(--color-accent-7)] shadow-[var(--shadow-sm)] focus-within:shadow-[var(--shadow-brand-glow)]'
       }`}>
         <label htmlFor="nova-onboarding-composer" className="sr-only">Ask Nova anything</label>
         <div className="relative">

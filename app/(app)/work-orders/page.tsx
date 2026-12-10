@@ -43,6 +43,17 @@ interface WorkOrderItem {
 
 /* ── Mock Data ── */
 
+/** The list opens with these (not the empty state). New work orders are numbered after them. */
+const INITIAL_WORK_ORDERS: WorkOrderItem[] = [
+  { id: 'wo-seed-1', woNumber: '001', title: 'Replace conveyor belt #3', description: 'Belt shows wear along the left edge', dueDate: 'Dec 12, 2026', startDate: 'Dec 9, 2026', status: 'In Progress', priority: 'High', category: 'Damage', hasAlert: true },
+  { id: 'wo-seed-2', woNumber: '002', title: 'Monthly lubrication – Press 4', description: 'Recurring PM, every 30 days', dueDate: 'Dec 15, 2026', startDate: 'Dec 15, 2026', status: 'Open', priority: 'Medium', category: 'Preventative' },
+  { id: 'wo-seed-3', woNumber: '003', title: 'Inspect fire extinguishers – Building A', description: 'Quarterly safety walkthrough', dueDate: 'Dec 18, 2026', status: 'Open', priority: 'Medium', category: 'Safety' },
+  { id: 'wo-seed-4', woNumber: '004', title: 'Fix hydraulic leak on forklift #2', description: 'Fluid pooling under the mast', dueDate: 'Dec 10, 2026', startDate: 'Dec 8, 2026', status: 'On Hold', priority: 'High', category: 'Damage' },
+  { id: 'wo-seed-5', woNumber: '005', title: 'Replace HVAC filters – Unit 3', description: 'Filter change', dueDate: 'Dec 20, 2026', status: 'Open', priority: 'Low', category: 'Preventative' },
+  { id: 'wo-seed-6', woNumber: '006', title: 'Check panel wiring in Line 2', description: 'Breaker tripped twice this week', dueDate: 'Dec 11, 2026', startDate: 'Dec 9, 2026', status: 'In Progress', priority: 'High', category: 'Electrical' },
+  { id: 'wo-seed-7', woNumber: '007', title: 'Upgrade PLC firmware – Packaging line', description: 'Vendor patch 4.2', dueDate: 'Jan 8, 2027', status: 'Open', priority: 'Low', category: 'Upgrade' },
+  { id: 'wo-seed-8', woNumber: '008', title: 'Replace forklift batteries', description: 'Battery wear is typical for fleet use', dueDate: 'Dec 5, 2026', startDate: 'Dec 2, 2026', status: 'Complete', priority: 'Medium', category: 'Preventative' },
+]
 
 /* ── Status Config ── */
 
@@ -100,7 +111,7 @@ function RowCheckbox({
         e.stopPropagation()
         onChange()
       }}
-      className={`w-[18px] h-[18px] rounded-[var(--radius-sm)] border flex items-center justify-center cursor-pointer transition-all duration-[var(--duration-fast)] select-none ${
+      className={`w-[18px] h-[18px] rounded-[var(--radius-2xs)] border flex items-center justify-center cursor-pointer transition-all duration-[var(--duration-fast)] select-none ${
         checked || indeterminate
           ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]'
           : 'border-[var(--color-neutral-5)] bg-[var(--surface-primary)] hover:border-[var(--color-neutral-7)]'
@@ -132,7 +143,7 @@ function FilterChip({
   return (
     <button
       type="button"
-      className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-[var(--radius-md)] border text-[length:var(--font-size-sm)] font-medium whitespace-nowrap transition-colors duration-[var(--duration-fast)] cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-[var(--radius-legacy-md)] border text-[length:var(--font-size-sm)] font-medium whitespace-nowrap transition-colors duration-[var(--duration-fast)] cursor-pointer ${
         active
           ? 'border-[var(--color-accent-9)] text-[var(--color-accent-9)] bg-[var(--color-accent-1)]'
           : 'border-[var(--border-default)] text-[var(--color-neutral-9)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-3)]'
@@ -203,7 +214,7 @@ function BulkMoreMenu({ onExport }: { onExport?: () => void }) {
       ? createPortal(
           <div
             ref={menuRef}
-            className="fixed z-[9999] w-[160px] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 dropdown-animate"
+            className="fixed z-[9999] w-[160px] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 dropdown-animate"
             style={{ bottom: pos.bottom, right: pos.right }}
           >
             <button
@@ -249,7 +260,7 @@ function BulkMoreMenu({ onExport }: { onExport?: () => void }) {
           e.stopPropagation()
           setOpen((o) => !o)
         }}
-        className="shrink-0 p-1 rounded-[var(--radius-sm)] hover:bg-white/10 transition-colors cursor-pointer"
+        className="shrink-0 p-1 rounded-[var(--radius-2xs)] hover:bg-white/10 transition-colors cursor-pointer"
         aria-label="More actions"
       >
         <MoreHorizontal size={16} />
@@ -297,7 +308,7 @@ function ExportModal({
         />
         <Dialog.Content
           data-dialog-content
-          className="fixed left-1/2 top-1/2 z-[var(--z-modal)] w-full max-w-[640px] max-h-[85vh] rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] focus:outline-none flex flex-col overflow-hidden"
+          className="fixed left-1/2 top-1/2 z-[var(--z-modal)] w-full max-w-[640px] max-h-[85vh] rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] focus:outline-none flex flex-col overflow-hidden"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-[var(--space-xl)] pt-[var(--space-xl)] pb-[var(--space-md)]">
@@ -322,7 +333,7 @@ function ExportModal({
                     key={f}
                     type="button"
                     onClick={() => setFormat(f)}
-                    className={`flex items-center gap-3 p-3 rounded-[var(--radius-lg)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
+                    className={`flex items-center gap-3 p-3 rounded-[var(--radius-xs)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
                       selected
                         ? 'border-[var(--color-accent-9)] bg-[var(--color-accent-1)]'
                         : 'border-[var(--border-default)] hover:bg-[var(--color-neutral-2)]'
@@ -340,7 +351,7 @@ function ExportModal({
                       )}
                     </span>
                     <div
-                      className={`w-10 h-12 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 border ${
+                      className={`w-10 h-12 rounded-[var(--radius-legacy-md)] flex items-center justify-center shrink-0 border ${
                         f === 'csv'
                           ? 'bg-[var(--color-success-light)] border-[var(--color-success-border)]'
                           : 'bg-[var(--color-error-light)] border-[var(--color-error-border)]'
@@ -375,7 +386,7 @@ function ExportModal({
                   <button
                     type="button"
                     onClick={() => setTemplate('bulk')}
-                    className={`p-4 rounded-[var(--radius-lg)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
+                    className={`p-4 rounded-[var(--radius-xs)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
                       template === 'bulk'
                         ? 'border-[var(--color-accent-9)] bg-[var(--color-accent-1)]'
                         : 'border-[var(--border-default)] hover:bg-[var(--color-neutral-2)]'
@@ -399,7 +410,7 @@ function ExportModal({
                   <button
                     type="button"
                     onClick={() => setTemplate('individual')}
-                    className={`p-4 rounded-[var(--radius-lg)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
+                    className={`p-4 rounded-[var(--radius-xs)] border text-left transition-colors duration-[var(--duration-fast)] cursor-pointer ${
                       template === 'individual'
                         ? 'border-[var(--color-accent-9)] bg-[var(--color-accent-1)]'
                         : 'border-[var(--border-default)] hover:bg-[var(--color-neutral-2)]'
@@ -480,7 +491,7 @@ const WO_TEMPLATES: ModuleTemplate[] = [
 
 export default function WorkOrdersPage() {
   // Only what this user (or Nova, during setup) actually created.
-  const [workOrders, setWorkOrders] = useState<WorkOrderItem[]>([])
+  const [workOrders, setWorkOrders] = useState<WorkOrderItem[]>(INITIAL_WORK_ORDERS)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [showToast, setShowToast] = useState(false)
   const [searchValue, setSearchValue] = useState('')
@@ -780,7 +791,7 @@ export default function WorkOrdersPage() {
           className="fixed bottom-6 z-[var(--z-toast)] toast-animate pointer-events-none"
           style={{ left: 'calc(280px + (100vw - 280px) / 2)', transform: 'translateX(-50%)' }}
         >
-          <div className="flex items-center gap-4 px-4 py-2.5 rounded-[var(--radius-xl)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-xl)] pointer-events-auto">
+          <div className="flex items-center gap-4 px-4 py-2.5 rounded-[var(--radius-sm)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-xl)] pointer-events-auto">
             <span className="text-[length:var(--font-size-sm)] font-semibold whitespace-nowrap">
               {selectedCount} selected
             </span>
@@ -800,7 +811,7 @@ export default function WorkOrdersPage() {
             <button
               type="button"
               onClick={deselectAll}
-              className="shrink-0 p-1 rounded-[var(--radius-sm)] hover:bg-white/10 transition-colors cursor-pointer"
+              className="shrink-0 p-1 rounded-[var(--radius-2xs)] hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Dismiss"
             >
               <X size={14} />
@@ -812,7 +823,7 @@ export default function WorkOrdersPage() {
       {/* ── Export Status Banner ── */}
       {showToast && (
         <div className="absolute bottom-5 right-5 z-[var(--z-toast)] banner-animate max-w-[400px]">
-          <div className="relative flex items-start gap-2.5 pl-3.5 pr-2 pt-2.5 pb-3 rounded-[var(--radius-lg)] bg-[var(--color-accent-1)] border border-[var(--color-accent-4)] shadow-[var(--shadow-lg)] overflow-hidden">
+          <div className="relative flex items-start gap-2.5 pl-3.5 pr-2 pt-2.5 pb-3 rounded-[var(--radius-xs)] bg-[var(--color-accent-1)] border border-[var(--color-accent-4)] shadow-[var(--shadow-lg)] overflow-hidden">
             <div className="flex-1 min-w-0">
               <p className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)] leading-snug">
                 Generating PDF...

@@ -99,7 +99,10 @@ export function ModuleEmptyState({
           onPick={card => { const s = suggestions.find(x => x.id === card.id); if (s) onSuggest(s) }}
         />
         {/* Ask Nova: the arrow stays disabled until something is typed. */}
-        <NovaComposer ref={composer} onSend={text => { setAsked(true); onAskNova(text) }} placeholder={`Describe the ${noun.toLowerCase()} you want to create…`} gradientBorder />
+        {/* data-ai-composer: Lumen's corner dock hides while an AI box is on the page */}
+        <div data-ai-composer>
+          <NovaComposer ref={composer} onSend={text => { setAsked(true); onAskNova(text) }} placeholder={`Describe the ${noun.toLowerCase()} you want to create…`} gradientBorder />
+        </div>
         {!asked && (
           <div className={`grid gap-3 ${onUseTemplate ? 'grid-cols-2' : 'grid-cols-1'}`}>
             <StartOption icon={Pointer} label={createLabel} onClick={onCreate} />
@@ -117,7 +120,7 @@ function StartOption({ icon: Icon, label, onClick }: { icon: LucideIcon; label: 
     <button
       type="button"
       onClick={onClick}
-      className="group flex items-center gap-3 rounded-[var(--radius-xl)] bg-[var(--color-neutral-2)] px-[var(--space-md)] py-3.5 text-left transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-3)] cursor-pointer"
+      className="group flex items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--color-neutral-2)] px-[var(--space-md)] py-3.5 text-left transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-3)] cursor-pointer"
     >
       <Icon size={20} strokeWidth={1.5} className="shrink-0 text-[var(--color-neutral-12)]" />
       <span className="flex-1 text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{label}</span>

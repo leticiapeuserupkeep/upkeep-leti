@@ -64,7 +64,7 @@ export function DashboardWidget({
       {isRemovable && onRemove && (
         <button
           onClick={() => onRemove(widgetId)}
-          className="absolute top-2 right-2 z-10 flex items-center justify-center w-6 h-6 rounded-[var(--radius-md)] text-[var(--color-neutral-7)] hover:text-[var(--color-error)] hover:bg-[var(--color-error-light)] opacity-0 group-hover:opacity-100 transition-all duration-[var(--duration-fast)] cursor-pointer"
+          className="absolute top-2 right-2 z-10 flex items-center justify-center w-6 h-6 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-7)] hover:text-[var(--color-error)] hover:bg-[var(--color-error-light)] opacity-0 group-hover:opacity-100 transition-all duration-[var(--duration-fast)] cursor-pointer"
           aria-label={`Remove ${title} from dashboard`}
         >
           <X size={14} />

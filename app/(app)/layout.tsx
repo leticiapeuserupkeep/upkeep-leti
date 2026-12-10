@@ -14,16 +14,24 @@ import { DashboardProvider } from '@/app/lib/dashboard/dashboard-context'
 import { setupStore, useSetupState } from '@/app/lib/onboarding/setup-store'
 import { WelcomeScreen } from '@/app/components/onboarding/nova/WelcomeScreen'
 import { PlansModal } from '@/app/components/billing/PlansModal'
+import { LumenDock } from '@/app/components/ranger/LumenDock'
+import { lumen, useLumenConversation } from '@/app/lib/lumen/conversation'
+import { LumenChatHeaderActions, RANGER_BACKDROP, TOGGLE_SIDEBAR_EVENT } from '@/app/components/ranger/LumenDrawer'
 import { PlanTag } from '@/app/components/billing/PlanTag'
 import { OPEN_PLANS_EVENT, openPlans } from '@/app/lib/billing/trial-usage'
 import type { PlanId } from '@/app/lib/billing/plans'
 import { TrialBadge } from '@/app/components/dashboard/TrialBadge'
+import { RANGER_SCREENS, rangerScreenFromPath } from '@/app/lib/ranger/screens'
+import { sendRangerCommand, useRangerNav } from '@/app/lib/ranger/bridge'
 
 import { runtimeSensors } from '@/app/lib/edge-data'
 import { sites } from '@/app/lib/mock-data'
 import type { Role } from '@/app/lib/models'
 
 function getPageTitle(pathname: string): string {
+  const rangerScreen = rangerScreenFromPath(pathname)
+  if (rangerScreen) return `Ranger · ${RANGER_SCREENS[rangerScreen].label}`
+  if (pathname === '/chat') return 'Ask Lumen'
   if (pathname.startsWith('/work-orders')) return 'Work Orders'
   if (pathname.startsWith('/files')) return 'File Management'
   if (pathname.startsWith('/exports')) return 'File Management'
@@ -50,18 +58,34 @@ function getPageTitle(pathname: string): string {
   return 'Dashboard'
 }
 
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  // The rail plus the sidebar's width, for anything that sits right after it (the Lumen drawer and Lumen itself).
+  useEffect(() => {
+    document.documentElement.style.setProperty('--sidebar-w', sidebarCollapsed ? '128px' : '344px')
+  }, [sidebarCollapsed])
   const [role, setRole] = useState<Role>('supervisor')
   const [site, setSite] = useState('All Sites')
   const [timeRange, setTimeRange] = useState('Today')
   const [showAddRuntime, setShowAddRuntime] = useState(false)
 
   const pathname = usePathname()
+  // Content coming in beside the Lumen chat: from the full-size Chat it slides in from the right (the chat shrinks meanwhile, see LumenDrawer);
+  // between sections it fades. `n` alternates a/b classes so the same kind of change twice in a row restarts the animation.
+  const [nav, setNav] = useState<{ path: string; prev: string | null; n: number }>({ path: pathname, prev: null, n: 0 })
+  if (nav.path !== pathname) setNav({ path: pathname, prev: nav.path, n: nav.n + 1 })
+  const enter = nav.prev !== null && nav.path === pathname && pathname !== '/chat'
+    ? `${nav.prev === '/chat' ? 'lumen-section-slide' : 'lumen-section-fade'}-${nav.n % 2}`
+    : ''
   const isSupernovaStaging = pathname.startsWith('/supernova/staging')
 
   const handleCollapseSidebar = useCallback(() => setSidebarCollapsed(true), [])
   const handleToggleSidebar = useCallback(() => setSidebarCollapsed((p) => !p), [])
+  useEffect(() => {
+    window.addEventListener(TOGGLE_SIDEBAR_EVENT, handleToggleSidebar)
+    return () => window.removeEventListener(TOGGLE_SIDEBAR_EVENT, handleToggleSidebar)
+  }, [handleToggleSidebar])
 
   useEffect(() => {
     window.addEventListener('collapse-sidebar', handleCollapseSidebar)
@@ -101,6 +125,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   if (isWelcome && !welcomeOpened) setWelcomeOpened(true)
   const setup = useSetupState()
   const router = useRouter()
+  const lumenState = useLumenConversation()
   /** Opt out of setup for good, after confirming: the sidebar entry goes away and the user lands on their work. */
   const [hideSetupOpen, setHideSetupOpen] = useState(false)
   const dismissSetup = () => {
@@ -127,6 +152,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, [])
   const isCommandCenter = pathname.startsWith('/command-center')
   const isEdgeSensors = pathname === '/edge/sensors'
+  // Ranger screens fill the content area under the header (the page scrolls inside its frame).
+  const isRanger = rangerScreenFromPath(pathname) !== null
+  // While an app is open in Ranger, the top bar reads "Apps / <app>" ("Apps" goes back to all apps) instead of "Ranger · Chat".
+  const rangerNav = useRangerNav()
+  const openAppName = rangerNav.openApp && rangerNav.openApp !== 'market'
+    ? [...rangerNav.favorites, ...rangerNav.recent].find((app) => app.id === rangerNav.openApp)?.name ?? null
+    : null
+  const rangerCrumb = isRanger && openAppName ? (
+    <span className="flex items-center gap-[var(--space-sm)]">
+      <button type="button" onClick={() => sendRangerCommand({ cmd: 'market' })} className="cursor-pointer border-0 bg-transparent p-0 font-medium text-[var(--color-neutral-9)] hover:text-[var(--color-neutral-12)]">Apps</button>
+      <span className="text-[var(--color-neutral-7)]">/</span>
+      <span>{openAppName}</span>
+    </span>
+  ) : isRanger && rangerNav.openApp === 'market' ? 'Apps' : undefined
 
   const exportSensorReadings = useCallback(() => {
     const blob = new Blob([JSON.stringify(runtimeSensors, null, 2)], {
@@ -244,8 +283,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-[var(--surface-canvas)]">
-      <SideNav collapsed={sidebarCollapsed} />
+      <SideNav collapsed={sidebarCollapsed} site={site} onSiteChange={setSite} />
       <PlansModal open={plansOpen} onOpenChange={setPlansOpen} />
+      {/* Lumen in the corner, on every page (on Ranger only while an app is open), except the onboarding and the full-screen builders */}
+      {!isWelcome && !isCreateApp && <LumenDock />}
       <Modal open={hideSetupOpen} onOpenChange={setHideSetupOpen} maxWidth="420px">
         <ModalHeader title="Hide setup?" />
         <ModalBody>
@@ -260,16 +301,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </Modal>
 
       <div
-        // Nova's side panel sets --nova-panel-w while open, so the page makes
+        // The Lumen drawer (left, right after the sidebar) sets --lumen-drawer-w while open, so the page makes
         // room for it instead of sitting underneath.
-        style={{ marginRight: 'var(--nova-panel-w, 0px)', transition: 'margin-right 300ms cubic-bezier(0.32, 0.72, 0, 1)' }}
-        className={`flex flex-col flex-1 min-w-0 min-h-0 ${
-          isCommandCenter || isPMCreate ? 'h-screen overflow-hidden' : 'min-h-screen'
+        style={{ marginLeft: 'var(--lumen-drawer-w, 0px)', transition: 'margin-left 420ms cubic-bezier(0.32, 0.72, 0, 1)', ...(isRanger || pathname === '/chat' ? { background: RANGER_BACKDROP } : null) }}
+        className={`flex flex-col flex-1 min-w-0 min-h-0 ${enter} ${
+          isCommandCenter || isPMCreate || isRanger ? 'h-screen overflow-hidden' : 'min-h-screen'
         }`}
       >
         {!isCreateApp && !isAgents && !isBilling && !isFleetDetail && !isCommandCenter && !isPMCreate && (
           <TopBar
+            borderless={isRanger || pathname === '/chat'}
             title={title}
+            titleNode={rangerCrumb}
             role={role}
             site={site}
             timeRange={timeRange}
@@ -278,8 +321,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             onTimeRangeChange={setTimeRange}
             onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
             sites={sites}
-            minimal={isWelcome || pathname.startsWith('/locations') || pathname.startsWith('/assets') || pathname.startsWith('/parts') || isEdge || isStudioSection || pathname.startsWith('/exports') || pathname.startsWith('/files') || isWorkOrders || pathname.startsWith('/scheduler') || isPMList}
+            minimal={isWelcome || isRanger || pathname === '/chat' || pathname.startsWith('/locations') || pathname.startsWith('/assets') || pathname.startsWith('/parts') || isEdge || isStudioSection || pathname.startsWith('/exports') || pathname.startsWith('/files') || isWorkOrders || pathname.startsWith('/scheduler') || isPMList}
             backHref={isRuntimeDetail ? '/edge/runtime' : undefined}
+            onClose={lumenState.open && pathname !== '/chat' ? () => { lumen.setOrigin(null); router.push('/chat') } : undefined}
             afterTitle={isEdgeSensors ? (
               <Button
                 variant="secondary"
@@ -292,7 +336,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 Export Readings
               </Button>
             ) : isWorkOrders && !isWorkOrdersEmpty ? (
-              <button className="inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
+              <button className="inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
                 <LayoutGrid size={14} className="text-[var(--color-neutral-7)]" />
                 Table
                 <ChevronDown size={12} className="text-[var(--color-neutral-7)]" />
@@ -326,7 +370,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ) : sectionPlan ? (
               <PlanTag plan={sectionPlan} />
             ) : undefined}
-            actions={isScheduler ? (
+            actions={pathname === '/chat' ? <LumenChatHeaderActions /> : isScheduler ? (
               <div id="scheduler-header-actions" className="flex items-center gap-[var(--space-sm)]" />
             ) : getActions()}
           />
@@ -343,6 +387,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <div
               className={`flex flex-col flex-1 w-full min-h-0 ${
                 isCommandCenter ? 'overflow-hidden' : ''
+              } ${
+                // Ranger's frame is pulled up over the top bar while an app is open (see RangerFrame), so it must not be clipped
+                // here, and it sits above the bar (z-sticky).
+                isRanger ? 'relative z-30' : ''
               }`}
             >
               {/* Kept mounted once opened, hidden elsewhere — the chat keeps its

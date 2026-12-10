@@ -61,7 +61,7 @@ export function RuntimeCard({ sensor, selected = false, onSelectChange, onEdit, 
     <>
       <Link
         href={`/edge/runtime/${sensor.id}`}
-        className={`group flex flex-col rounded-[var(--radius-xl)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)] hover:shadow-none border border-transparent hover:border-[var(--color-neutral-6)] transition-all duration-[var(--duration-normal)] ease-[var(--ease-default)] h-full ${
+        className={`group flex flex-col rounded-[var(--radius-sm)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)] hover:shadow-none border border-transparent hover:border-[var(--color-neutral-6)] transition-all duration-[var(--duration-normal)] ease-[var(--ease-default)] h-full ${
           selected ? 'ring-2 ring-[var(--color-accent-9)]' : ''
         }`}
       >
@@ -126,7 +126,7 @@ export function RuntimeCard({ sensor, selected = false, onSelectChange, onEdit, 
               </span>
               <span
                 onClick={(e) => { e.preventDefault(); setShowMeterModal(true) }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-lg)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-medium cursor-pointer hover:bg-[var(--color-accent-10)] transition-colors duration-[var(--duration-fast)]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-xs)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-medium cursor-pointer hover:bg-[var(--color-accent-10)] transition-colors duration-[var(--duration-fast)]"
               >
                 <Pencil size={13} />
                 Edit Details

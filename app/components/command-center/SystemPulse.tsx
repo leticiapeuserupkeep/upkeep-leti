@@ -68,7 +68,7 @@ export function SystemPulseKPIs({ skipEntrance = true, slotStart = 1 }: SystemPu
       {metrics.map((m, i) => (
         <div
           key={m.label}
-          className={`flex flex-col gap-1 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 ${skipEntrance ? '' : 'opacity-0'}`}
+          className={`flex flex-col gap-1 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 ${skipEntrance ? '' : 'opacity-0'}`}
           style={
             skipEntrance
               ? undefined
@@ -103,7 +103,7 @@ export { SupernovaSavingsCard }
 
 function SupernovaSavingsCard() {
   return (
-    <div className="flex flex-col gap-3 rounded-[var(--radius-2xl)] border border-white/15 bg-gradient-to-br from-[var(--color-accent-9)] via-[var(--color-accent-10)] to-[var(--color-accent-12)] p-4 shadow-sm">
+    <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-white/15 bg-gradient-to-br from-[var(--color-accent-9)] via-[var(--color-accent-10)] to-[var(--color-accent-12)] p-4 shadow-sm">
       <div className="flex items-stretch gap-4">
         <div className="flex flex-1 min-w-0 flex-col gap-1">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/75">

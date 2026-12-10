@@ -42,7 +42,7 @@ export function ManageWidgets({
         </CardHeader>
         <CardBody>
           <div className="flex items-center gap-3 mb-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-lg)] bg-[var(--color-accent-1)]">
+            <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-xs)] bg-[var(--color-accent-1)]">
               <LayoutGrid size={20} className="text-[var(--color-accent-9)]" />
             </div>
             <div>
@@ -83,7 +83,7 @@ export function ManageWidgets({
                 return (
                   <div
                     key={widget.id}
-                    className="flex items-center gap-3 py-2.5 px-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-2)] transition-colors"
+                    className="flex items-center gap-3 py-2.5 px-2 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-2)] transition-colors"
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">

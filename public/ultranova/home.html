@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<script>/* ranger-redirect: opened on its own (not inside UpKeep's frame), the page goes to its UpKeep route so the sidenav and header stay. ?cms=1 keeps it standalone (used for design captures). */
+  try { if (window.top === window && !/[?&]cms=1/.test(location.search)) location.replace('/ranger/chat'); } catch (e) {}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranger by UpKeep</title>
+<script>/* inside the UpKeep CMS (an iframe the CMS marks with data-ranger-frame): the CMS keeps its own sidebar and header, so Ranger hides its own (see "Inside the CMS" in ultranova.css) */
+  try { if ((window.frameElement && window.frameElement.hasAttribute('data-ranger-frame')) || /[?&]cms=1/.test(location.search)) document.documentElement.classList.add('in-cms'); } catch (e) {}</script>
 <script>/* theme before paint: light by default (matches UpKeep), dark if chosen before */
   try { if (localStorage.getItem('ultranova.theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   try { if (sessionStorage.getItem('ultranova.intro')) document.documentElement.classList.add('arriving'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ultranova.css">
 <style>
   /* Home (the screen you land on after onboarding): glass sidebar, centered assistant greeting, chat bar.
@@ -1377,6 +1381,7 @@
     html.theming .un-toggle__track, html.theming .un-toggle__track::after { transition: transform 0.3s var(--ease), background 0.3s var(--ease); }
 </style>
 <link rel="stylesheet" href="mobile.css">   <!-- phone layout (≤600px): top bar, bottom tabs, full-screen app and chat -->
+<link rel="stylesheet" href="ds-skin.css">   <!-- inside UpKeep: chat, apps and the task panel use the design system -->
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -1526,11 +1531,13 @@
     </div>
 
     <section class="stage" aria-labelledby="hello">
-      <div class="assistant"><div data-robot="hero" data-variant="1"></div></div>
-      <p class="bot-hi" id="botHi" aria-live="polite"></p>
-      <div class="greeting">
-        <h1 id="hello">Hi Leti, I’m <span class="aname">Lumen</span></h1>
-        <p>I can keep an eye on your work orders, assets and parts, and prepare what comes next.</p>
+      <div class="hero">   <!-- mascot + greeting: fills the height above the cards and centers vertically (inside the CMS) -->
+        <div class="assistant"><div data-robot="hero" data-variant="1"></div></div>
+        <p class="bot-hi" id="botHi" aria-live="polite"></p>
+        <div class="greeting">
+          <h1 id="hello">Hi Leti, I’m <span class="aname">Lumen</span></h1>
+          <p>Here to help you get things done, even when you’re away.</p>
+        </div>
       </div>
       <div class="wows" id="wows" role="group" aria-label="Things I can do for you"></div>
     </section>
@@ -1575,6 +1582,7 @@
 
 <canvas id="fg" aria-hidden="true"></canvas>
 <!-- the chat minimized while an app is open: the assistant floats bottom-right; a click brings the drawer back -->
+<button class="app-rail" type="button" id="appRail" aria-label="Open chat with your assistant" data-tip="Open Lumen"><svg class="un-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="18.5" r="1.4"></circle></svg></button>
 <button class="bot-fab" type="button" id="botFab" aria-label="Open chat with your assistant" hidden><span class="fab-say" id="fabSay">I’ll be here if you need any help!</span></button>
 <!-- over the 3D canvas (so it can sit on the robot): shown at the assistant's top-right corner while it's hovered -->
 <button class="swap-bot" type="button" id="swapBot" aria-label="Change assistant" data-tip="Change assistant"><svg class="un-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>
@@ -1991,6 +1999,7 @@
       if (wait >= LONG_MS && window.UltranovaSFX) UltranovaSFX.ready();  /* chime only after a long wait */
       if (robots) robots.wave('hero');
       showOpts(r.ask ? (ANSWERS[r.ask] || GENERIC_OPTS) : (NEXTOPTS[asked || (r.created === 'PM' ? 'PM' : null)] || GENERIC_OPTS));
+      if (asked === 'Create a task' && !r.ask) addTask(text);   /* the assistant just created it: it shows up under Tasks */
       if (r.ask) {   /* the example in the box can be accepted with Tab (without the "e.g." and the dots) */
         ctx = r.ask; prompt.placeholder = ASKS[r.ask] || DEFAULT_PH; suggestion = /^e\.g\./.test(ASKS[r.ask] || '') ? ASKS[r.ask].replace(/^e\.g\.\s*/, '').replace(/…$/, '') : ''; hint(); prompt.focus();
       }
@@ -2256,8 +2265,24 @@
   chatList.addEventListener('click', function (e) {
     var dots = e.target.closest('.more');
     if (dots) { e.stopPropagation(); var it = dots.closest('.chat-item'); if (menuFor === it) closeMenu(); else openMenu(it, dots); return; }
-    var b = e.target.closest('.chat-item'); if (b) pickChat(b);
+    var b = e.target.closest('.chat-item'); if (b) { pickChat(b); showChat(b); }
   });
+  /* opening a past conversation shows its messages (not the starters); the one in progress comes back as it was left */
+  var liveThread = null;
+  function showChat(b) {
+    if (busy) return;
+    var live = chatList.querySelector('.chat-item');
+    if (b === live) {   /* the conversation in progress */
+      if (liveThread) { thread.innerHTML = liveThread.html; main.classList.toggle('chatting', liveThread.chatting); liveThread = null; thread.scrollTop = thread.scrollHeight; }
+      return;
+    }
+    if (!liveThread) liveThread = { html: thread.innerHTML, chatting: main.classList.contains('chatting') };
+    var title = b.querySelector('span').textContent;
+    clearOpts(); thread.innerHTML = ''; main.classList.add('chatting');
+    addMsg('user', esc(title));
+    addMsg('ai', 'Done. That’s handled, and I’ll flag you if anything changes. Want me to pick it up again, or look at something related?');
+    thread.scrollTop = 0;
+  }
 
 
   /* ---------- Apps: the ones you use live in the sidebar (favorites first). An app opens in the middle and the chat
@@ -2626,6 +2651,11 @@
   }
   function editApp(id) {
     if (openAppId !== id) openApp(id);
+    /* inside UpKeep the chat drawer is UpKeep's own Lumen drawer (one component for the whole site): ask it to open */
+    if (document.documentElement.classList.contains('in-cms')) {
+      window.parent.postMessage({ type: 'ranger:edit', id: id, suggestions: EDITS[id] || ['Add a column', 'Change the layout', 'Add a filter'] }, location.origin);
+      return;
+    }
     var a = appById(id); appEl2.classList.remove('drawer-closed'); main.classList.add('chatting');
     document.getElementById('mBackLabel').textContent = a.name;   /* phone: the chat's back button names the app */
     prompt.placeholder = 'Tell me what to change in ' + a.name + '…'; suggestion = ''; hint();
@@ -2665,6 +2695,23 @@
     main.classList.add('drawer-out');
     setTimeout(function () { appEl2.classList.add('drawer-closed'); main.classList.remove('drawer-out'); }, 150);   /* matches the 150ms exit */
   });
+  /* the right rail (CMS only): the same job as the floating assistant, plus the iframe tells UpKeep how wide the right column is so the
+     drawer/rail can run the full height of the window, over the top bar */
+  document.getElementById('appRail').addEventListener('click', function () { botFab.click(); });
+  /* the rail and the assistant are one control: hovering either one lights up both (the rail greys, the assistant grows and waves) */
+  var railEl = document.getElementById('appRail');
+  [railEl, botFab].forEach(function (el) {
+    el.addEventListener('mouseenter', function () { document.body.classList.add('rail-hover'); if (robots) robots.wave('hero'); });
+    el.addEventListener('mouseleave', function () { document.body.classList.remove('rail-hover'); });
+  });
+  if (document.documentElement.classList.contains('in-cms')) {
+    var syncFull = function () {
+      var full = appEl2.classList.contains('app-mode'), w = appEl2.classList.contains('drawer-closed') ? 33 : 400;
+      document.documentElement.classList.toggle('drawer-full', full);
+      window.parent.postMessage({ type: 'ranger:drawer', full: full, width: w }, location.origin);
+    };
+    new MutationObserver(syncFull).observe(appEl2, { attributes: true, attributeFilter: ['class'] }); syncFull();
+  }
   botFab.addEventListener('click', function () { if (robots) robots.wave('hero'); if (openAppId) editApp(openAppId); else { appEl2.classList.remove('drawer-closed'); jumpToEnd(); prompt.focus({ preventScroll: true }); } });
 
   /* ---------- phone (mobile.css, ≤600px): bottom tabs, avatar menu, back from the full-screen chat to the app ---------- */
@@ -2674,7 +2721,9 @@
     [].forEach.call(mTabs.querySelectorAll('[data-tab]'), function (b) { if (b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   }
   new MutationObserver(syncTabs).observe(appEl2, { attributes: true, attributeFilter: ['class'] }); syncTabs();
-  if (matchMedia('(max-width: 600px)').matches) setTimeout(function () { if (!appEl2.classList.contains('app-mode')) prompt.focus({ preventScroll: true }); }, 400);   /* phone: the chat box starts focused */
+  setTimeout(function () { if (!appEl2.classList.contains('app-mode')) prompt.focus({ preventScroll: true }); }, 400);   /* the chat box starts focused (phone included) */
+  /* back on the chat from an app or a past conversation: focus it again */
+  new MutationObserver(function () { if (!appEl2.classList.contains('app-mode')) prompt.focus({ preventScroll: true }); }).observe(appEl2, { attributes: true, attributeFilter: ['class'] });
   mTabs.addEventListener('click', function (e) {
     var b = e.target.closest('[data-tab]'); if (!b) return; var t = b.getAttribute('data-tab');
     if (t === 'apps') openMarket();
@@ -2785,14 +2834,16 @@
     mMenu.style.top = (r.bottom + 8) + 'px'; mMenu.style.left = 'auto'; mMenu.style.bottom = 'auto'; mMenu.style.right = Math.max(8, innerWidth - r.right) + 'px'; mMenu.style.transformOrigin = 'top right';
     mMe.setAttribute('aria-expanded', 'true'); requestAnimationFrame(function () { mMenu.classList.add('show'); });
   });
+  /* The window these links navigate: the parent when this page is the phone inside mobile.html; this window when it sits straight in the CMS frame (the parent would then be UpKeep itself and the sidenav would disappear). */
+  function holder() { try { return window.frameElement && window.frameElement.hasAttribute('data-ranger-frame') ? window : window.parent; } catch (err) { return window.parent; } }
   mMenu.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); var act = b.getAttribute('data-act');
     if (act === 'theme') { setTheme(themeBtn.getAttribute('aria-checked') !== 'true', true); paintMMenu(); return; }   /* the menu stays open so the switch is seen moving */
     closeMMenu();
     if (act === 'profile') toast('Profile is coming soon.');
     else if (act === 'settings') toast('Settings are coming soon.');
-    else if (act === 'desktop') window.top.location.href = 'home.html';
-    else { try { sessionStorage.removeItem('ultranova.assistant'); } catch (err) {} window.top.location.href = 'onboarding.html'; }
+    else if (act === 'desktop') holder().location.href = 'home.html';   /* the page holding the phone (mobile.html), wherever it sits */
+    else { try { sessionStorage.removeItem('ultranova.assistant'); } catch (err) {} holder().location.href = 'onboarding.html'; }
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.m-menu')) closeMMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMMenu(); });
@@ -3022,6 +3073,53 @@
   document.getElementById('menuBtn').addEventListener('click', function () { menu(true); });
   document.getElementById('scrim').addEventListener('click', function () { menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+
+  /* tasks the assistant creates ("Create a task" → the user's answer). Kept for the session and listed in UpKeep's sidebar. */
+  var tasks = [];
+  try { var savedTasks = JSON.parse(sessionStorage.getItem('ultranova.tasks') || 'null'); if (savedTasks && savedTasks.length) tasks = savedTasks; } catch (e) {}
+  var postRangerState = function () {};
+  function addTask(title) {
+    var name = String(title).replace(/\s+/g, ' ').trim().replace(/[?.!]+$/, '');
+    if (!name) return;
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    tasks.unshift({ id: 't' + Date.now(), title: name });
+    try { sessionStorage.setItem('ultranova.tasks', JSON.stringify(tasks.slice(0, 50))); } catch (e) {}
+    postRangerState();
+  }
+
+  /* ---------- Inside the UpKeep CMS: UpKeep's sidebar shows Ranger's Chat, Apps and Tasks (app/lib/ranger/bridge.ts).
+     This page tells the CMS what to list (ranger:state) and does what the CMS's sidebar asks (ranger:cmd). ---------- */
+  if (document.documentElement.classList.contains('in-cms')) {
+    var cmsWin = window.parent, ORIGIN = location.origin, postTimer = null;
+    var appRef = function (id) { var a = appById(id); return a && { id: a.id, name: a.name }; };
+    var rangerState = function () {
+      return {
+        type: 'ranger:state',
+        chats: [].map.call(chatList.querySelectorAll('.chat-item'), function (c) { return { title: c.querySelector('span').textContent, live: c.classList.contains('live'), untitled: c.classList.contains('untitled'), running: c.classList.contains('running') }; }),
+        favorites: favApps.map(appRef).filter(Boolean),
+        recent: recentApps.filter(function (id) { return favApps.indexOf(id) === -1; }).map(appRef).filter(Boolean),
+        tasks: tasks.map(function (t) { return { id: t.id, title: t.title }; }),
+        openApp: openAppId,
+        running: chatNav.classList.contains('running')
+      };
+    };
+    var postState = function () { clearTimeout(postTimer); postTimer = setTimeout(function () { cmsWin.postMessage(rangerState(), ORIGIN); }, 30); };
+    postRangerState = postState;
+    new MutationObserver(postState).observe(document.getElementById('sidebar'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(postState).observe(appEl2, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (e.origin !== ORIGIN || e.source !== cmsWin || !d || d.type !== 'ranger:cmd') return;
+      if (d.cmd === 'chat') closeApp();
+      else if (d.cmd === 'newChat') newChat();
+      else if (d.cmd === 'pickChat') { var c = chatList.querySelectorAll('.chat-item')[d.index]; if (c) c.click(); }
+      else if (d.cmd === 'openApp') openApp(d.id);
+      else if (d.cmd === 'market') openMarket();
+      else if (d.cmd === 'tasks') toast('Tasks are coming soon.');
+      else if (d.cmd === 'ask' && typeof d.text === 'string') { closeApp(); send(d.text); }   /* a suggestion picked in Lumen's dock on another page */
+    });
+    cmsWin.postMessage({ type: 'ranger:ready' }, ORIGIN);
+    postState();
+  }
 })();
 </script>
 </body>

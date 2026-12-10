@@ -62,29 +62,18 @@
   --border-default: var(--color-neutral-6);
   --border-subtle: var(--color-neutral-4);
 
-  /* ── Spacing ── */
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 20px;
-  --space-xl: 24px;
-  --space-2xl: 32px;
-  --space-3xl: 40px;
+  /* ── Spacing, radius and control heights ──
+     Come from the design system (design-system/styles/*.css, loaded after this file in globals.css), the one source for
+     --space-*, --radius-* and --control-height-*. Only what the DS doesn't define stays here. */
   --space-4xl: 48px;
   --space-5xl: 64px;
-
-  /* ── Radius ── */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
   --radius-kpi-icon: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
   --radius-card: 20px;
-  --radius-3xl: 24px;
-  --radius-full: 9999px;
+  /* UpKeep radii the DS scale (4, 8, 12, 16, 20, 32…) has no step for. The rest of UpKeep's old radii now use the DS tokens
+     with the same value: 4 → --radius-2xs, 8 → --radius-xs, 12 → --radius-sm, 16 → --radius-md. */
+  --radius-legacy-xs: 2px;
+  --radius-legacy-md: 6px;
+  --radius-legacy-3xl: 24px;
 
   /* ── Typography ── */
   --font-family-base: 'Inter', sans-serif;
@@ -115,9 +104,7 @@
   /* ── Form control sizes ──
      One scale shared by text, number, select and multi-select inputs.
      `base` is the default; reach for sm/lg only when the density demands it. */
-  --control-height-sm: 24px;
-  --control-height-base: 32px;
-  --control-height-lg: 40px;
+  --control-height-base: 32px;   /* sm and lg come from the DS (24 and 40) */
 
   --control-font-size-sm: 13px;
   --control-font-size-base: var(--font-size-base);

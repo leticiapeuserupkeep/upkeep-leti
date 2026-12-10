@@ -142,7 +142,7 @@ function TelemetryGaugeCard({ data }: { data: GaugeCardData }) {
   const Icon = data.icon
 
   return (
-    <div className="flex flex-col bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xl)] p-5">
+    <div className="flex flex-col bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-sm)] p-5">
       <div className="flex items-center justify-between mb-3">
         <span className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)]">{data.label}</span>
         <Info size={14} className="text-[var(--color-neutral-5)]" />
@@ -178,7 +178,7 @@ function TelemetryMetricCard({ data }: { data: MetricCardData }) {
   const Icon = data.icon
 
   return (
-    <div className="flex flex-col bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xl)] px-5 py-4">
+    <div className="flex flex-col bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-sm)] px-5 py-4">
       <div className="flex items-center justify-between mb-2">
         <span className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)]">{data.label}</span>
         <Icon size={16} className="text-[var(--color-neutral-5)]" />
@@ -244,7 +244,7 @@ export default function VehicleDetailPage() {
         <div className="flex items-center gap-[var(--space-sm)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)]">
           <button
             onClick={() => window.dispatchEvent(new Event('toggle-sidebar'))}
-            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
             aria-label="Toggle sidebar"
           >
             <PanelLeft size={20} className="text-[color:var(--color-neutral-7)]" />
@@ -282,7 +282,7 @@ export default function VehicleDetailPage() {
             </Link>
 
             <div className="flex items-start gap-[var(--space-xl)]">
-              <div className="w-[160px] h-[120px] rounded-[var(--radius-xl)] overflow-hidden bg-[var(--color-neutral-3)] shrink-0 border border-[var(--border-default)]">
+              <div className="w-[160px] h-[120px] rounded-[var(--radius-sm)] overflow-hidden bg-[var(--color-neutral-3)] shrink-0 border border-[var(--border-default)]">
                 <img
                   src={vehicle.image}
                   alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
@@ -301,7 +301,7 @@ export default function VehicleDetailPage() {
                   <span>{vehicle.drivetrain}</span>
                   <span className="text-[length:26px] leading-[12px] font-extrabold text-[var(--color-neutral-7)]">·</span>
                   <button
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 -mx-1.5 -my-0.5 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] hover:bg-[var(--color-neutral-4)] hover:scale-[1.03] active:scale-[0.97] cursor-pointer transition-all duration-[var(--duration-fast)] ease-out group/odo"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 -mx-1.5 -my-0.5 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] hover:bg-[var(--color-neutral-4)] hover:scale-[1.03] active:scale-[0.97] cursor-pointer transition-all duration-[var(--duration-fast)] ease-out group/odo"
                     title="Edit odometer"
                   >
                     {vehicle.odometer != null ? `${vehicle.odometer.toLocaleString()} mi` : '— mi'}
@@ -402,7 +402,7 @@ export default function VehicleDetailPage() {
                     <span className="w-2 h-2 rounded-full bg-[var(--color-success)]" />
                     Live
                   </span>
-                  <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                  <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                     <Settings size={16} className="text-[var(--color-neutral-7)]" />
                   </button>
                 </div>
@@ -459,10 +459,10 @@ export default function VehicleDetailPage() {
             <div className="flex items-center justify-between mb-[var(--space-xl)]">
               <h2 className="text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">Reliability</h2>
               <div className="flex items-center gap-1">
-                <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                   <RefreshCw size={14} className="text-[var(--color-neutral-7)]" />
                 </button>
-                <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                   <Settings size={14} className="text-[var(--color-neutral-7)]" />
                 </button>
               </div>

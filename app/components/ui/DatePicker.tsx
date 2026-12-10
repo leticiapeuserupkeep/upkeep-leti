@@ -70,7 +70,7 @@ export function DatePicker({ value, onChange, label, className = '' }: DatePicke
       <Popover.Trigger asChild>
         <button
           type="button"
-          className={`group/datefield flex items-center gap-1 px-1.5 py-1 rounded-[var(--radius-md)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-all duration-200 ease-in-out ${className}`}
+          className={`group/datefield flex items-center gap-1 px-1.5 py-1 rounded-[var(--radius-legacy-md)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-all duration-200 ease-in-out ${className}`}
         >
           <span className="text-[11px] text-[#8B8D98] group-hover/datefield:text-[#60646C] transition-colors duration-200 select-none">{label}:</span>
           <span className="text-[12px] text-[#60646C] min-w-[68px] text-left">
@@ -83,16 +83,16 @@ export function DatePicker({ value, onChange, label, className = '' }: DatePicke
         <Popover.Content
           sideOffset={6}
           align="start"
-          className="z-[var(--z-dropdown)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 w-[240px]"
+          className="z-[var(--z-dropdown)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 w-[240px]"
           onOpenAutoFocus={e => e.preventDefault()}
         >
           {/* Month nav */}
           <div className="flex items-center justify-between mb-2">
-            <button type="button" onClick={prevMonth} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-8)]">
+            <button type="button" onClick={prevMonth} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-8)]">
               <ChevronLeft size={14} />
             </button>
             <span className="text-[13px] font-semibold text-[var(--color-neutral-12)]">{MONTHS[viewMonth]} {viewYear}</span>
-            <button type="button" onClick={nextMonth} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-8)]">
+            <button type="button" onClick={nextMonth} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-8)]">
               <ChevronRight size={14} />
             </button>
           </div>

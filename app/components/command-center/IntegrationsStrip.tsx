@@ -77,7 +77,7 @@ export function IntegrationsStrip() {
         {connected.map((integ) => (
           <div
             key={integ.id}
-            className="flex flex-col items-center gap-2 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 hover:shadow-sm transition-shadow duration-150"
+            className="flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 hover:shadow-sm transition-shadow duration-150"
           >
             <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-sm ring-1 ring-[var(--border-subtle)]">
               <img src={integ.logo} alt={integ.name} className="h-full w-full object-contain" />
@@ -92,8 +92,8 @@ export function IntegrationsStrip() {
         ))}
 
         {/* Add new integration card */}
-        <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-2xl)] border border-dashed border-[var(--color-neutral-5)] bg-[var(--color-neutral-1)] p-3 hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer transition-all duration-150 group">
-          <div className="flex items-center justify-center w-9 h-9 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] group-hover:bg-[var(--color-accent-2)] transition-colors">
+        <div className="flex flex-col items-center justify-center gap-2 rounded-[var(--radius-md)] border border-dashed border-[var(--color-neutral-5)] bg-[var(--color-neutral-1)] p-3 hover:border-[var(--color-accent-7)] hover:bg-[var(--color-accent-1)] cursor-pointer transition-all duration-150 group">
+          <div className="flex items-center justify-center w-9 h-9 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] group-hover:bg-[var(--color-accent-2)] transition-colors">
             <Plus size={18} className="text-[var(--color-neutral-8)] group-hover:text-[var(--color-accent-9)] transition-colors" />
           </div>
           <p className="text-[10px] font-medium text-[var(--color-neutral-8)] group-hover:text-[var(--color-accent-9)] transition-colors">

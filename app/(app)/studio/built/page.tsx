@@ -132,7 +132,7 @@ export default function AppsIBuiltPage() {
           {/* Category dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center gap-2 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-lg)] bg-[var(--surface-primary)] text-[length:var(--font-size-body-2)] font-medium text-[var(--color-neutral-11)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
+              <button className="flex items-center gap-2 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-xs)] bg-[var(--surface-primary)] text-[length:var(--font-size-body-2)] font-medium text-[var(--color-neutral-11)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
                 {category}
                 <ChevronDown size={14} className="text-[var(--color-neutral-8)]" />
               </button>
@@ -155,7 +155,7 @@ export default function AppsIBuiltPage() {
           {/* Sort dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center gap-2 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-lg)] bg-[var(--surface-primary)] text-[length:var(--font-size-body-2)] text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
+              <button className="flex items-center gap-2 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-xs)] bg-[var(--surface-primary)] text-[length:var(--font-size-body-2)] text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
                 Sort By: <span className="font-medium text-[var(--color-neutral-11)]">{sortOptions.find((s) => s.value === sortBy)?.label}</span>
                 <ArrowUpDown size={14} className="text-[var(--color-neutral-8)]" />
               </button>

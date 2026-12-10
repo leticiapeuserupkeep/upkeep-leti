@@ -74,7 +74,7 @@ export default function MyAgentsPage() {
           {myAgents.map((agent, i) => (
             <div
               key={agent.name}
-              className="flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden card-animate"
+              className="flex flex-col rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden card-animate"
               style={{ animationDelay: `${i * 80}ms` }}
             >
               {/* Card body */}
@@ -85,7 +85,7 @@ export default function MyAgentsPage() {
                     className="w-4 h-4 rounded-full shrink-0"
                     style={{ backgroundColor: agent.color }}
                   />
-                  <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
+                  <button className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
                     <MoreHorizontal size={16} className="text-[var(--color-neutral-7)]" />
                   </button>
                 </div>
@@ -109,7 +109,7 @@ export default function MyAgentsPage() {
                     {agent.dataAccess.map((chip) => (
                       <span
                         key={chip}
-                        className="px-2 py-0.5 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-9)] font-medium"
+                        className="px-2 py-0.5 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-9)] font-medium"
                       >
                         {chip}
                       </span>
@@ -151,7 +151,7 @@ export default function MyAgentsPage() {
                   key={t.name}
                   className="flex flex-col items-start bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-2xl p-5 gap-3 text-left transition-all duration-[var(--duration-fast)] cursor-pointer hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5"
                 >
-                  <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-xl)] bg-[var(--color-accent-1)]">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--color-accent-1)]">
                     <Icon size={20} strokeWidth={1.5} className="text-[var(--color-accent-9)]" />
                   </div>
                   <div className="flex flex-col gap-1">

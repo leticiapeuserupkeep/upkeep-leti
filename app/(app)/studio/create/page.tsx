@@ -550,7 +550,7 @@ function PromptView({
       <header className="sticky top-0 z-[var(--z-sticky)] flex items-center gap-[var(--space-sm)] h-[52px] px-[var(--space-md)] bg-[var(--surface-primary)] border-b border-[var(--border-default)] shrink-0">
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('toggle-sidebar'))}
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
           aria-label="Toggle sidebar"
         >
           <PanelLeft size={20} className="text-[color:var(--color-neutral-7)]" />
@@ -791,7 +791,7 @@ function PromptView({
                     </Dialog.Description>
                   </div>
                   <Dialog.Close asChild>
-                    <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
+                    <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
                       <X size={18} className="text-[var(--color-neutral-9)]" />
                     </button>
                   </Dialog.Close>
@@ -914,7 +914,7 @@ function PromptView({
                     <p className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)] leading-relaxed">{agent.description}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {agent.capabilities.map((cap) => (
-                        <span key={cap} className="text-[length:var(--font-size-xs)] font-medium px-2 py-0.5 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-8)]">{cap}</span>
+                        <span key={cap} className="text-[length:var(--font-size-xs)] font-medium px-2 py-0.5 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-8)]">{cap}</span>
                       ))}
                     </div>
                   </button>
@@ -956,7 +956,7 @@ function PromptView({
                       }`}
                       style={{ animation: `fadeInUp 0.5s var(--ease-default) ${0.4 + i * 0.1}s forwards` }}
                     >
-                      <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-xl)] bg-[var(--color-accent-1)]">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--color-accent-1)]">
                         <Icon size={20} strokeWidth={1.5} className="text-[var(--color-accent-9)]" />
                       </div>
                       <div className="flex flex-col gap-1">
@@ -981,7 +981,7 @@ function PromptView({
                         }`}
                         style={templatesOpen ? { animation: `fadeInUp 0.35s var(--ease-default) ${i * 0.05}s forwards` } : { opacity: 1 }}
                       >
-                        <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-xl)] bg-[var(--color-accent-1)]">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-sm)] bg-[var(--color-accent-1)]">
                           <Icon size={20} strokeWidth={1.5} className="text-[var(--color-accent-9)]" />
                         </div>
                         <div className="flex flex-col gap-1">
@@ -1009,7 +1009,7 @@ function PromptView({
             <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-default)] shrink-0">
               <h2 className="text-[length:var(--font-size-lg)] font-semibold text-[var(--color-neutral-12)]">All Templates</h2>
               <Dialog.Close asChild>
-                <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
+                <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
                   <X size={18} className="text-[var(--color-neutral-9)]" />
                 </button>
               </Dialog.Close>
@@ -1158,7 +1158,7 @@ function FilterDropdown({ label, options, value, onChange }: {
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="appearance-none px-2.5 py-1 pr-6 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer outline-none"
+      className="appearance-none px-2.5 py-1 pr-6 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer outline-none"
       aria-label={label}
     >
       {options.map((o) => (
@@ -2479,7 +2479,7 @@ function BuilderView({
                   </Dialog.Description>
                 </div>
                 <Dialog.Close asChild>
-                  <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
+                  <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]" aria-label="Close">
                     <X size={18} className="text-[var(--color-neutral-9)]" />
                   </button>
                 </Dialog.Close>

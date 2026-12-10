@@ -43,18 +43,18 @@ function StatusBadge({ status }: { status: WorkflowStatus }) {
 function TriggerBadge({ type }: { type: TriggerType }) {
   if (type === 'scheduled')
     return (
-      <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-md)] bg-[var(--color-accent-1)] border border-[var(--color-accent-4)] text-[11px] font-semibold text-[var(--color-accent-11)] shrink-0">
+      <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-1)] border border-[var(--color-accent-4)] text-[11px] font-semibold text-[var(--color-accent-11)] shrink-0">
         <Clock size={10} aria-hidden /> Scheduled
       </span>
     )
   if (type === 'event')
     return (
-      <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-md)] bg-[#fdf4ff] border border-[#e9d5ff] text-[11px] font-semibold text-[#7c3aed] shrink-0">
+      <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-legacy-md)] bg-[#fdf4ff] border border-[#e9d5ff] text-[11px] font-semibold text-[#7c3aed] shrink-0">
         <Zap size={10} aria-hidden /> Event
       </span>
     )
   return (
-    <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] border border-[var(--border-default)] text-[11px] font-semibold text-[var(--color-neutral-9)] shrink-0">
+    <span className="inline-flex items-center gap-1 px-2 h-5 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] border border-[var(--border-default)] text-[11px] font-semibold text-[var(--color-neutral-9)] shrink-0">
       <Play size={10} aria-hidden /> Manual
     </span>
   )
@@ -112,7 +112,7 @@ const AGENT_OPTIONS: { value: string; label: string }[] = [
 ]
 
 const selectCls =
-  'h-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 pr-7 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] appearance-none cursor-pointer transition-colors hover:border-[var(--color-neutral-6)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-7)] focus:border-[var(--color-accent-7)]'
+  'h-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 pr-7 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] appearance-none cursor-pointer transition-colors hover:border-[var(--color-neutral-6)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-7)] focus:border-[var(--color-accent-7)]'
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
@@ -180,7 +180,7 @@ export default function SuperNovaStagingWorkflowsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search workflows…"
-                className="h-8 w-full rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] pl-8 pr-3 text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-7)] focus:border-[var(--color-accent-7)] transition-colors"
+                className="h-8 w-full rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] pl-8 pr-3 text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-7)] focus:border-[var(--color-accent-7)] transition-colors"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function SuperNovaStagingWorkflowsPage() {
           </div>
 
           {/* Table */}
-          <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)]">
+          <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)]">
 
             {/* Table header */}
             <div className="grid border-b border-[var(--border-default)] bg-[var(--surface-secondary)] px-4 py-2.5"
@@ -267,7 +267,7 @@ export default function SuperNovaStagingWorkflowsPage() {
                             {wf.title}
                           </span>
                           {wf.automation && (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 h-4 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] text-[10px] font-semibold text-[var(--color-neutral-8)] shrink-0">
+                            <span className="inline-flex items-center gap-0.5 px-1.5 h-4 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] text-[10px] font-semibold text-[var(--color-neutral-8)] shrink-0">
                               AUTO
                             </span>
                           )}

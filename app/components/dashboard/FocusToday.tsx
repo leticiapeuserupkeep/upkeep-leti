@@ -72,7 +72,7 @@ export function FocusToday({ items }: FocusTodayProps) {
 
 function FocusRow({ item, rank }: { item: FocusItem; rank: number }) {
   return (
-    <div className="flex items-start gap-3 py-2.5 px-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] group">
+    <div className="flex items-start gap-3 py-2.5 px-2 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] group">
       <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-neutral-3)] text-[length:var(--font-size-xs)] font-bold text-[var(--color-neutral-8)] shrink-0 mt-0.5">
         {rank}
       </span>
@@ -82,7 +82,7 @@ function FocusRow({ item, rank }: { item: FocusItem; rank: number }) {
           <span className="text-[length:var(--font-size-base)]">{categoryIcons[item.type]}</span>
           <UrgencyBadge urgency={item.urgency} />
           <TooltipProvider delayDuration={200}>
-            <Tooltip content={item.priorityReason} sideOffset={5} maxWidth="240px" className="px-3 py-2 rounded-[var(--radius-lg)]">
+            <Tooltip content={item.priorityReason} sideOffset={5} maxWidth="240px" className="px-3 py-2 rounded-[var(--radius-xs)]">
               <span className="text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)] cursor-help ml-auto tabular-nums">
                 Score: {item.priorityScore}
               </span>

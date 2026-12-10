@@ -64,13 +64,13 @@ const stagingWorkflows: StagingWorkflow[] = [
 function ExtraBadge({ variant, label }: { variant: 'demo' | 'unassigned'; label: string }) {
   if (variant === 'demo') {
     return (
-      <span className="inline-flex h-5 items-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-2 text-[11px] font-medium text-[var(--color-neutral-9)]">
+      <span className="inline-flex h-5 items-center rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-2 text-[11px] font-medium text-[var(--color-neutral-9)]">
         {label}
       </span>
     )
   }
   return (
-    <span className="inline-flex h-5 items-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--color-neutral-3)] px-2 text-[11px] font-medium text-[var(--color-neutral-9)]">
+    <span className="inline-flex h-5 items-center rounded-[var(--radius-legacy-md)] border border-[var(--border-subtle)] bg-[var(--color-neutral-3)] px-2 text-[11px] font-medium text-[var(--color-neutral-9)]">
       {label}
     </span>
   )
@@ -125,7 +125,7 @@ export function SuperNovaStagingWorkflowsContent({ className = '' }: { className
                 {wf.steps.map((step, i) => (
                   <span
                     key={step}
-                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-accent-4)] bg-[var(--color-accent-1)] px-2.5 py-1 text-[length:var(--font-size-xs)] font-medium text-[var(--color-accent-11)]"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--color-accent-4)] bg-[var(--color-accent-1)] px-2.5 py-1 text-[length:var(--font-size-xs)] font-medium text-[var(--color-accent-11)]"
                   >
                     <span className="tabular-nums opacity-80">{i + 1}.</span>
                     {step}

@@ -62,7 +62,7 @@ export function NovaModelSwitcher() {
           <DropdownMenuItem
             key={opt.id}
             textValue={opt.menuLabel}
-            className={`gap-2 rounded-[var(--radius-md)] px-2 !py-[var(--space-2xs)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer data-[highlighted]:bg-[var(--color-neutral-3)] ${model === opt.id ? 'bg-[var(--color-neutral-3)]' : ''}`}
+            className={`gap-2 rounded-[var(--radius-legacy-md)] px-2 !py-[var(--space-2xs)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer data-[highlighted]:bg-[var(--color-neutral-3)] ${model === opt.id ? 'bg-[var(--color-neutral-3)]' : ''}`}
             onSelect={() => setModel(opt.id)}
           >
             {opt.id === 'standard' ? (

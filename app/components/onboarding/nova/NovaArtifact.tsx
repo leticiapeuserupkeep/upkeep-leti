@@ -14,12 +14,12 @@ export function NovaArtifactCard({ title, subtitle, open, onToggle }: {
 }) {
   return (
     <div
-      className={`flex w-full max-w-[520px] items-center gap-3 rounded-[var(--radius-xl)] border p-2 pr-3 transition-colors duration-[var(--duration-fast)] nova-enter ${
+      className={`flex w-full max-w-[520px] items-center gap-3 rounded-[var(--radius-sm)] border p-2 pr-3 transition-colors duration-[var(--duration-fast)] nova-enter ${
         open ? 'border-[var(--color-neutral-6)] bg-[var(--color-neutral-2)]' : 'border-[var(--border-default)] bg-[var(--surface-primary)]'
       }`}
     >
       <button type="button" onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-3 text-left cursor-pointer">
-        <span className="flex h-14 w-12 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--color-accent-4)] bg-[var(--color-accent-1)] text-[var(--color-accent-9)]">
+        <span className="flex h-14 w-12 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-accent-4)] bg-[var(--color-accent-1)] text-[var(--color-accent-9)]">
           <FileText size={16} />
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
@@ -31,7 +31,7 @@ export function NovaArtifactCard({ title, subtitle, open, onToggle }: {
       <button
         type="button"
         onClick={onToggle}
-        className="inline-flex h-8 items-center rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-2)] cursor-pointer"
+        className="inline-flex h-8 items-center rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-12)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-2)] cursor-pointer"
       >
         {open ? 'Hide' : 'Open'}
       </button>
@@ -53,7 +53,7 @@ export function NovaArtifactPanel({ title, onClose, actions, fill = false, class
   return (
     <aside
       aria-label={title}
-      className={`flex min-h-0 ${fill ? 'w-full' : 'w-[min(680px,50%)]'} shrink-0 flex-col overflow-hidden rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-sm)] nova-panel-in ${className}`}
+      className={`flex min-h-0 ${fill ? 'w-full' : 'w-[min(680px,50%)]'} shrink-0 flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-sm)] nova-panel-in ${className}`}
     >
       <div className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] pl-[var(--space-lg)] pr-[var(--space-sm)]">
         <span className="min-w-0 flex-1 truncate text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{title}</span>

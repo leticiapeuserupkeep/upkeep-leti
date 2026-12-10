@@ -94,7 +94,7 @@ export function DataScanScreen({ scanState, onUpdateScan, onComplete }: DataScan
 
         {/* Scan rows */}
         <div
-          className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden mb-5 opacity-0"
+          className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden mb-5 opacity-0"
           style={{ animation: 'fadeInUp 0.4s var(--ease-default) 0.15s forwards' }}
         >
           {scanOrder.map((config, i) => (

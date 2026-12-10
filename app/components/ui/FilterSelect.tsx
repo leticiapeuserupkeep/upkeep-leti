@@ -55,7 +55,7 @@ export function FilterSelect({
           variant="secondary"
           size="sm"
           aria-label={ariaLabel}
-          className={`!h-7 min-h-7 px-3 rounded-[var(--radius-md)] gap-1.5 text-[length:var(--font-size-sm)] font-medium shadow-none ${triggerClassName}`}
+          className={`!h-7 min-h-7 px-3 rounded-[var(--radius-legacy-md)] gap-1.5 text-[length:var(--font-size-sm)] font-medium shadow-none ${triggerClassName}`}
         >
           {icon != null && (
             <span className="shrink-0 text-[var(--color-neutral-7)] [&>svg]:shrink-0">{icon}</span>

@@ -28,7 +28,7 @@ const agentActivity = [
 
 export function UsageThisMonthCard() {
   return (
-    <div className="rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
+    <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
       <div className="flex items-center gap-2 mb-1">
         <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-accent-1)]">
           <Zap size={15} className="text-[var(--color-accent-9)]" />
@@ -72,7 +72,7 @@ export function UsageThisMonthCard() {
 
 export function CostByActionCard() {
   return (
-    <div className="rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
+    <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
       <h3 className="text-[14px] font-semibold text-[var(--color-neutral-12)] mb-4">Activity by task type</h3>
 
       <div className="flex flex-col gap-4">
@@ -97,7 +97,7 @@ export function CostByActionCard() {
 
 export function TokensByAgentCard() {
   return (
-    <div className="rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
+    <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-[14px] font-semibold text-[var(--color-neutral-12)]">Agent workload</h3>
         <span className="text-[20px] font-semibold text-[var(--color-neutral-12)]">1,284</span>

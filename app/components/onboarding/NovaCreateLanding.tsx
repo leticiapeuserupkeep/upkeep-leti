@@ -71,7 +71,7 @@ export function NovaCreateLanding({
       <div className="flex flex-col items-center gap-8 nova-enter">
         {/* Illustration: a blank record with the module's icon badge. */}
         <div className="relative h-[134px] w-[244px]">
-          <div className="absolute left-0 top-0 flex h-[134px] w-[220px] flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-5 py-5">
+          <div className="absolute left-0 top-0 flex h-[134px] w-[220px] flex-col gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-5 py-5">
             <span className="h-2 w-full rounded-full bg-[var(--color-neutral-2)]" />
             <span className="h-2 w-4/5 rounded-full bg-[var(--color-neutral-2)]" />
             <span className="h-2 w-3/5 rounded-full bg-[var(--color-neutral-2)]" />
@@ -100,8 +100,8 @@ export function NovaCreateLanding({
           ))}
         </div>
 
-        <div className="rounded-[var(--radius-2xl)] bg-[var(--color-accent-1)] p-1">
-          <div className="rounded-[var(--radius-xl)] border border-[var(--color-accent-6)] bg-[var(--surface-primary)]">
+        <div className="rounded-[var(--radius-md)] bg-[var(--color-accent-1)] p-1">
+          <div className="rounded-[var(--radius-sm)] border border-[var(--color-accent-6)] bg-[var(--surface-primary)]">
             <label htmlFor="nova-create-prompt" className="sr-only">{placeholder}</label>
             <textarea
               id="nova-create-prompt"
@@ -144,7 +144,7 @@ export function NovaCreateLanding({
               key={label}
               type="button"
               onClick={onClick}
-              className="flex h-[72px] items-center gap-4 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--color-neutral-1)] px-6 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-neutral-6)] hover:bg-[var(--surface-primary)] cursor-pointer"
+              className="flex h-[72px] items-center gap-4 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--color-neutral-1)] px-6 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-neutral-6)] hover:bg-[var(--surface-primary)] cursor-pointer"
             >
               <OptionIcon size={22} strokeWidth={1.5} className="shrink-0 text-[var(--color-neutral-11)]" />
               <span className="flex-1 text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">{label}</span>

@@ -44,7 +44,7 @@ export function WeatherScheduling({ forecast }: WeatherSchedulingProps) {
             return (
               <div
                 key={day.date}
-                className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-[var(--radius-lg)] border ${
+                className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-[var(--radius-xs)] border ${
                   hasIssue
                     ? 'border-[var(--color-warning-border)] bg-[var(--color-warning-light)]'
                     : 'border-[var(--border-subtle)] bg-[var(--surface-primary)]'

@@ -32,7 +32,7 @@ function InsightCard({ insight }: { insight: SensorInsight }) {
   const t = toneStyles[insight.tone]
   return (
     <div
-      className={`flex min-w-0 overflow-hidden rounded-[var(--radius-md)] ${t.surface}`}
+      className={`flex min-w-0 overflow-hidden rounded-[var(--radius-legacy-md)] ${t.surface}`}
     >
       <div className={`w-1 shrink-0 self-stretch rounded-l-[2px] ${t.bar}`} aria-hidden />
       <p className="min-w-0 flex-1 px-3 py-2.5 text-[length:var(--font-size-sm)] leading-snug text-[var(--color-neutral-12)]">

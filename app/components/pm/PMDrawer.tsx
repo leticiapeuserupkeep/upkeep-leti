@@ -77,7 +77,7 @@ function HeaderButton({ label, onClick, children }: { label: string; onClick?: (
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
+      className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
     >
       {children}
     </button>
@@ -103,7 +103,7 @@ function Section({
             onClick={() => setOpen(o => !o)}
             aria-label={open ? `Collapse ${title}` : `Expand ${title}`}
             aria-expanded={open}
-            className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-md)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
+            className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
           >
             {open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
@@ -291,7 +291,7 @@ function DetailsTab({ pm }: { pm: PMItem }) {
     <div className="flex flex-col">
       {/* Details card */}
       <Section id="pm-details" title="Details">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] px-4 py-1">
+        <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] px-4 py-1">
           <FieldRow label="Category">{pm.category}</FieldRow>
           <FieldRow label="Priority">
             <span className="inline-flex items-center gap-1.5">
@@ -312,10 +312,10 @@ function DetailsTab({ pm }: { pm: PMItem }) {
           <>
             <CountPill>0</CountPill>
             <div className="flex items-center gap-0.5">
-              <button type="button" aria-label="Previous images" disabled className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-md)] text-[var(--color-neutral-6)] disabled:cursor-not-allowed">
+              <button type="button" aria-label="Previous images" disabled className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-6)] disabled:cursor-not-allowed">
                 <ChevronLeft size={15} />
               </button>
-              <button type="button" aria-label="Next images" disabled className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-md)] text-[var(--color-neutral-6)] disabled:cursor-not-allowed">
+              <button type="button" aria-label="Next images" disabled className="flex items-center justify-center w-6 h-6 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-6)] disabled:cursor-not-allowed">
                 <ChevronRight size={15} />
               </button>
             </div>
@@ -326,7 +326,7 @@ function DetailsTab({ pm }: { pm: PMItem }) {
           <button
             type="button"
             aria-label="Add image"
-            className="flex items-center justify-center w-[72px] h-[72px] rounded-[var(--radius-lg)] bg-[var(--color-accent-1)] border border-dashed border-[var(--color-accent-4)] text-[var(--color-accent-9)] hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer shrink-0"
+            className="flex items-center justify-center w-[72px] h-[72px] rounded-[var(--radius-xs)] bg-[var(--color-accent-1)] border border-dashed border-[var(--color-accent-4)] text-[var(--color-accent-9)] hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer shrink-0"
           >
             <Plus size={18} />
           </button>
@@ -358,7 +358,7 @@ function DetailsTab({ pm }: { pm: PMItem }) {
         {pm.checklists && pm.checklists.length > 0 ? (
           <div className="flex flex-col gap-2">
             {pm.checklists.map((cl, i) => (
-              <div key={i} className="flex items-center gap-2.5 px-3 h-10 rounded-[var(--radius-lg)] border border-[var(--border-default)]">
+              <div key={i} className="flex items-center gap-2.5 px-3 h-10 rounded-[var(--radius-xs)] border border-[var(--border-default)]">
                 <ListChecks size={15} className="text-[var(--color-neutral-7)] shrink-0" />
                 <span className="text-[length:var(--control-font-size-base)] text-[var(--color-neutral-11)] truncate">{cl}</span>
               </div>
@@ -416,7 +416,7 @@ function ScheduleCard({ sched }: { sched: PMSchedule }) {
   const count = sched.assignments.length
 
   return (
-    <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden">
+    <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden">
       {/* Trigger header */}
       <div className="flex items-center gap-2 px-4 py-3">
         <div className="flex items-center gap-2 flex-1 min-w-0 flex-wrap">
@@ -440,7 +440,7 @@ function ScheduleCard({ sched }: { sched: PMSchedule }) {
           onClick={() => setOpen(o => !o)}
           aria-label={open ? 'Collapse schedule' : 'Expand schedule'}
           aria-expanded={open}
-          className="flex items-center justify-center w-6 h-6 shrink-0 rounded-[var(--radius-md)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
+          className="flex items-center justify-center w-6 h-6 shrink-0 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
         >
           {open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
         </button>
@@ -522,7 +522,7 @@ function WorkOrderList({ pm }: { pm: PMItem }) {
     return <span className="text-[13px] text-[var(--color-neutral-8)]">No work orders yet</span>
   }
   return (
-    <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+    <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] divide-y divide-[var(--border-subtle)] overflow-hidden">
       {wos.map(wo => (
         <div key={wo.id} className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--surface-secondary)] transition-colors">
           <div className="flex flex-col flex-1 min-w-0">

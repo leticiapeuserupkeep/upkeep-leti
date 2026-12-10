@@ -77,7 +77,7 @@ export function NovaRecommendations({ items, onInstall, onUpgrade }: {
       <span className="px-1 pt-[var(--space-xs)] text-[length:var(--font-size-sm)] font-semibold text-[var(--color-neutral-11)]">We think you&rsquo;ll need</span>
 
       {phase === 'loading' && [0, 1].map(i => (
-        <div key={i} className="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2">
+        <div key={i} className="flex shrink-0 items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2">
           <Skeleton className="h-7 w-7" rounded="lg" />
           <Skeleton className="h-3.5 flex-1" />
           <Skeleton className="h-3.5 w-12" />
@@ -90,8 +90,8 @@ export function NovaRecommendations({ items, onInstall, onUpgrade }: {
         return (
           // Keyed by id so a newly surfaced recommendation animates in. The
           // reason stays available on hover instead of crowding the card.
-          <div key={r.id} title={r.reason} className={`flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2 ${leaving.includes(r.id) ? 'nova-label-out' : 'nova-label-in'}`}>
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-lg)] ${
+          <div key={r.id} title={r.reason} className={`flex shrink-0 items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] py-2.5 pl-3 pr-2 ${leaving.includes(r.id) ? 'nova-label-out' : 'nova-label-in'}`}>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-xs)] ${
               r.kind === 'product' ? 'bg-[var(--color-purple-light)] text-[var(--color-purple)]' : 'bg-[var(--color-accent-2)] text-[var(--color-accent-9)]'
             }`}>
               <Icon size={14} />

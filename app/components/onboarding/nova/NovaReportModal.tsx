@@ -31,7 +31,7 @@ export function NovaReportModal({ open, onOpenChange, companyName, sections, ema
             </div>
             <ul className="flex flex-col gap-1.5">
               {section.items.map(item => (
-                <li key={item.text} className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] px-3 py-2">
+                <li key={item.text} className="flex items-center justify-between gap-3 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] px-3 py-2">
                   <span className="text-[length:var(--font-size-base)] text-[var(--color-neutral-11)]">{item.text}</span>
                   {item.app && <SourceBadge source={item.source} app={item.app} />}
                 </li>

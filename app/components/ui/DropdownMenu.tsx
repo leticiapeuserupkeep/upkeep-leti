@@ -25,7 +25,7 @@ export function DropdownMenuContent({
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
-        className={`z-[var(--z-dropdown)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-[var(--space-2xs)] dropdown-animate outline-none ${className}`}
+        className={`z-[var(--z-dropdown)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-[var(--space-2xs)] dropdown-animate outline-none ${className}`}
         style={{ minWidth }}
         sideOffset={sideOffset}
         align={align}

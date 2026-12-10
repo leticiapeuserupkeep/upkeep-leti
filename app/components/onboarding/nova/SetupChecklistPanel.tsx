@@ -136,7 +136,7 @@ export function SetupChecklistPanel({ headerTargetId, onAccountIncomplete, accou
   )
 
   return (
-    <aside ref={panelRef} className={className ?? 'flex w-[300px] shrink-0 flex-col gap-[var(--space-md)] overflow-y-auto rounded-[var(--radius-3xl)] bg-[var(--surface-primary)] p-[var(--space-lg)]'}>
+    <aside ref={panelRef} className={className ?? 'flex w-[300px] shrink-0 flex-col gap-[var(--space-md)] overflow-y-auto rounded-[var(--radius-legacy-3xl)] bg-[var(--surface-primary)] p-[var(--space-lg)]'}>
       {!headerTargetId && header}
       {headerTarget && createPortal(header, headerTarget)}
 
@@ -225,8 +225,8 @@ function StepRow({ step, working = false, glow = false, children }: { step?: str
   // pink→blue border and its moving glow.
   if (glow) {
     return (
-      <div data-step={step} className="nova-glow nova-glow-on rounded-[var(--radius-xl)]">
-        <div className="flex flex-col overflow-hidden rounded-[calc(var(--radius-xl)-1px)] bg-[var(--surface-primary)]">{children}</div>
+      <div data-step={step} className="nova-glow nova-glow-on rounded-[var(--radius-sm)]">
+        <div className="flex flex-col overflow-hidden rounded-[calc(var(--radius-sm)-1px)] bg-[var(--surface-primary)]">{children}</div>
       </div>
     )
   }
@@ -240,7 +240,7 @@ function StepRow({ step, working = false, glow = false, children }: { step?: str
         working ? 'bg-[var(--color-accent-9)]' : 'hover:bg-[var(--color-accent-3)]'
       }`}
     >
-      <div className="flex flex-col overflow-hidden rounded-[calc(var(--radius-xl)-1px)] bg-[var(--surface-primary)]">{children}</div>
+      <div className="flex flex-col overflow-hidden rounded-[calc(var(--radius-sm)-1px)] bg-[var(--surface-primary)]">{children}</div>
     </div>
   )
 }
@@ -267,7 +267,7 @@ function StepHeading({ icon: Icon, label, detail, done = false, small = false, n
   return (
     <>
       {/* Compact panel: a finished step swaps its gray icon for a blue check. */}
-      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] transition-colors duration-[var(--duration-normal)] ${neutral && !done ? 'bg-[var(--color-neutral-3)] text-[var(--color-neutral-10)]' : 'bg-[var(--color-accent-1)] text-[var(--color-accent-9)]'}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] transition-colors duration-[var(--duration-normal)] ${neutral && !done ? 'bg-[var(--color-neutral-3)] text-[var(--color-neutral-10)]' : 'bg-[var(--color-accent-1)] text-[var(--color-accent-9)]'}`}>
         {neutral && done ? <Check size={17} className="nova-text-in" /> : <Icon size={17} />}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -553,11 +553,11 @@ function ListStep({ step, open, onToggle, label, description, icon, active, last
             </button>
             </>
           ) : connectGmail ? (
-            <button type="button" onClick={connectGmail} className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-2)] cursor-pointer">
+            <button type="button" onClick={connectGmail} className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-2)] cursor-pointer">
               <Image src="/images/integrations/gmail.svg" alt="" width={12} height={12} /><Image src="/images/integrations/outlook.svg" alt="" width={12} height={12} /> Connect email
             </button>
           ) : !active ? (
-            <button type="button" onClick={onAdd} className="inline-flex h-6 items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-2)] cursor-pointer">
+            <button type="button" onClick={onAdd} className="inline-flex h-6 items-center gap-1 rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] transition-colors hover:bg-[var(--color-neutral-2)] cursor-pointer">
               <Plus size={12} /> Add
             </button>
           ) : null}

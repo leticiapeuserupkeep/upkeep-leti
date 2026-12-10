@@ -119,7 +119,7 @@ function CardActions({
     return (
       <div className="pt-[var(--space-sm)]">
         <div
-          className="flex items-center justify-center gap-2 h-8 w-full rounded-[var(--radius-lg)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-base)] font-medium"
+          className="flex items-center justify-center gap-2 h-8 w-full rounded-[var(--radius-xs)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-base)] font-medium"
           style={{ animation: 'success-text-fade-up 200ms ease-out forwards' }}
         >
           <span className="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -133,7 +133,7 @@ function CardActions({
     return (
       <div className="pt-[var(--space-sm)]">
         <div
-          className="flex items-center justify-center gap-2 h-8 w-full rounded-[var(--radius-lg)] bg-[var(--color-success)] text-white text-[length:var(--font-size-base)] font-medium"
+          className="flex items-center justify-center gap-2 h-8 w-full rounded-[var(--radius-xs)] bg-[var(--color-success)] text-white text-[length:var(--font-size-base)] font-medium"
           style={{ animation: 'success-text-fade-up 200ms ease-out forwards' }}
         >
           <Check size={14} strokeWidth={2.5} />
@@ -148,7 +148,7 @@ function CardActions({
       <DropdownMenuTrigger asChild>
         <button
           id={menuId}
-          className="flex items-center justify-center w-8 h-8 shrink-0 rounded-[var(--radius-lg)] border border-[var(--border-default)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
+          className="flex items-center justify-center w-8 h-8 shrink-0 rounded-[var(--radius-xs)] border border-[var(--border-default)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
           onClick={(e) => e.stopPropagation()}
           aria-label="More actions"
         >
@@ -351,7 +351,7 @@ export function AppCard({
             </>
           ) : (
             <div className="flex items-center justify-center h-full px-[var(--space-2xl)] py-[var(--space-lg)]">
-              <div className="w-full h-full rounded-[var(--radius-md)] bg-white/90 flex items-center justify-center">
+              <div className="w-full h-full rounded-[var(--radius-legacy-md)] bg-white/90 flex items-center justify-center">
                 <div className="grid grid-cols-2 gap-2 p-4 w-full">
                   <div className="h-8 rounded bg-[var(--color-neutral-4)]" />
                   <div className="h-8 rounded bg-[color:var(--color-accent-3)]" />

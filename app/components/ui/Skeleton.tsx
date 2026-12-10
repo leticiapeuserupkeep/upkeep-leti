@@ -4,9 +4,9 @@ interface SkeletonProps {
 }
 
 const roundedMap = {
-  sm: 'rounded-[var(--radius-sm)]',
-  md: 'rounded-[var(--radius-md)]',
-  lg: 'rounded-[var(--radius-lg)]',
+  sm: 'rounded-[var(--radius-2xs)]',
+  md: 'rounded-[var(--radius-legacy-md)]',
+  lg: 'rounded-[var(--radius-xs)]',
   full: 'rounded-full',
 }
 
@@ -16,7 +16,7 @@ export function Skeleton({ className = '', rounded = 'md' }: SkeletonProps) {
 
 export function SkeletonCard() {
   return (
-    <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)]">
+    <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)]">
       <div className="flex flex-col gap-3">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-8 w-16" />

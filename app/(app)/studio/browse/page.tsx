@@ -460,7 +460,7 @@ const roleRecommendations: Record<Role, string[]> = {
 /* ── Skeleton ── */
 function SkeletonCard() {
   return (
-    <div className="flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
+    <div className="flex flex-col rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
       <div className="flex items-center justify-between px-7 pt-7 pb-[var(--space-xs)]">
         <div className="flex items-center gap-[var(--space-xs)]">
           <div className="skeleton h-5 w-14 rounded-full" />
@@ -469,7 +469,7 @@ function SkeletonCard() {
         <div className="skeleton h-5 w-5 rounded-full" />
       </div>
       <div className="px-7">
-        <div className="skeleton h-[180px] rounded-[var(--radius-lg)]" />
+        <div className="skeleton h-[180px] rounded-[var(--radius-xs)]" />
       </div>
       <div className="flex flex-col px-7 py-7 gap-[var(--space-sm)]">
         <div className="skeleton h-5 w-3/4" />
@@ -634,7 +634,7 @@ export default function BrowseAppsPage() {
         <div className="flex items-center gap-[var(--space-md)] px-[var(--space-2xl)] py-[var(--space-md)] max-w-[1280px] mx-auto w-full">
         {/* Search with autocomplete */}
         <div ref={searchRef} className="relative flex-1 max-w-[480px]">
-          <div className="flex items-center gap-[var(--space-xs)] px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-lg)] bg-[var(--surface-primary)]">
+          <div className="flex items-center gap-[var(--space-xs)] px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-xs)] bg-[var(--surface-primary)]">
             <Search size={16} className="text-[color:var(--color-neutral-8)]" />
             <input
               type="text"
@@ -652,7 +652,7 @@ export default function BrowseAppsPage() {
           </div>
           {/* Autocomplete dropdown */}
           {searchFocused && filteredSuggestions.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] z-20 overflow-hidden dropdown-animate">
+            <div className="absolute top-full left-0 right-0 mt-1 bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xs)] shadow-[var(--shadow-lg)] z-20 overflow-hidden dropdown-animate">
               <div className="px-3 py-2 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-7)] uppercase tracking-wide">
                 {searchQuery ? 'Suggestions' : 'Popular searches'}
               </div>
@@ -674,14 +674,14 @@ export default function BrowseAppsPage() {
         <div className="relative">
           <button
             onClick={() => setCategoryOpen(!categoryOpen)}
-            className="flex items-center gap-1 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-lg)] text-[length:var(--font-size-body-2)] text-[var(--color-neutral-12)] bg-[var(--surface-primary)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]"
+            className="flex items-center gap-1 px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-xs)] text-[length:var(--font-size-body-2)] text-[var(--color-neutral-12)] bg-[var(--surface-primary)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]"
           >
             {selectedCategory} <ChevronDown size={14} />
           </button>
           {categoryOpen && (
             <>
               <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setCategoryOpen(false)} />
-              <div className="absolute top-full left-0 mt-1 w-[220px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate max-h-[320px] overflow-y-auto">
+              <div className="absolute top-full left-0 mt-1 w-[220px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xs)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate max-h-[320px] overflow-y-auto">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -714,7 +714,7 @@ export default function BrowseAppsPage() {
           {creatorOpen && (
             <>
               <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setCreatorOpen(false)} />
-              <div className="absolute top-full right-0 mt-1 w-[180px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate">
+              <div className="absolute top-full right-0 mt-1 w-[180px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xs)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate">
                 {creatorOptions.map((opt) => (
                   <button
                     key={opt}
@@ -745,7 +745,7 @@ export default function BrowseAppsPage() {
           {sortOpen && (
             <>
               <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setSortOpen(false)} />
-              <div className="absolute top-full right-0 mt-1 w-[180px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate">
+              <div className="absolute top-full right-0 mt-1 w-[180px] bg-[var(--surface-primary)] border border-[var(--border-default)] rounded-[var(--radius-xs)] shadow-[var(--shadow-lg)] z-[var(--z-modal)] py-1 dropdown-animate">
                 {sortOptions.map((opt) => (
                   <button
                     key={opt.value}
@@ -823,7 +823,7 @@ export default function BrowseAppsPage() {
 
       {/* Bottom CTA */}
       <div className="max-w-[1280px] mx-auto w-full px-[var(--space-2xl)] pb-[var(--space-2xl)]">
-        <div className="rounded-[var(--radius-xl)] px-[var(--space-2xl)] py-[var(--space-3xl)] text-center"
+        <div className="rounded-[var(--radius-sm)] px-[var(--space-2xl)] py-[var(--space-3xl)] text-center"
           style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #4F7EF5 50%, #7C3AED 100%)' }}
         >
           <h2 className="text-[length:var(--font-size-title-2)] font-bold text-white">

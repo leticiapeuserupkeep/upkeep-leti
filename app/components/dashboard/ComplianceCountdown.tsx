@@ -30,9 +30,9 @@ export function ComplianceCountdown({ items }: ComplianceCountdownProps) {
         {items.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-3 py-2.5 px-2 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] group"
+            className="flex items-center gap-3 py-2.5 px-2 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] group"
           >
-            <div className={`flex items-center justify-center w-10 h-10 rounded-[var(--radius-lg)] shrink-0 ${
+            <div className={`flex items-center justify-center w-10 h-10 rounded-[var(--radius-xs)] shrink-0 ${
               item.daysLeft < 0
                 ? 'bg-[var(--color-error-light)]'
                 : item.daysLeft <= 3

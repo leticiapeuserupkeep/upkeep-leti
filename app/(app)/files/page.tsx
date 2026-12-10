@@ -127,16 +127,16 @@ export default function FilesPage() {
         <div className="flex items-center gap-[var(--space-sm)]">
           <button
             onClick={() => handleSort(sortField)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-legacy-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
           >
             <ArrowUpDown size={14} />
             Sort: {sortField === 'uploadedOn' ? 'Uploaded On' : 'Name'}
           </button>
-          <button className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
+          <button className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] rounded-[var(--radius-legacy-md)] transition-colors duration-[var(--duration-fast)] cursor-pointer">
             <Columns3 size={14} />
             Columns
           </button>
-          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
+          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
             <Search size={14} className="text-[var(--color-neutral-7)] shrink-0" />
             <input
               type="text"

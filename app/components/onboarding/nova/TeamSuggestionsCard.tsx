@@ -30,7 +30,7 @@ export function TeamSuggestionsCard({ people, added, adding, roles, seatLimit, s
   const full = seatsLeft === 0
 
   return (
-    <div className="flex w-full max-w-[720px] flex-col gap-3 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
+    <div className="flex w-full max-w-[720px] flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <span className="text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">Suggested team members</span>
@@ -57,7 +57,7 @@ export function TeamSuggestionsCard({ people, added, adding, roles, seatLimit, s
         </span>
       </div>
 
-      <ul className="flex max-h-[420px] flex-col divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+      <ul className="flex max-h-[420px] flex-col divide-y divide-[var(--border-subtle)] overflow-y-auto rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
         {people.map((p, i) => {
           const isAdded = added.includes(p.id)
           const isAdding = adding.includes(p.id)
@@ -81,7 +81,7 @@ export function TeamSuggestionsCard({ people, added, adding, roles, seatLimit, s
                   value={role}
                   disabled={isAdded || isAdding}
                   onChange={e => onRoleChange(p.id, e.target.value as UpkeepRole)}
-                  className="h-7 appearance-none rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] pl-2 pr-6 text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none disabled:border-transparent disabled:bg-transparent disabled:text-[var(--color-neutral-9)] cursor-pointer disabled:cursor-default"
+                  className="h-7 appearance-none rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] pl-2 pr-6 text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none disabled:border-transparent disabled:bg-transparent disabled:text-[var(--color-neutral-9)] cursor-pointer disabled:cursor-default"
                 >
                   {UPKEEP_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
@@ -107,7 +107,7 @@ export function TeamSuggestionsCard({ people, added, adding, roles, seatLimit, s
       </ul>
 
       {full && remaining.length > 0 && (
-        <div className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-[var(--color-warning-light)] px-3 py-2.5 nova-enter">
+        <div className="flex items-center justify-between gap-3 rounded-[var(--radius-xs)] bg-[var(--color-warning-light)] px-3 py-2.5 nova-enter">
           <span className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)]">
             Your trial includes {seatLimit} seats. Upgrade to add the other {remaining.length}.
           </span>

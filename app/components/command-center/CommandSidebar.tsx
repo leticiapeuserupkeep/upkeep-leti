@@ -741,7 +741,7 @@ function ChatView({
         {/* Multi-agent */}
         <button
           onClick={() => setSelectedId(null)}
-          className={`flex flex-col items-center gap-1 w-full py-2 rounded-[var(--radius-lg)] cursor-pointer transition-all ${
+          className={`flex flex-col items-center gap-1 w-full py-2 rounded-[var(--radius-xs)] cursor-pointer transition-all ${
             isMulti
               ? 'bg-[var(--color-accent-1)] border border-[var(--color-accent-7)]'
               : 'hover:bg-[var(--color-neutral-2)] border border-transparent'
@@ -761,7 +761,7 @@ function ChatView({
           <button
             key={agent.id}
             onClick={() => setSelectedId(agent.id)}
-            className={`flex flex-col items-center gap-1 w-12 py-2 rounded-[var(--radius-lg)] cursor-pointer transition-all ${
+            className={`flex flex-col items-center gap-1 w-12 py-2 rounded-[var(--radius-xs)] cursor-pointer transition-all ${
               selectedId === agent.id
                 ? 'bg-[var(--color-accent-1)] border border-[var(--color-accent-7)]'
                 : 'hover:bg-[var(--color-neutral-2)] border border-transparent'
@@ -784,7 +784,7 @@ function ChatView({
           <span className="text-[14px] font-semibold text-[var(--color-neutral-12)]">
             {selectedMate ? `${selectedMate.firstName} ${selectedMate.lastName}` : 'Multi Agents Chat'}
           </span>
-          <button onClick={onClose} className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
+          <button onClick={onClose} className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
             <X size={15} className="text-[var(--color-neutral-7)]" />
           </button>
         </div>
@@ -888,7 +888,7 @@ function AIMatesView({ onClose, onSelectMate }: { onClose: () => void; onSelectM
       {/* Header */}
       <div className="flex items-center justify-between px-5 h-14 border-b border-[var(--border-default)] shrink-0">
         <h2 className="text-[16px] font-semibold text-[var(--color-neutral-12)]">Agents</h2>
-        <button onClick={onClose} className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
+        <button onClick={onClose} className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
           <X size={16} className="text-[var(--color-neutral-7)]" />
         </button>
       </div>
@@ -902,7 +902,7 @@ function AIMatesView({ onClose, onSelectMate }: { onClose: () => void; onSelectM
             placeholder="Search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors"
+            className="w-full pl-9 pr-3 py-2 text-[13px] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-6)] focus:outline-none focus:border-[var(--color-accent-8)] transition-colors"
           />
         </div>
       </div>
@@ -922,7 +922,7 @@ function AIMatesView({ onClose, onSelectMate }: { onClose: () => void; onSelectM
         {/* Multi Agent */}
         <button
           onClick={() => onSelectMate('team')}
-          className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-xl)] mb-1 cursor-pointer transition-all bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]"
+          className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-sm)] mb-1 cursor-pointer transition-all bg-[var(--color-accent-1)] border border-[var(--color-accent-7)] shadow-[0_0_0_1px_var(--color-accent-3)]"
         >
           <div className="flex items-center shrink-0 -space-x-2">
             {EXISTING_AGENTS.map(a => (
@@ -941,7 +941,7 @@ function AIMatesView({ onClose, onSelectMate }: { onClose: () => void; onSelectM
           <button
             key={agent.id}
             onClick={() => onSelectMate(agent.id)}
-            className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-xl)] mb-1 cursor-pointer border border-transparent hover:bg-[var(--color-neutral-2)] transition-all"
+            className="w-full flex items-center gap-3 px-3 py-3 rounded-[var(--radius-sm)] mb-1 cursor-pointer border border-transparent hover:bg-[var(--color-neutral-2)] transition-all"
           >
             <div className="relative shrink-0">
               <img src={agent.photo} alt={`${agent.firstName} ${agent.lastName}`} className="w-10 h-10 rounded-full object-cover" />
@@ -967,7 +967,7 @@ function WorkflowsView({ onClose, workflows }: { onClose: () => void; workflows:
       {/* Header */}
       <div className="flex items-center justify-between px-5 h-14 border-b border-[var(--border-default)] shrink-0">
         <h2 className="text-[16px] font-semibold text-[var(--color-neutral-12)]">Workflows</h2>
-        <button onClick={onClose} className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
+        <button onClick={onClose} className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors">
           <X size={16} className="text-[var(--color-neutral-7)]" />
         </button>
       </div>
@@ -977,9 +977,9 @@ function WorkflowsView({ onClose, workflows }: { onClose: () => void; workflows:
           {workflows.map((wf) => (
             <div
               key={wf.id}
-              className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3.5 hover:shadow-sm transition-shadow cursor-pointer"
+              className="flex items-start gap-3 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3.5 hover:shadow-sm transition-shadow cursor-pointer"
             >
-              <span className={`flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] shrink-0 mt-0.5 ${wf.active ? 'bg-[var(--color-accent-1)]' : 'bg-[var(--color-neutral-2)]'}`}>
+              <span className={`flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] shrink-0 mt-0.5 ${wf.active ? 'bg-[var(--color-accent-1)]' : 'bg-[var(--color-neutral-2)]'}`}>
                 <Zap size={14} className={wf.active ? 'text-[var(--color-accent-9)]' : 'text-[var(--color-neutral-6)]'} />
               </span>
               <div className="flex-1 min-w-0">
@@ -1104,7 +1104,7 @@ function SidebarMessageBubble({
         </div>
       )}
       {card && !cardDone && onMagicEmailAction && (
-        <div className="w-full max-w-full space-y-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
+        <div className="w-full max-w-full space-y-2 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)]">Subject</p>
           <p className="text-[10px] font-medium leading-snug text-[var(--color-neutral-12)]">{card.subject}</p>
           <p className="pt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)]">
@@ -1158,7 +1158,7 @@ function SidebarMessageBubble({
               key={opt.id}
               type="button"
               onClick={() => onOptionClick(opt)}
-              className="cursor-pointer rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[10px] font-medium text-[var(--color-accent-9)] transition-colors hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)]"
+              className="cursor-pointer rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[10px] font-medium text-[var(--color-accent-9)] transition-colors hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)]"
             >
               {opt.label}
             </button>

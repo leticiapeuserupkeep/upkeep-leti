@@ -98,7 +98,7 @@ function StagingNavLink({
 }) {
   const Icon = item.icon
   const active = navIsActive(pathname, item.href)
-  const classes = `flex items-center gap-2 w-full rounded-[var(--radius-sm)] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-default)] ${
+  const classes = `flex items-center gap-2 w-full rounded-[var(--radius-2xs)] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-default)] ${
     collapsed ? 'justify-center px-0 h-9 w-9 mx-auto' : 'px-2 h-8'
   } ${
     active
@@ -196,7 +196,7 @@ function SuperNovaStagingShellInner({ children }: { children: React.ReactNode })
         >
           {!sidebarCollapsed ? (
             <>
-              <div className="flex items-center gap-3 rounded-[var(--radius-lg)] px-2 py-2">
+              <div className="flex items-center gap-3 rounded-[var(--radius-xs)] px-2 py-2">
                 <Avatar.Root className="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-[var(--border-default)]">
                   <Avatar.Fallback className="flex items-center justify-center w-full h-full bg-[var(--color-neutral-4)] text-[length:var(--font-size-sm)] font-semibold text-[var(--color-neutral-12)]">
                     LP

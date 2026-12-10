@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Lumen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Just Lumen (the 3D assistant), on a transparent page. UpKeep's floating dock (app/components/ranger/LumenDock.tsx) frames this
+     so the same mascot shows on every page. ?still=1 skips the greeting wave; ?noshadow=1 hides the shadow under it. -->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #fg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bot { position: absolute; inset: 0; }
+  .bot [data-robot] { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="fg" aria-hidden="true"></canvas>
+<div class="bot"><div data-robot="hero" data-variant="1"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="robot.js"></script>
+<script>
+  var robots = null;
+  try { robots = UltranovaRobots.init({ canvas: document.getElementById('fg'), hi: ['hero'], greet: /still=1/.test(location.search) ? [] : ['hero'], noShadow: /noshadow=1/.test(location.search) }); }
+  catch (e) { document.body.classList.add('no-gl'); }
+  /* the dock asks for a wave or a hop (postMessage {type:'lumen:wave'|'lumen:hop'}) */
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || !robots) return;
+    if (e.data.type === 'lumen:wave') robots.wave('hero');
+    if (e.data.type === 'lumen:hop') robots.hop('hero');
+  });
+</script>
+</body>
+</html>

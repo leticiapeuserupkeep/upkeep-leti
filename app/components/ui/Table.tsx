@@ -49,7 +49,7 @@ export function TableToolbar({
         {onSearchChange !== undefined && (
           <>
             <div className="w-px h-9 bg-[var(--border-default)] shrink-0" />
-            <div className="flex items-center gap-[var(--space-xs)] w-[240px] h-9 px-[var(--space-sm)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
+            <div className="flex items-center gap-[var(--space-xs)] w-[240px] h-9 px-[var(--space-sm)] rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
               <Search size={16} className="text-[var(--color-neutral-7)] shrink-0" />
               <input
                 type="text"

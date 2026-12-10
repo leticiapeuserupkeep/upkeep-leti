@@ -194,7 +194,7 @@ function KpiCard({
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-[240px] max-w-full shrink-0 min-w-0 items-center gap-3 rounded-[var(--radius-lg)] border px-4 py-2.5 text-left transition-shadow cursor-pointer ${shell} ${
+      className={`flex w-[240px] max-w-full shrink-0 min-w-0 items-center gap-3 rounded-[var(--radius-xs)] border px-4 py-2.5 text-left transition-shadow cursor-pointer ${shell} ${
         active ? 'ring-2 ring-[var(--color-accent-9)] ring-offset-2 ring-offset-[var(--surface-canvas)]' : 'hover:shadow-sm'
       }`}
     >
@@ -422,7 +422,7 @@ export default function EdgeSensorsPage() {
                 variant={showFiltersPanel ? 'subtle' : 'secondary'}
                 size="sm"
                 onClick={() => setShowFiltersPanel((v) => !v)}
-                className="!h-7 min-h-7 px-3 rounded-[var(--radius-md)] gap-2 text-[length:var(--font-size-sm)] font-medium shadow-none"
+                className="!h-7 min-h-7 px-3 rounded-[var(--radius-legacy-md)] gap-2 text-[length:var(--font-size-sm)] font-medium shadow-none"
                 aria-expanded={showFiltersPanel}
                 aria-controls="edge-sensors-search-panel"
               >
@@ -532,7 +532,7 @@ export default function EdgeSensorsPage() {
           {showFiltersPanel && (
             <div
               id="edge-sensors-search-panel"
-              className="w-full rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3"
+              className="w-full rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3"
             >
               <label className="block text-[length:var(--font-size-xs)] font-semibold uppercase tracking-wide text-[var(--color-neutral-8)] mb-1.5">
                 Search sensors
@@ -542,7 +542,7 @@ export default function EdgeSensorsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Name, asset, location, type, or ID"
-                className="w-full max-w-md px-3 py-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none focus:ring-2 focus:ring-[var(--color-accent-6)]"
+                className="w-full max-w-md px-3 py-2 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-12)] outline-none focus:ring-2 focus:ring-[var(--color-accent-6)]"
               />
             </div>
           )}
@@ -561,7 +561,7 @@ export default function EdgeSensorsPage() {
               const bucketCount = section.secondary.length
               return (
                 <Collapsible.Root key={`${groupBy}-${section.primary}`} defaultOpen>
-                  <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)] overflow-hidden">
+                  <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)] overflow-hidden">
                     <Collapsible.Trigger
                       type="button"
                       className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] cursor-pointer data-[state=open]:[&_.section-chevron]:rotate-180"
@@ -601,7 +601,7 @@ export default function EdgeSensorsPage() {
         )}
 
         {filtered.length === 0 && (
-          <div className="flex flex-col items-center justify-center w-full py-16 text-center rounded-[var(--radius-xl)] border border-dashed border-[var(--border-default)] bg-[var(--surface-secondary)]">
+          <div className="flex flex-col items-center justify-center w-full py-16 text-center rounded-[var(--radius-sm)] border border-dashed border-[var(--border-default)] bg-[var(--surface-secondary)]">
             <WifiOff size={36} className="text-[var(--color-neutral-5)] mb-2" />
             <p className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-11)]">
               No sensors match your filters

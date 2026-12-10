@@ -20,7 +20,7 @@ export function MeterGauge({ meter, className = '' }: MeterGaugeProps) {
   return (
     <div className={`grid grid-cols-2 gap-[var(--space-md)] ${className}`}>
       {/* Current Reading */}
-      <div className="col-span-2 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] p-[var(--space-md)]">
+      <div className="col-span-2 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] p-[var(--space-md)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-8)]">
             Service Progress
@@ -56,7 +56,7 @@ export function MeterGauge({ meter, className = '' }: MeterGaugeProps) {
 
 function MetricCell({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] p-[var(--space-sm)]">
+    <div className="flex flex-col gap-0.5 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] p-[var(--space-sm)]">
       <span className="text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)] font-medium">{label}</span>
       <span className={`text-[length:var(--font-size-base)] font-semibold leading-tight ${highlight ? 'text-[var(--color-warning)]' : 'text-[var(--color-neutral-11)]'}`}>
         {value}

@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "npm --prefix ds-migration-hub run build:embed --silent || echo \"DS Migration Hub not built: run npm install in ds-migration-hub\"",
+    "predev": "node scripts/build-ranger-ds-tokens.mjs && npm --prefix ds-migration-hub run build:embed --silent || echo \"DS Migration Hub not built: run npm install in ds-migration-hub\"",
     "dev": "next dev",
-    "prebuild": "npm --prefix ds-migration-hub ci --include=dev --silent && npm --prefix ds-migration-hub run build:embed --silent",
+    "prebuild": "node scripts/build-ranger-ds-tokens.mjs && npm --prefix ds-migration-hub ci --include=dev --silent && npm --prefix ds-migration-hub run build:embed --silent",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

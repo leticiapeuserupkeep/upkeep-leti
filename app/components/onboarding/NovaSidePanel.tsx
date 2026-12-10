@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { X, ArrowUp, Check } from 'lucide-react'
-import { IconButton } from '@/app/components/ui/IconButton'
+import { useEffect, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
+import { LumenChip, LumenComposer, LumenDrawer, LumenGreeting } from '@/app/components/ranger/LumenDrawer'
 import { NovaText, NovaThinking, UserBubble } from '@/app/components/onboarding/nova/NovaPrimitives'
 
 /** Pages listen for this to open their Nova panel (the top bar's "Ask Nova"). */
@@ -38,15 +38,7 @@ export function NovaSidePanel({ open, onClose, intro, quickActions, placeholder,
   const [messages, setMessages] = useState<PanelMessage[]>([])
   const [busy, setBusy] = useState(false)
   const nextId = useRef(0)
-  const inputRef = useRef<HTMLTextAreaElement>(null)
-
-  // Push the page over while open (the app layout reads this variable).
-  useEffect(() => {
-    const root = document.documentElement
-    if (visible) root.style.setProperty('--nova-panel-w', 'min(400px, 92vw)')
-    else root.style.removeProperty('--nova-panel-w')
-    return () => { root.style.removeProperty('--nova-panel-w') }
-  }, [visible])
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setVisible(open))
@@ -81,28 +73,31 @@ export function NovaSidePanel({ open, onClose, intro, quickActions, placeholder,
     return () => window.clearTimeout(t)
   }, [request])
 
-  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault()
-      send(value)
-    }
-  }
+  // The sidebar's Lumen button toggles whichever Lumen drawer is open: here, it hides this one.
+  useEffect(() => {
+    const hide = () => { if (open) onClose() }
+    window.addEventListener('lumen:toggle', hide)
+    return () => window.removeEventListener('lumen:toggle', hide)
+  }, [open, onClose])
 
-  if (!open && !visible) return null
+  // Stay mounted while the drawer folds away, then unmount.
+  const [mounted, setMounted] = useState(open)
+  useEffect(() => {
+    if (open) { setMounted(true); return }
+    const t = window.setTimeout(() => setMounted(false), 450)
+    return () => window.clearTimeout(t)
+  }, [open])
+  if (!mounted) return null
 
   return (
-    <aside
-      className={`fixed right-0 top-0 z-50 flex h-full w-[400px] max-w-[92vw] flex-col border-l border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xl)] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-        visible ? 'translate-x-0' : 'translate-x-full'
-      }`}
-      aria-label="Nova"
+    <LumenDrawer
+      open={visible}
+      onClose={onClose}
+      coversDock
+      footer={<LumenComposer value={value} onChange={setValue} onSubmit={() => send(value)} placeholder={placeholder} disabled={busy} inputRef={inputRef} />}
     >
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-[var(--space-lg)] py-[var(--space-md)]">
-        <span className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">Nova</span>
-        <IconButton label="Close" variant="ghost" size="md" onClick={onClose}><X size={16} /></IconButton>
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col gap-[var(--space-md)] overflow-y-auto px-[var(--space-lg)] py-[var(--space-md)]">
+      <LumenGreeting title="Hi Leti, I’m Lumen" wave={visible ? 1 : 0} />
+      <div className="flex flex-col gap-[var(--space-md)] px-[var(--space-lg)] py-[var(--space-md)]">
         {messages.map(m => (
           <div key={m.id} className="flex flex-col nova-enter">
             {m.kind === 'nova' && <NovaText text={m.text} />}
@@ -117,45 +112,11 @@ export function NovaSidePanel({ open, onClose, intro, quickActions, placeholder,
           </div>
         ))}
         {!busy && messages.length <= 1 && (
-          <div className="flex flex-wrap gap-2 nova-enter">
-            {quickActions.map(q => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => send(q)}
-                className="rounded-full border border-[var(--border-default)] px-3 py-1.5 text-left text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-2)] cursor-pointer"
-              >
-                {q}
-              </button>
-            ))}
+          <div className="flex flex-wrap gap-[var(--space-xs)] nova-enter">
+            {quickActions.map(q => <LumenChip key={q} onClick={() => send(q)}>{q}</LumenChip>)}
           </div>
         )}
       </div>
-
-      <div className="border-t border-[var(--border-subtle)] p-[var(--space-md)]">
-        <div className="flex items-end gap-2 rounded-[var(--radius-xl)] border border-[var(--color-accent-6)] bg-[var(--surface-primary)] p-2">
-          <label htmlFor="nova-side-panel-input" className="sr-only">{placeholder}</label>
-          <textarea
-            id="nova-side-panel-input"
-            ref={inputRef}
-            rows={2}
-            value={value}
-            onChange={e => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={placeholder}
-            className="flex-1 resize-none bg-transparent px-1 text-[length:var(--font-size-base)] text-[var(--color-neutral-12)] placeholder:text-[var(--color-neutral-8)] outline-none"
-          />
-          <button
-            type="button"
-            aria-label="Send"
-            onClick={() => send(value)}
-            disabled={!value.trim() || busy}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-9)] text-white transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-accent-10)] disabled:bg-[var(--color-neutral-3)] disabled:text-[var(--color-neutral-7)] cursor-pointer disabled:cursor-default"
-          >
-            <ArrowUp size={15} strokeWidth={2.25} />
-          </button>
-        </div>
-      </div>
-    </aside>
+    </LumenDrawer>
   )
 }

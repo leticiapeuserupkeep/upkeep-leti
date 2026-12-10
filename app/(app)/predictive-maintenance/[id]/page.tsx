@@ -137,7 +137,7 @@ export default function PMDetailPage() {
       <div className="flex items-center gap-3 px-6 py-4 border-b border-[var(--border-default)] bg-[var(--surface-primary)] shrink-0">
         <button
           onClick={() => router.back()}
-          className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-md)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer shrink-0"
+          className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer shrink-0"
         >
           <ArrowLeft size={16} />
         </button>
@@ -152,7 +152,7 @@ export default function PMDetailPage() {
             <Pencil size={13} />
             Edit
           </Button>
-          <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] border border-[var(--border-default)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+          <button className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
             <MoreHorizontal size={15} />
           </button>
         </div>
@@ -226,7 +226,7 @@ function SchedulesContent({ pm, expandedSchedules, onToggle }: {
       <div className="flex flex-col items-center justify-center py-16 gap-2 text-center">
         <CalendarClock size={32} className="text-[var(--color-neutral-5)]" />
         <p className="text-[14px] font-medium text-[var(--color-neutral-8)]">No schedules yet</p>
-        <button className="mt-2 flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
+        <button className="mt-2 flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
           <Plus size={13} /> New Schedule
         </button>
       </div>
@@ -247,7 +247,7 @@ function SchedulesContent({ pm, expandedSchedules, onToggle }: {
         const missingTechCount = sched.assignments.filter(a => a.technicians.length === 0).length
         const schedHasError = sched.assignments.length === 0 || missingTechCount > 0
         return (
-          <div key={sched.id} className={`rounded-[var(--radius-lg)] border overflow-hidden ${schedHasError ? 'border-[var(--color-error,#CE2C31)] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--color-accent-4)]'}`}>
+          <div key={sched.id} className={`rounded-[var(--radius-xs)] border overflow-hidden ${schedHasError ? 'border-[var(--color-error,#CE2C31)] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--color-accent-4)]'}`}>
             {/* Schedule header */}
             <div
               className="flex items-center gap-3 px-4 py-3 bg-[var(--color-accent-1)] cursor-pointer select-none"
@@ -268,7 +268,7 @@ function SchedulesContent({ pm, expandedSchedules, onToggle }: {
                 {sched.assignments.length === 0 ? 'No Assignments' : `${sched.assignments.length} Assignment${sched.assignments.length !== 1 ? 's' : ''}`}
               </span>
               <button onClick={e => { e.stopPropagation(); onToggle(sched.id) }}
-                className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-7)] shrink-0">
+                className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-2xs)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-7)] shrink-0">
                 {isExp ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               </button>
             </div>
@@ -279,7 +279,7 @@ function SchedulesContent({ pm, expandedSchedules, onToggle }: {
                 {sched.assignments.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-6 gap-2 text-center px-4">
                     <p className="text-[13px] text-[var(--color-neutral-8)]">No assignments yet</p>
-                    <button className="flex items-center gap-1 px-3 h-7 rounded-[var(--radius-md)] bg-[var(--color-accent-9)] text-white text-[12px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
+                    <button className="flex items-center gap-1 px-3 h-7 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-9)] text-white text-[12px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
                       <Plus size={12} /> Assign
                     </button>
                   </div>
@@ -301,8 +301,8 @@ function SchedulesContent({ pm, expandedSchedules, onToggle }: {
                         <div className="flex flex-col flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span className="text-[13px] font-medium text-[var(--color-neutral-12)] truncate">{a.asset}</span>
-                            <span className="px-1.5 py-0.5 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] text-[10px] font-medium text-[var(--color-neutral-8)] shrink-0">{a.assetType}</span>
-                            {missingTech && <span className="px-1.5 py-0.5 rounded-[var(--radius-sm)] bg-[#FFEFEF] text-[10px] font-medium text-[var(--color-error)] shrink-0">Missing technician</span>}
+                            <span className="px-1.5 py-0.5 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] text-[10px] font-medium text-[var(--color-neutral-8)] shrink-0">{a.assetType}</span>
+                            {missingTech && <span className="px-1.5 py-0.5 rounded-[var(--radius-2xs)] bg-[#FFEFEF] text-[10px] font-medium text-[var(--color-error)] shrink-0">Missing technician</span>}
                           </div>
                           {a.location && <span className="text-[11px] text-[var(--color-neutral-7)] truncate">{a.location}</span>}
                         </div>
@@ -341,7 +341,7 @@ function TasksContent() {
     <div className="flex flex-col items-center justify-center py-16 gap-2 text-center">
       <ListChecks size={32} className="text-[var(--color-neutral-5)]" />
       <p className="text-[14px] font-medium text-[var(--color-neutral-8)]">No tasks yet</p>
-      <button className="mt-2 flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
+      <button className="mt-2 flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
         <Plus size={13} /> Add Task
       </button>
     </div>
@@ -378,7 +378,7 @@ function WorkOrdersContent({ pm }: { pm: PMItem }) {
       <div className="flex items-center justify-between">
         <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-neutral-8)]">{mockWOs.length} items</p>
       </div>
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] overflow-hidden">
+      <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] overflow-hidden">
         {/* Headers */}
         <div className="flex items-center gap-4 px-4 h-9 bg-[var(--color-neutral-2)] border-b border-[var(--border-default)]">
           <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-8)] w-[44px] shrink-0">WO #</span>
@@ -449,7 +449,7 @@ function DetailsContent({ pm }: { pm: PMItem }) {
           <button className="text-[11px] font-medium text-[var(--color-accent-9)] hover:underline cursor-pointer">Add</button>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center justify-center w-12 h-12 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] border border-dashed border-[var(--border-default)] cursor-pointer hover:bg-[var(--color-neutral-4)] transition-colors">
+          <div className="flex items-center justify-center w-12 h-12 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] border border-dashed border-[var(--border-default)] cursor-pointer hover:bg-[var(--color-neutral-4)] transition-colors">
             <ImageIcon size={14} className="text-[var(--color-neutral-6)]" />
           </div>
           <span className="text-[11px] text-[var(--color-neutral-6)]">No images</span>
@@ -462,7 +462,7 @@ function DetailsContent({ pm }: { pm: PMItem }) {
           <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-neutral-8)]">Files</p>
           <button className="text-[11px] font-medium text-[var(--color-accent-9)] hover:underline cursor-pointer">Add from Saved Files</button>
         </div>
-        <button className="text-[11px] font-medium text-[var(--color-neutral-7)] border border-[var(--border-default)] rounded-[var(--radius-sm)] px-2 py-1 hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+        <button className="text-[11px] font-medium text-[var(--color-neutral-7)] border border-[var(--border-default)] rounded-[var(--radius-2xs)] px-2 py-1 hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
           Upload
         </button>
         <p className="text-[11px] text-[var(--color-neutral-5)] mt-1">or drop a file</p>

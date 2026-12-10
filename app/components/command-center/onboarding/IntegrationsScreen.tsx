@@ -196,7 +196,7 @@ function IntegrationRow({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-[var(--radius-lg)] border bg-[var(--surface-primary)] p-3.5 transition-all duration-200 ${
+      className={`flex items-center gap-3 rounded-[var(--radius-xs)] border bg-[var(--surface-primary)] p-3.5 transition-all duration-200 ${
         isConnected
           ? 'border-[var(--color-success)] shadow-[0_0_0_1px_rgba(16,185,129,0.15)]'
           : 'border-[var(--border-default)] hover:border-[var(--color-neutral-5)]'
@@ -205,7 +205,7 @@ function IntegrationRow({
       <img
         src={config.logo}
         alt={config.name}
-        className="w-9 h-9 rounded-[var(--radius-md)] object-cover shrink-0"
+        className="w-9 h-9 rounded-[var(--radius-legacy-md)] object-cover shrink-0"
       />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
@@ -222,7 +222,7 @@ function IntegrationRow({
       <button
         onClick={onConnect}
         disabled={isConnecting}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] text-[12px] font-semibold cursor-pointer transition-all duration-200 shrink-0 ${
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-legacy-md)] text-[12px] font-semibold cursor-pointer transition-all duration-200 shrink-0 ${
           isConnected
             ? 'bg-[var(--color-success)] text-white hover:bg-emerald-600'
             : isConnecting
@@ -260,7 +260,7 @@ function IntegrationCard({
 }) {
   return (
     <div
-      className={`flex flex-col items-start gap-2.5 rounded-[var(--radius-lg)] border bg-[var(--surface-primary)] p-4 transition-all duration-200 ${
+      className={`flex flex-col items-start gap-2.5 rounded-[var(--radius-xs)] border bg-[var(--surface-primary)] p-4 transition-all duration-200 ${
         isConnected
           ? 'border-[var(--color-success)] shadow-[0_0_0_1px_rgba(16,185,129,0.15)]'
           : 'border-[var(--border-default)] hover:border-[var(--color-neutral-5)]'
@@ -269,7 +269,7 @@ function IntegrationCard({
       <img
         src={config.logo}
         alt={config.name}
-        className="w-10 h-10 rounded-[var(--radius-md)] object-cover"
+        className="w-10 h-10 rounded-[var(--radius-legacy-md)] object-cover"
       />
       <span className="text-[13px] font-medium text-[var(--color-neutral-12)]">{config.name}</span>
 

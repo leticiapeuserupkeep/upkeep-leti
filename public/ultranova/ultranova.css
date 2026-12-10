@@ -6,6 +6,10 @@
    Live reference: /ultranova/design-system.html
    ========================================================================== */
 
+/* UpKeep design system tokens (shape, type, color, elevation, motion), copied by scripts/build-ranger-ds-tokens.mjs.
+   Standalone Ranger keeps its own look. Inside UpKeep, ds-skin.css points these screens at the DS tokens. */
+@import url("ds-tokens.css");
+
 /* ---------- tokens ---------- */
 :root {
   /* typeface: Outfit for everything (display, body, chips, inputs) */
@@ -100,12 +104,12 @@
   --un-glass-strong: rgba(255, 255, 255, 0.1);
 
   /* shape + motion */
-  --un-r-sm: 4px;
-  --un-r-md: 8px;
-  --un-r-lg: 12px;
-  --un-r-xl: 16px;
-  --un-r-2xl: 20px;
-  --un-r-pill: 99px;
+  --un-r-sm: var(--radius-2xs);   /* 4 */
+  --un-r-md: var(--radius-xs);    /* 8 */
+  --un-r-lg: var(--radius-sm);    /* 12 */
+  --un-r-xl: var(--radius-md);    /* 16 */
+  --un-r-2xl: var(--radius-lg);   /* 20 */
+  --un-r-pill: var(--radius-full);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);   /* = --ease-out */
 
   color-scheme: dark;
@@ -1086,3 +1090,12 @@ html:root[data-theme] .un-btn.done .un-icon { color: var(--un-text-soft); }
 :root[data-theme] .chatbar .right { gap: 6px; }   /* mic and send: 6px apart */
 :root[data-theme] .un-btn--soft.un-btn--gray { font-weight: 400; }   /* secondary: regular weight, so the suggested action leads */
 :root[data-theme] .un-bar i { background: #f08c00; }   /* progress that is behind (overdue, late): orange */
+
+
+/* Inside the CMS: the Ranger screens open in UpKeep's layout (/ranger/<screen>), which keeps UpKeep's sidebar and header,
+   so Ranger's own sidebar, top bar and "Back to CMS" links go away. html.in-cms is set in each page's <head>. */
+html.in-cms .sidebar, html.in-cms .topbar, html.in-cms .m-top, html.in-cms .cms, html.in-cms .cms-pill { display: none !important; }
+html.in-cms #app { grid-template-columns: minmax(0, 1fr) 281px !important; }
+html.in-cms #app:not(.app-mode) { grid-template-columns: minmax(0, 1fr) !important; }   /* the task panel is hidden (see ds-skin.css), so the chat takes the full width */
+@media (max-width: 1100px) { html.in-cms #app { grid-template-columns: minmax(0, 1fr) !important; } }
+.stage > .hero { display: contents; }   /* only a wrapper outside the CMS (see ds-skin.css for inside) */

@@ -117,7 +117,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
             {/* Header */}
             <div className="flex items-start gap-[var(--space-md)] px-[var(--space-2xl)] pt-[var(--space-xl)] pb-[var(--space-md)]">
               <div
-                className="flex items-center justify-center w-14 h-14 rounded-[var(--radius-xl)] shrink-0"
+                className="flex items-center justify-center w-14 h-14 rounded-[var(--radius-sm)] shrink-0"
                 style={{ backgroundColor: accentColor }}
               >
                 <Sparkles size={24} className="text-white" />
@@ -139,7 +139,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
               </div>
               <Dialog.Close asChild>
                 <button
-                  className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer shrink-0 mt-1"
+                  className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer shrink-0 mt-1"
                   aria-label="Close"
                   disabled={installPhase !== 'idle'}
                 >
@@ -171,7 +171,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
 
             {/* Screenshot carousel */}
             <div className="relative px-[var(--space-2xl)] pb-[var(--space-lg)]">
-              <div className="relative rounded-[var(--radius-xl)] overflow-hidden h-[260px]">
+              <div className="relative rounded-[var(--radius-sm)] overflow-hidden h-[260px]">
                 <div className="flex h-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-default)]" style={{ transform: `translateX(-${screenshotIdx * 100}%)` }}>
                   {hasScreenshots ? (
                     app.screenshots!.map((src, i) => (
@@ -182,7 +182,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
                   ) : (
                     <>
                       <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-2 p-5">
+                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-2 p-5">
                           <div className="grid grid-cols-3 gap-2 flex-1">
                             <div className="rounded bg-[var(--color-neutral-4)]" />
                             <div className="rounded" style={{ backgroundColor: `${accentColor}20` }} />
@@ -192,7 +192,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
                         </div>
                       </div>
                       <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-2 p-5">
+                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-2 p-5">
                           {Array.from({ length: 4 }).map((_, i) => (
                             <div key={i} className="flex items-center gap-3">
                               <div className="w-8 h-8 rounded bg-[var(--color-neutral-4)] shrink-0" />
@@ -202,7 +202,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
                         </div>
                       </div>
                       <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-3 p-5">
+                        <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-3 p-5">
                           <div className="h-5 w-2/3 rounded bg-[var(--color-neutral-4)]" />
                           <div className="h-3 w-full rounded bg-[var(--color-neutral-4)]" />
                           <div className="flex gap-2 flex-1">
@@ -281,7 +281,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
                 </h3>
                 <div className="flex flex-wrap gap-[var(--space-xs)]">
                   {app.dataEntities.map((entity) => (
-                    <span key={entity} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-lg)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)]">
+                    <span key={entity} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-xs)] bg-[var(--color-neutral-3)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)]">
                       {entity}
                     </span>
                   ))}
@@ -331,7 +331,7 @@ export function AppDetailModal({ app, open, onOpenChange }: AppDetailModalProps)
                 </h3>
                 <div className="flex flex-col gap-[var(--space-md)]">
                   {app.reviews.map((review, idx) => (
-                    <div key={idx} className="flex flex-col gap-[var(--space-xs)] p-[var(--space-md)] rounded-[var(--radius-xl)] bg-[var(--color-neutral-2)] border border-[var(--border-subtle)]">
+                    <div key={idx} className="flex flex-col gap-[var(--space-xs)] p-[var(--space-md)] rounded-[var(--radius-sm)] bg-[var(--color-neutral-2)] border border-[var(--border-subtle)]">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-[var(--space-sm)]">
                           <div className="w-7 h-7 rounded-full bg-[var(--color-neutral-4)] flex items-center justify-center">

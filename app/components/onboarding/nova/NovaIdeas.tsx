@@ -135,7 +135,7 @@ function IdeaRow({ card, busy = false, muted = false, onPick, className, onAnima
       disabled={busy}
       tabIndex={ariaHidden ? -1 : undefined}
       aria-label={ariaHidden ? undefined : `${card.title}: ${card.description}`}
-      className={`group flex items-center gap-4 rounded-[8px] border ${muted ? 'border-[var(--border-subtle)]' : 'border-transparent bg-[var(--surface-primary)] shadow-[-10px_10px_30px_rgba(31,45,92,0.06)]'} px-3 py-2 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-2)] cursor-pointer disabled:cursor-default ${className}`}
+      className={`group flex items-center gap-4 rounded-[8px] border ${muted ? 'border-[var(--color-border-neutral-hover)]' : 'border-transparent bg-[var(--surface-primary)] shadow-[-10px_10px_30px_rgba(31,45,92,0.06)]'} px-3 py-2 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-2)] cursor-pointer disabled:cursor-default ${className}`}
       onAnimationEnd={onAnimationEnd}
       aria-hidden={ariaHidden}
     >

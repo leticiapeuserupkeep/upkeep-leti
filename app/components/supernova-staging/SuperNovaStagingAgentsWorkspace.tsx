@@ -17,7 +17,7 @@ type SuperNovaStagingAgentsWorkspaceProps = {
 const MIN_AGENTS_FOR_SEARCH = 10
 
 const stagingShellHeaderIconButtonClass =
-  'flex shrink-0 items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]'
+  'flex shrink-0 items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]'
 
 function filterAgents(query: string, agents: StagingAgent[]): StagingAgent[] {
   const q = query.trim().toLowerCase()
@@ -143,7 +143,7 @@ export function SuperNovaStagingAgentsWorkspace({
                   type="button"
                   onClick={() => router.push(`/supernova/staging/agents/${a.id}`)}
                   title={agentsRailCollapsed ? `${a.name} — ${a.subtitle}` : undefined}
-                  className={`mb-2 flex w-full items-center gap-3 rounded-[var(--radius-lg)] text-left transition-colors duration-[var(--duration-fast)] last:mb-0 ${
+                  className={`mb-2 flex w-full items-center gap-3 rounded-[var(--radius-xs)] text-left transition-colors duration-[var(--duration-fast)] last:mb-0 ${
                     agentsRailCollapsed ? 'justify-center px-0 py-1' : 'px-3 py-2.5'
                   } ${
                     selected

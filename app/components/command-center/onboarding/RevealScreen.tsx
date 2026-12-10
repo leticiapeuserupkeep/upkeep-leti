@@ -62,7 +62,7 @@ export function RevealScreen({ onFinish }: RevealScreenProps) {
               { label: 'Low stock alerts', value: '3', icon: <Package size={16} className="text-[var(--color-neutral-8)]" />, trend: 'Auto-reorder: 2', trendColor: 'text-[var(--color-neutral-8)]', delay: 750 },
             ].map((card) => (
               <RevealCard key={card.label} delay={card.delay} isRevealed={isRevealed('pulse')}>
-                <div className="flex flex-col gap-1 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
+                <div className="flex flex-col gap-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-medium text-[var(--color-neutral-8)]">{card.label}</span>
                     {card.icon}
@@ -88,7 +88,7 @@ export function RevealScreen({ onFinish }: RevealScreenProps) {
                 return (
                   <div
                     key={item.ref}
-                    className={`rounded-[var(--radius-lg)] border border-[var(--border-default)] border-l-[3px] ${borderColor} bg-[var(--surface-primary)] p-3 transition-all duration-400`}
+                    className={`rounded-[var(--radius-xs)] border border-[var(--border-default)] border-l-[3px] ${borderColor} bg-[var(--surface-primary)] p-3 transition-all duration-400`}
                     style={{
                       transitionDelay: isRevealed('attention') ? `${i * 150}ms` : '0ms',
                       opacity: isRevealed('attention') ? 1 : 0,
@@ -119,7 +119,7 @@ export function RevealScreen({ onFinish }: RevealScreenProps) {
               ].map((mate, i) => (
                 <div
                   key={mate.name}
-                  className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3"
+                  className="flex items-center gap-3 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3"
                   style={{
                     transitionDelay: isRevealed('aimates') ? `${i * 100}ms` : '0ms',
                     opacity: isRevealed('aimates') ? 1 : 0,
@@ -143,7 +143,7 @@ export function RevealScreen({ onFinish }: RevealScreenProps) {
               ))}
 
               {/* Handled today mini */}
-              <div className={`rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 transition-all duration-500 ${isRevealed('bottom') ? 'opacity-100' : 'opacity-0'}`}>
+              <div className={`rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 transition-all duration-500 ${isRevealed('bottom') ? 'opacity-100' : 'opacity-0'}`}>
                 <p className="text-[12px] font-semibold text-[var(--color-neutral-12)] mb-2">Handled today</p>
                 <p className="text-[12px] text-[var(--color-neutral-8)]"><strong>25 actions</strong> completed by your AI team</p>
                 <button className="inline-flex items-center gap-1 mt-2 text-[11px] font-medium text-[var(--color-accent-9)] cursor-pointer hover:text-[var(--color-accent-10)]">
@@ -160,7 +160,7 @@ export function RevealScreen({ onFinish }: RevealScreenProps) {
                 { title: 'Inventory check', time: 'Mon 8am', isToday: false },
                 { title: 'SLA compliance report', time: 'Daily 6am', isToday: false },
               ].map((wf) => (
-                <div key={wf.title} className="flex items-start gap-2.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
+                <div key={wf.title} className="flex items-start gap-2.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
                   <Zap size={13} className="text-[var(--color-neutral-7)] mt-0.5 shrink-0" />
                   <div>
                     <p className="text-[12px] font-medium text-[var(--color-neutral-12)]">{wf.title}</p>
@@ -195,7 +195,7 @@ function RevealCard({ children, delay: delayMs, isRevealed }: { children: React.
 
   if (!show) {
     return (
-      <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
+      <div className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
         <div className="h-3 w-20 rounded bg-[var(--color-neutral-3)] mb-2 animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-[var(--color-neutral-3)] via-[var(--color-neutral-5)] to-[var(--color-neutral-3)] bg-[length:200%_100%]" />
         <div className="h-6 w-12 rounded bg-[var(--color-neutral-3)] mb-1 animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-[var(--color-neutral-3)] via-[var(--color-neutral-5)] to-[var(--color-neutral-3)] bg-[length:200%_100%]" />
         <div className="h-3 w-24 rounded bg-[var(--color-neutral-3)] animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-[var(--color-neutral-3)] via-[var(--color-neutral-5)] to-[var(--color-neutral-3)] bg-[length:200%_100%]" />

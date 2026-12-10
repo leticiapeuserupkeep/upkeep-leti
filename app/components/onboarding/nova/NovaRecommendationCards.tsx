@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { Button } from '@/app/components/ui/Button'
 
-const CARD = 'flex w-full max-w-[560px] flex-col gap-4 rounded-[var(--radius-2xl)] border bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'
+const CARD = 'flex w-full max-w-[560px] flex-col gap-4 rounded-[var(--radius-md)] border bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter'
 
 /** Safety, the one other UpKeep product Nova suggests — from what it found. */
 export function ProductFamilyCard({ answered, onAddSafety, onSkip }: {
@@ -14,7 +14,7 @@ export function ProductFamilyCard({ answered, onAddSafety, onSkip }: {
   onSkip: () => void
 }) {
   return (
-    <div className="flex w-full max-w-[560px] items-center gap-4 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-md)] shadow-[var(--shadow-xs)] nova-enter">
+    <div className="flex w-full max-w-[560px] items-center gap-4 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-md)] shadow-[var(--shadow-xs)] nova-enter">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex items-center gap-2">
           <span className="text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">Safety</span>

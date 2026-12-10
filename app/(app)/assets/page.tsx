@@ -211,7 +211,7 @@ function AssetsTable({ rows, highlighted, onCreate, children }: {
             {stats.map((st, i) => (
               <span key={st.label} className="flex items-center">
                 {i > 0 && <span className="mx-2 h-4 w-px bg-[var(--border-default)]" aria-hidden />}
-                <span className={`inline-flex h-7 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-10)] ${st.active ? 'border border-[var(--border-default)] bg-[var(--color-neutral-2)]' : ''}`}>
+                <span className={`inline-flex h-7 items-center gap-1.5 rounded-[var(--radius-legacy-md)] px-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-10)] ${st.active ? 'border border-[var(--border-default)] bg-[var(--color-neutral-2)]' : ''}`}>
                   <span className={`h-2 w-2 rounded-[2px] ${st.dot}`} aria-hidden />
                   {st.label}
                   <span className="font-semibold tabular-nums text-[var(--color-neutral-12)]">{st.value}</span>
@@ -275,7 +275,7 @@ function AssetsTable({ rows, highlighted, onCreate, children }: {
                       </span>
                     </TableCell>
                     <TableCell className="py-2">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-7)]"><ImageIcon size={16} /></span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-7)]"><ImageIcon size={16} /></span>
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-[var(--color-neutral-11)]">{r.location}</TableCell>
                     <TableCell className="whitespace-nowrap text-[var(--color-neutral-9)]">{r.category}</TableCell>

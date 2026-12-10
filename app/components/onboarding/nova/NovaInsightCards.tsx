@@ -11,7 +11,7 @@ import { PM_PLAN, type Evidence, type PlantHealth } from '@/app/lib/onboarding/n
 
 function CardShell({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`flex w-full max-w-[680px] flex-col gap-[var(--space-md)] rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter ${className}`}>
+    <div className={`flex w-full max-w-[680px] flex-col gap-[var(--space-md)] rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-[var(--space-lg)] shadow-[var(--shadow-xs)] nova-enter ${className}`}>
       {children}
     </div>
   )
@@ -23,7 +23,7 @@ export function EvidenceList({ items }: { items: Evidence[] }) {
       {items.map((e, i) => (
         <li
           key={e.text}
-          className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] px-3 py-2 nova-enter"
+          className="flex items-center justify-between gap-3 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] px-3 py-2 nova-enter"
           style={{ animationDelay: `${i * 90}ms` }}
         >
           <span className="text-[length:var(--font-size-base)] text-[var(--color-neutral-11)]">{e.text}</span>
@@ -39,7 +39,7 @@ export function EvidenceList({ items }: { items: Evidence[] }) {
 
 export type ReportDestination = 'gdoc' | 'email' | 'pdf'
 
-const ICON_BTN = 'flex h-7 w-7 items-center justify-center rounded-[var(--radius-md)] text-[var(--color-neutral-8)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] cursor-pointer data-[state=open]:bg-[var(--color-neutral-3)]'
+const ICON_BTN = 'flex h-7 w-7 items-center justify-center rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-8)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] cursor-pointer data-[state=open]:bg-[var(--color-neutral-3)]'
 
 /** Quiet actions under a Nova message — keeping the report is optional, so
  * it lives here instead of interrupting the conversation. */
@@ -91,9 +91,9 @@ export function DocLinkCard({ title, url }: { title: string; url: string }) {
       target="_blank"
       rel="noreferrer"
       onClick={e => e.preventDefault()}
-      className="flex w-full max-w-[420px] items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 shadow-[var(--shadow-xs)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] nova-enter"
+      className="flex w-full max-w-[420px] items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 shadow-[var(--shadow-xs)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] nova-enter"
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-accent-1)]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-accent-1)]">
         <Image src="/images/integrations/google-docs.svg" alt="" width={14} height={19} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -138,7 +138,7 @@ export function PlantHealthCard({ health, validatedWith, onViewReport, onEmail, 
         {HEALTH_GROUPS.map(({ key, label, icon: Icon, tone }, i) => {
           const items = health[key]
           return (
-            <div key={key} className="flex flex-col gap-2 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] p-3 nova-enter" style={{ animationDelay: `${i * 120}ms` }}>
+            <div key={key} className="flex flex-col gap-2 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] p-3 nova-enter" style={{ animationDelay: `${i * 120}ms` }}>
               <span className="flex items-center gap-1.5">
                 <span className={`flex h-5 w-5 items-center justify-center rounded-full ${tone}`}><Icon size={12} /></span>
                 <span className="text-[length:var(--font-size-sm)] font-semibold text-[var(--color-neutral-11)]">{label}</span>
@@ -146,7 +146,7 @@ export function PlantHealthCard({ health, validatedWith, onViewReport, onEmail, 
               {items.length === 0 ? (
                 <span className="text-[length:var(--font-size-sm)] text-[var(--color-neutral-8)]">Nothing here</span>
               ) : items.map(item => (
-                <div key={item.name + item.detail} className="flex flex-col gap-0.5 rounded-[var(--radius-md)] bg-[var(--surface-primary)] px-2.5 py-2">
+                <div key={item.name + item.detail} className="flex flex-col gap-0.5 rounded-[var(--radius-legacy-md)] bg-[var(--surface-primary)] px-2.5 py-2">
                   <span className="flex items-center justify-between gap-2">
                     <span className="text-[length:var(--font-size-sm)] font-semibold text-[var(--color-neutral-12)]">{item.name}</span>
                     {item.app && <AppLogo app={item.app} />}
@@ -184,7 +184,7 @@ export function ProductOfferCard({ name, pitch, answered, onUpgrade, onDecline, 
   return (
     <CardShell className="border-[var(--color-accent-4)] bg-[var(--color-accent-1)]">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-purple-light)] text-[var(--color-purple)]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-purple-light)] text-[var(--color-purple)]">
           <Icon size={18} />
         </span>
         <div className="flex flex-col gap-0.5">
@@ -217,7 +217,7 @@ export function FocusCard({ used, onAction }: { used: FocusAction[]; onAction: (
   return (
     <CardShell>
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-accent-2)] text-[var(--color-accent-9)]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-accent-2)] text-[var(--color-accent-9)]">
           <Flag size={18} />
         </span>
         <div className="flex flex-col gap-0.5">
@@ -234,7 +234,7 @@ export function FocusCard({ used, onAction }: { used: FocusAction[]; onAction: (
               type="button"
               onClick={() => onAction(id)}
               disabled={done}
-              className="flex items-center gap-2.5 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-11)] transition-all duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] disabled:cursor-default disabled:opacity-60 disabled:hover:border-[var(--border-default)] disabled:hover:bg-[var(--surface-primary)] cursor-pointer nova-enter"
+              className="flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left text-[length:var(--font-size-base)] font-medium text-[var(--color-neutral-11)] transition-all duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] disabled:cursor-default disabled:opacity-60 disabled:hover:border-[var(--border-default)] disabled:hover:bg-[var(--surface-primary)] cursor-pointer nova-enter"
               style={{ animationDelay: `${i * 80}ms` }}
             >
               {done ? <Check size={16} className="shrink-0 text-[var(--color-success)]" /> : <Icon size={16} className="shrink-0 text-[var(--color-accent-9)]" />}
@@ -254,7 +254,7 @@ export function PmPlanCard({ onAdd }: { onAdd: () => void }) {
   return (
     <CardShell>
       <span className="text-[length:var(--font-size-md)] font-semibold text-[var(--color-neutral-12)]">Pilot PM plan · draft</span>
-      <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+      <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
         {PM_PLAN.map((p, i) => (
           <li key={p.task} className="flex items-center justify-between gap-3 px-3 py-2.5 nova-enter" style={{ animationDelay: `${i * 90}ms` }}>
             <div className="flex flex-col">
@@ -289,7 +289,7 @@ export function AppOfferCard({ onCreate }: { onCreate: () => void }) {
   return (
     <CardShell className="border-[var(--color-accent-4)] bg-[var(--color-accent-1)]">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-accent-9)] text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-accent-9)] text-white">
           <Sparkles size={18} />
         </span>
         <div className="flex flex-col gap-0.5">
@@ -331,7 +331,7 @@ export function NextStepsCard({ steps }: { steps: NextStep[] }) {
               type="button"
               onClick={step.onClick}
               disabled={step.done}
-              className="flex w-full items-center gap-3 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] disabled:cursor-default disabled:hover:border-[var(--border-default)] disabled:hover:bg-[var(--surface-primary)] cursor-pointer"
+              className="flex w-full items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2.5 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] disabled:cursor-default disabled:hover:border-[var(--border-default)] disabled:hover:bg-[var(--surface-primary)] cursor-pointer"
             >
               <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-[var(--duration-slow)] ${
                 step.done ? 'border-[var(--color-success)] bg-[var(--color-success)] text-white' : 'border-[var(--color-neutral-6)]'

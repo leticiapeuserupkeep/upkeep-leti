@@ -55,7 +55,7 @@ export default function VehiclesPage() {
 
       {/* Search */}
       <div className="px-[var(--space-2xl)] py-[var(--space-md)] border-b border-[var(--border-subtle)] bg-[var(--surface-primary)] shrink-0">
-        <div className="flex items-center gap-[var(--space-xs)] px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] max-w-[400px]">
+        <div className="flex items-center gap-[var(--space-xs)] px-3 py-2 border border-[var(--border-default)] rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] max-w-[400px]">
           <Search size={16} className="text-[var(--color-neutral-7)] shrink-0" />
           <input
             type="text"
@@ -91,7 +91,7 @@ export default function VehiclesPage() {
                 >
                   <td className="px-[var(--space-2xl)] py-[var(--space-md)]">
                     <Link href={`/fleet/vehicles/${v.id}`} className="flex items-center gap-[var(--space-sm)]">
-                      <div className="w-[48px] h-[36px] rounded-[var(--radius-md)] overflow-hidden bg-[var(--color-neutral-3)] shrink-0">
+                      <div className="w-[48px] h-[36px] rounded-[var(--radius-legacy-md)] overflow-hidden bg-[var(--color-neutral-3)] shrink-0">
                         <img src={v.image} alt={`${v.year} ${v.make} ${v.model}`} className="w-full h-full object-cover" />
                       </div>
                       <div>

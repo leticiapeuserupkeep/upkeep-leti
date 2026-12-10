@@ -2109,7 +2109,7 @@ export default function SchedulerPage() {
       {afterTitlePortal && createPortal(
         <div className="relative ml-2">
           <button onClick={() => setStartDateOpen(p => !p)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] cursor-pointer hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)]">
             <Calendar size={14} className="text-[var(--color-neutral-7)]" />
             Start Date
             <ChevronDown size={12} className={`text-[var(--color-neutral-7)] transition-transform duration-150 ${startDateOpen ? 'rotate-180' : ''}`} />
@@ -2130,17 +2130,17 @@ export default function SchedulerPage() {
       {headerPortal && createPortal(
         <>
           <button onClick={handleRefresh} disabled={refreshing}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer"
             aria-label="Refresh">
             <RefreshCw size={16} className={`text-[var(--color-neutral-7)] ${refreshing ? 'animate-spin' : ''}`} />
           </button>
           <button onClick={handleSave} disabled={!hasUnsaved || saving}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-lg)] text-[13px] font-semibold transition-all cursor-pointer ${hasUnsaved ? 'bg-[#16a34a] text-white hover:bg-[#15803d] shadow-sm' : 'bg-[#16a34a] text-white opacity-80 cursor-not-allowed'}`}>
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-xs)] text-[13px] font-semibold transition-all cursor-pointer ${hasUnsaved ? 'bg-[#16a34a] text-white hover:bg-[#15803d] shadow-sm' : 'bg-[#16a34a] text-white opacity-80 cursor-not-allowed'}`}>
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
             {saving ? 'Saving...' : 'Save Schedule'}
           </button>
           <button onClick={() => setSmartOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-lg)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-semibold hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-xs)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-semibold hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
             <Zap size={14} /> Smart Schedule
           </button>
         </>,

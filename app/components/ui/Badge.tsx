@@ -53,9 +53,9 @@ const variantMap: Record<BadgeStyle, Record<BadgeSeverity, string>> = {
 }
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: 'h-5 px-2 gap-1 text-[length:var(--font-size-sm)] rounded-[var(--radius-lg)]',
-  md: 'h-6 px-2 py-1 gap-1 text-[length:var(--font-size-sm)] rounded-[var(--radius-lg)]',
-  lg: 'h-8 px-3 py-1 gap-2 text-[length:var(--font-size-base)] rounded-[var(--radius-xl)]',
+  sm: 'h-5 px-2 gap-1 text-[length:var(--font-size-sm)] rounded-[var(--radius-xs)]',
+  md: 'h-6 px-2 py-1 gap-1 text-[length:var(--font-size-sm)] rounded-[var(--radius-xs)]',
+  lg: 'h-8 px-3 py-1 gap-2 text-[length:var(--font-size-base)] rounded-[var(--radius-sm)]',
 }
 
 const dotColors: Record<BadgeSeverity, string> = {

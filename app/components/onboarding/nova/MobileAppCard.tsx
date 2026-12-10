@@ -77,7 +77,7 @@ export function MobileAppModal({ open, onOpenChange }: { open: boolean; onOpenCh
           <span className="text-[length:var(--font-size-base)] text-[var(--color-neutral-9)]">Talk to Nova and get help with maintenance, wherever you are.</span>
           <span className="mt-2 text-[length:var(--font-size-sm)] font-medium text-[var(--color-accent-9)]">Scan with your phone’s camera to download</span>
         </div>
-        <div className="h-44 w-44 shrink-0 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-white p-3" role="img" aria-label="QR code to download the UpKeep app">
+        <div className="h-44 w-44 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-white p-3" role="img" aria-label="QR code to download the UpKeep app">
           <QrCode />
         </div>
       </div>
@@ -93,7 +93,7 @@ export function MobileAppPromo() {
   if (dismissed) return null
   return (
     <>
-      <div className="flex w-full items-center gap-2 rounded-[var(--radius-xl)] bg-[var(--color-accent-12)] py-2.5 pl-4 pr-2 shadow-[var(--shadow-sm)] nova-panel-up">
+      <div className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent-12)] py-2.5 pl-4 pr-2 shadow-[var(--shadow-sm)] nova-panel-up">
         <button
           type="button"
           onClick={() => setOpen(true)}

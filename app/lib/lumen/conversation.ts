@@ -1,0 +1,135 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
+import { RESULTS } from '@/app/lib/lumen/results'
+
+/**
+ * The one ongoing Lumen conversation. It lives here (module scope), not in a component, so it survives every page change and
+ * remount: opening Lumen from anywhere resumes the same messages and task progress; closing the drawer only hides it.
+ */
+
+export type LumenMessage =
+  | { id: number; kind: 'lumen'; text: string; chips?: string[] }
+  | { id: number; kind: 'user'; text: string }
+  | { id: number; kind: 'thinking' }
+  | { id: number; kind: 'done'; text: string; label: string }
+  /** What Lumen made, as a compact card in the thread; clicking it opens the full thing beside the chat (like an artifact in Claude). */
+  | { id: number; kind: 'card'; panel: LumenPanel }
+
+interface LumenState {
+  open: boolean
+  messages: LumenMessage[]
+  /** The user has opened Lumen at least once (kept across visits): the introduction and the first-time tooltip are for before that. */
+  introduced: boolean
+  busy: boolean
+  /** What the user has typed but not sent: shared by the drawer and the full-page Chat. */
+  draft: string
+  /** The page the full-page Chat was opened from (null when Chat was the starting point, so there is nothing to collapse back to). */
+  origin: string | null
+  /** What the full-page Chat shows to the right of the conversation, if anything. */
+  panel: LumenPanel | null
+}
+
+/** Something Lumen opens beside the conversation: a generated artifact or a small app. */
+export interface LumenPanel {
+  kind: 'artifact' | 'app' | 'work-order'
+  title: string
+  subtitle?: string
+  /** How an artifact is drawn: a list of items, a bar chart (meta = value) or a few big numbers (meta = value). */
+  variant?: 'list' | 'chart' | 'stats'
+  items?: Array<LumenItem>
+  /** What the card is about, as a signal colour (Ranger's rule: red = overdue, yellow = at risk, purple = done / live). */
+  tone?: 'danger' | 'warning' | 'brand'
+  /** The filter a list is already under (shown as a chip over its table), e.g. "Overdue". */
+  filter?: string
+}
+
+/** One row of an artifact. `meta` is the one-line summary the chat card shows; the rest fill the table of a list. */
+export interface LumenItem { title: string; meta: string; id?: string; place?: string; due?: string; priority?: 'High' | 'Medium' | 'Low' }
+
+const INTERACTED_KEY = 'lumen.interacted'
+let state: LumenState = { open: false, messages: [], introduced: false, busy: false, draft: '', origin: null, panel: null }
+let nextId = 0
+let closeOnLeave = false   // set when the user closes the full-size Chat on purpose: the section it returns to then stays without the drawer
+
+/** Where the conversation was scrolled to (null = follow the end). Not state: nothing re-renders from it. */
+let scrollTop: number | null = null
+const listeners = new Set<() => void>()
+
+function set(patch: Partial<LumenState>) { state = { ...state, ...patch }; listeners.forEach((l) => l()) }
+
+if (typeof window !== 'undefined') {
+  try { if (window.localStorage.getItem(INTERACTED_KEY) === '1') state = { ...state, introduced: true } } catch {}
+}
+
+export function useLumenConversation(): LumenState {
+  return useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l) } }, () => state, () => state)
+}
+
+export const lumen = {
+  open() {
+    if (!state.introduced) { try { window.localStorage.setItem(INTERACTED_KEY, '1') } catch {} }
+    set({ open: true, introduced: true })
+  },
+  close() { set({ open: false }) },
+  /** Remember where the full-page Chat came from (null = it is the starting point: no collapse or close). */
+  setOrigin(origin: string | null) { set({ origin }) },
+  openPanel(panel: LumenPanel) { set({ panel }) },
+  closePanel() { set({ panel: null }) },
+  /** Closes the Chat on purpose: leaving it will not open the drawer. */
+  closeOnLeave() { closeOnLeave = true },
+  /** True once, if the user closed the Chat on purpose. */
+  takeCloseOnLeave() { const v = closeOnLeave; closeOnLeave = false; return v },
+  /** Seeing the full-page Chat counts as having met Lumen. */
+  markIntroduced() {
+    if (state.introduced) return
+    try { window.localStorage.setItem(INTERACTED_KEY, '1') } catch {}
+    set({ introduced: true })
+  },
+  toggle() { state.open ? lumen.close() : lumen.open() },
+  /** Starts over (the menu's "New conversation"). */
+  reset() { scrollTop = null; set({ messages: [], busy: false, draft: '', panel: null }) },
+  /** TESTING ONLY (the UpKeep logo): back to the very first visit, as if Lumen had never been opened. */
+  resetAll() {
+    scrollTop = null
+    try { window.localStorage.removeItem(INTERACTED_KEY) } catch {}
+    set({ open: false, messages: [], busy: false, draft: '', origin: null, panel: null, introduced: false })
+  },
+  setDraft(draft: string) { set({ draft }) },
+  getScroll: () => scrollTop,
+  setScroll(top: number | null) { scrollTop = top },
+  /** The conversation never starts empty in the drawer: it carries the earlier chat (placeholder history), once, before anything the user said. */
+  seedHistory() {
+    if (state.messages.some((m) => m.kind === 'user')) return
+    const t = 'Brief me every morning on work orders, approvals, and meetings'
+    const history: LumenMessage[] = [
+      { id: ++nextId, kind: 'user', text: t },
+      { id: ++nextId, kind: 'done', text: t, label: 'Done, your morning brief is set up' },
+      { id: ++nextId, kind: 'card', panel: RESULTS.morningBrief },
+      { id: ++nextId, kind: 'user', text: 'Track overdue inspections and draft follow-ups' },
+      { id: ++nextId, kind: 'done', text: 'Track overdue inspections and draft follow-ups', label: 'Done, I found 4 overdue and drafted the follow-ups' },
+      { id: ++nextId, kind: 'card', panel: RESULTS.overdueInspections },
+    ]
+    set({ messages: [...history, ...state.messages.map((m) => (m.kind === 'lumen' && m.chips ? { ...m, chips: undefined } : m))] })
+  },
+  /** Lumen asks something (e.g. what to change in the app that was just opened), unless it was the last thing said. */
+  ask(text: string, chips: string[] = []) {
+    const last = state.messages[state.messages.length - 1]
+    if (last && last.kind === 'lumen' && last.text === text) return
+    // only the newest options stay on offer: earlier ones that nobody picked are hidden
+    set({ messages: [...state.messages.map((m) => (m.kind === 'lumen' && m.chips ? { ...m, chips: undefined } : m)), { id: ++nextId, kind: 'lumen', text, chips }] })
+  },
+  /** The user says something (or picks an option); Lumen works on it (simulated) and reports back. `label` describes the outcome. */
+  send(text: string, outcome: (text: string) => string, next: string[] = [], result?: LumenPanel) {
+    const t = text.trim()
+    if (!t || state.busy) return
+    const thinkingId = ++nextId
+    set({ busy: true, messages: [...state.messages.map((m) => m.kind === 'lumen' && m.chips ? { ...m, chips: undefined } : m), { id: ++nextId, kind: 'user', text: t }, { id: thinkingId, kind: 'thinking' }] })
+    window.setTimeout(() => {
+      const made: LumenMessage[] = result ? [{ id: ++nextId, kind: 'card', panel: result }] : []
+      set({ busy: false, messages: [...state.messages.filter((m) => m.id !== thinkingId), { id: ++nextId, kind: 'done', text: t, label: outcome(t) }, ...made] })
+      // Lumen never waits for the next prompt: it follows up with what could come next, as options to pick.
+      if (next.length > 0) lumen.ask('What should I do next?', next)
+    }, 1800)
+  },
+}

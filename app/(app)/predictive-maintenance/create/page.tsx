@@ -144,7 +144,7 @@ function CellEditHint({ mode = 'edit', hoverClass, posClass }: { mode?: 'add' | 
   return (
     <span
       aria-hidden
-      className={`inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-11)] opacity-0 transition-opacity ${hoverClass} ${posClass ?? ''}`}
+      className={`inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-11)] opacity-0 transition-opacity ${hoverClass} ${posClass ?? ''}`}
     >
       {mode === 'add' ? <Plus size={11} /> : <Pencil size={10} />}
     </span>
@@ -312,9 +312,9 @@ function MiniCalendar({ iso, onSelect }: { iso: string; onSelect: (iso: string) 
   return (
     <div className="p-3 w-[256px] select-none">
       <div className="flex items-center justify-between mb-2">
-        <button type="button" onClick={() => { const d = new Date(viewYear, viewMonth - 1, 1); setViewMonth(d.getMonth()); setViewYear(d.getFullYear()) }} className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-neutral-3)] cursor-pointer text-[var(--color-neutral-8)] transition-colors"><ChevronLeft size={14} /></button>
+        <button type="button" onClick={() => { const d = new Date(viewYear, viewMonth - 1, 1); setViewMonth(d.getMonth()); setViewYear(d.getFullYear()) }} className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-2xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer text-[var(--color-neutral-8)] transition-colors"><ChevronLeft size={14} /></button>
         <span className="text-[13px] font-semibold text-[var(--color-neutral-11)]">{MONTHS[viewMonth]} {viewYear}</span>
-        <button type="button" onClick={() => { const d = new Date(viewYear, viewMonth + 1, 1); setViewMonth(d.getMonth()); setViewYear(d.getFullYear()) }} className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--color-neutral-3)] cursor-pointer text-[var(--color-neutral-8)] transition-colors"><ChevronRight size={14} /></button>
+        <button type="button" onClick={() => { const d = new Date(viewYear, viewMonth + 1, 1); setViewMonth(d.getMonth()); setViewYear(d.getFullYear()) }} className="w-6 h-6 flex items-center justify-center rounded-[var(--radius-2xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer text-[var(--color-neutral-8)] transition-colors"><ChevronRight size={14} /></button>
       </div>
       <div className="grid grid-cols-7 mb-1">
         {DAYS.map(d => <span key={d} className="text-[10px] font-medium text-[var(--color-neutral-7)] text-center py-0.5">{d}</span>)}
@@ -325,7 +325,7 @@ function MiniCalendar({ iso, onSelect }: { iso: string; onSelect: (iso: string) 
           const isSelected = day === selD && viewMonth === selM && viewYear === selY
           const isToday = day === todayD && viewMonth === todayM && viewYear === todayY
           return (
-            <button key={i} type="button" onClick={() => { const m = String(viewMonth + 1).padStart(2,'0'); const d = String(day).padStart(2,'0'); onSelect(`${viewYear}-${m}-${d}`) }} className={`h-7 w-full flex items-center justify-center rounded-[var(--radius-sm)] text-[12px] cursor-pointer transition-colors ${isSelected ? 'bg-[var(--color-accent-9)] text-white font-semibold' : isToday ? 'border border-[var(--color-accent-7)] text-[var(--color-accent-11)] font-semibold hover:bg-[var(--color-accent-2)]' : 'text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'}`}>{day}</button>
+            <button key={i} type="button" onClick={() => { const m = String(viewMonth + 1).padStart(2,'0'); const d = String(day).padStart(2,'0'); onSelect(`${viewYear}-${m}-${d}`) }} className={`h-7 w-full flex items-center justify-center rounded-[var(--radius-2xs)] text-[12px] cursor-pointer transition-colors ${isSelected ? 'bg-[var(--color-accent-9)] text-white font-semibold' : isToday ? 'border border-[var(--color-accent-7)] text-[var(--color-accent-11)] font-semibold hover:bg-[var(--color-accent-2)]' : 'text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'}`}>{day}</button>
           )
         })}
       </div>
@@ -368,7 +368,7 @@ function DateInputMDY({ value, onChange, label, className, defaultToday, minIso 
       {label && <label className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)]">{label}</label>}
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger asChild>
-          <div className={`flex items-center h-[var(--control-height-base)] px-2.5 gap-2 rounded-[var(--radius-md)] border bg-[var(--surface-primary)] cursor-text transition-colors outline-none ${error ? 'border-[var(--color-error)] shadow-[0_0_1px_3px_rgba(206,44,49,0.12)]' : focused || open ? 'border-[var(--color-accent-7)] shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'border-[var(--border-default)]'}`}
+          <div className={`flex items-center h-[var(--control-height-base)] px-2.5 gap-2 rounded-[var(--radius-legacy-md)] border bg-[var(--surface-primary)] cursor-text transition-colors outline-none ${error ? 'border-[var(--color-error)] shadow-[0_0_1px_3px_rgba(206,44,49,0.12)]' : focused || open ? 'border-[var(--color-accent-7)] shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'border-[var(--border-default)]'}`}
             onClick={() => { setOpen(false) }}>
             <input
               type="text"
@@ -388,7 +388,7 @@ function DateInputMDY({ value, onChange, label, className, defaultToday, minIso 
           </div>
         </Popover.Trigger>
         <Popover.Portal>
-          <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none" onOpenAutoFocus={e => e.preventDefault()}>
+          <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none" onOpenAutoFocus={e => e.preventDefault()}>
             <MiniCalendar iso={value} onSelect={iso => { if (minIso && iso < minIso) { setError('Must be after start date'); setOpen(false); return } onChange(iso); setRaw(isoToMDY(iso)); setError(''); setOpen(false) }} />
           </Popover.Content>
         </Popover.Portal>
@@ -490,7 +490,7 @@ function ProgressCard({ states, onSelect }: { states: StepState[]; onSelect: (in
   )
 
   return (
-    <aside className="sticky top-2 mt-2 self-start shrink-0 w-[208px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
+    <aside className="sticky top-2 mt-2 self-start shrink-0 w-[208px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
       <div className="flex items-center h-12 px-4 border-b border-[var(--border-subtle)]">
         <span className="text-[12px] font-semibold leading-4 text-[var(--color-neutral-12)]">Progress</span>
       </div>
@@ -505,7 +505,7 @@ function ProgressCard({ states, onSelect }: { states: StepState[]; onSelect: (in
               disabled={state === 'pending'}
               onClick={() => onSelect(i)}
               /* The step in progress gets a tinted row so it reads as "you are here". */
-              className={`flex items-center gap-3 w-full text-left px-2 py-1.5 rounded-[var(--radius-md)] text-[12px] leading-4 transition-colors duration-500 ${
+              className={`flex items-center gap-3 w-full text-left px-2 py-1.5 rounded-[var(--radius-legacy-md)] text-[12px] leading-4 transition-colors duration-500 ${
                 state === 'pending' ? 'cursor-default' : 'cursor-pointer font-medium'
               } ${state === 'current' ? 'bg-[var(--chip-surface-bg)]' : state === 'pending' ? '' : 'hover:bg-[var(--color-neutral-3)]'} ${tone[state]}`}
             >
@@ -599,7 +599,7 @@ function StepRow({ state, number, title, description, action, lockedHint, onRowC
       {/* A supplied badge is an icon, not a step marker — it carries no chip. */}
       {badge ? <span className="shrink-0 w-8 h-8 flex items-center justify-center">{badge}</span> : (
       <span
-        className={`shrink-0 w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[14px] font-semibold ${
+        className={`shrink-0 w-8 h-8 flex items-center justify-center rounded-[var(--radius-2xs)] text-[14px] font-semibold ${
           state === 'done' ? 'bg-[var(--chip-surface-bg)] text-[var(--chip-outline-fg)]'
           /* Solid once the step before it is done; otherwise neutral until hover. */
           : state === 'current' ? (badgeActive
@@ -620,7 +620,7 @@ function StepRow({ state, number, title, description, action, lockedHint, onRowC
   )
   /* The accent treatment is a hover/focus state, not a resting one — an idle row
      should not look like it is already selected. */
-  const rowClass = `group/step w-full flex items-center gap-3 p-4 rounded-[var(--radius-lg)] bg-[var(--color-neutral-2)] transition-colors ${state === 'current' ? '' : 'opacity-50'}`
+  const rowClass = `group/step w-full flex items-center gap-3 p-4 rounded-[var(--radius-xs)] bg-[var(--color-neutral-2)] transition-colors ${state === 'current' ? '' : 'opacity-50'}`
   const rowHover = state === 'current'
     ? 'hover:bg-[var(--color-accent-1)] focus-visible:bg-[var(--color-accent-1)]'
     : 'hover:bg-[var(--color-neutral-3)]'
@@ -654,7 +654,7 @@ function StepRow({ state, number, title, description, action, lockedHint, onRowC
       {lockedHint && hintAt && (
         <div
           style={{ position: 'fixed', left: hintAt.x, top: hintAt.y, zIndex: 9999 }}
-          className="pointer-events-none flex flex-col gap-0.5 w-[320px] rounded-[var(--radius-lg)] bg-[var(--color-neutral-12)] px-3 py-2 shadow-[var(--shadow-lg)]"
+          className="pointer-events-none flex flex-col gap-0.5 w-[320px] rounded-[var(--radius-xs)] bg-[var(--color-neutral-12)] px-3 py-2 shadow-[var(--shadow-lg)]"
         >
           <span className="text-[12px] font-semibold text-white">{lockedHint.title}</span>
           <span className="text-[11px] leading-4 text-white/70">{lockedHint.body}</span>
@@ -696,7 +696,7 @@ function Select({
       )}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <button className="w-full h-[var(--control-height-base)] flex items-center gap-2 pl-3 pr-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-2)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] data-[state=open]:border-[var(--color-accent-7)] data-[state=open]:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors cursor-pointer outline-none">
+          <button className="w-full h-[var(--control-height-base)] flex items-center gap-2 pl-3 pr-2 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] hover:bg-[var(--color-neutral-2)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] data-[state=open]:border-[var(--color-accent-7)] data-[state=open]:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors cursor-pointer outline-none">
             {selected?.icon && <span className="shrink-0 flex items-center">{selected.icon}</span>}
             <span className={`flex-1 text-left text-[length:var(--control-font-size-base)] truncate ${value ? 'text-[var(--color-neutral-11)]' : 'text-[var(--color-neutral-7)]'}`}>
               {selected?.label ?? placeholder}
@@ -747,9 +747,9 @@ function ChipMultiSelect({ label, values, options, onToggle }: {
   return (
     <div className="flex flex-col gap-[var(--space-xs)]">
       {label && <label className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)]">{label}</label>}
-      <div className="min-h-[32px] flex flex-wrap gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] transition-colors">
+      <div className="min-h-[32px] flex flex-wrap gap-1.5 px-2.5 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] transition-colors">
         {values.map(v => (
-          <span key={v} className="inline-flex items-center gap-1 h-6 px-2 rounded-[var(--radius-md)] bg-[var(--color-accent-2)] text-[var(--color-accent-9)] text-[12px] font-medium">
+          <span key={v} className="inline-flex items-center gap-1 h-6 px-2 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-2)] text-[var(--color-accent-9)] text-[12px] font-medium">
             {v}
             <button type="button" onClick={() => onToggle(v)} className="text-[var(--color-accent-7)] hover:text-[var(--color-accent-9)] cursor-pointer leading-none">
               <X size={11} />
@@ -758,7 +758,7 @@ function ChipMultiSelect({ label, values, options, onToggle }: {
         ))}
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <button type="button" className="inline-flex items-center gap-1 h-6 px-1.5 text-[12px] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] cursor-pointer rounded-[var(--radius-sm)] hover:bg-[var(--color-neutral-2)] transition-colors">
+            <button type="button" className="inline-flex items-center gap-1 h-6 px-1.5 text-[12px] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] cursor-pointer rounded-[var(--radius-2xs)] hover:bg-[var(--color-neutral-2)] transition-colors">
               <Plus size={11} />
               {values.length === 0 && <span>Select…</span>}
             </button>
@@ -831,7 +831,7 @@ const InlineSelect = React.forwardRef<HTMLButtonElement, { value: string; onChan
         <button
           ref={ref}
           type="button"
-          className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-[var(--radius-md)] border bg-[var(--surface-primary)] text-[13px] font-medium hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer ${error ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] data-[state=open]:border-[var(--color-accent-7)] data-[state=open]:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]'} ${value ? 'text-[var(--color-neutral-11)]' : 'text-[var(--color-neutral-7)]'} ${className ?? ''}`}
+          className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-[var(--radius-legacy-md)] border bg-[var(--surface-primary)] text-[13px] font-medium hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer ${error ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] data-[state=open]:border-[var(--color-accent-7)] data-[state=open]:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]'} ${value ? 'text-[var(--color-neutral-11)]' : 'text-[var(--color-neutral-7)]'} ${className ?? ''}`}
         >
           <span>{displayLabel}</span>
           <ChevronDown size={12} className="text-[var(--color-neutral-7)]" />
@@ -983,7 +983,7 @@ function CreateCalendarTriggerModal({
   /* A card with nothing in it invites a click with a solid blue tile; once it
      holds something the toggle steps back to a plain grey icon. */
   const toggleTile = (filled: boolean) =>
-    `w-8 h-8 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 cursor-pointer transition-colors ${filled
+    `w-8 h-8 rounded-[var(--radius-legacy-md)] flex items-center justify-center shrink-0 cursor-pointer transition-colors ${filled
       ? 'hover:bg-[var(--color-neutral-4)]'
       : 'bg-[var(--color-accent-9)] hover:bg-[var(--color-accent-10)]'}`
   const toggleIcon = (filled: boolean) => filled ? 'text-[var(--color-neutral-9)]' : 'text-white'
@@ -1022,12 +1022,12 @@ function CreateCalendarTriggerModal({
 
 
   const calendarSection = calendarMode !== 'hidden' && (
-        <div className={calendarHasChrome ? 'shrink-0 rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'shrink-0'}>
+        <div className={calendarHasChrome ? 'shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'shrink-0'}>
           {calendarHasChrome && (
           <div onClick={toggleCalendarBased}
-            className="flex items-center gap-3 px-4 py-3 bg-[var(--color-neutral-2)] rounded-t-[var(--radius-xl)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer select-none">
+            className="flex items-center gap-3 px-4 py-3 bg-[var(--color-neutral-2)] rounded-t-[var(--radius-sm)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer select-none">
             <div className="flex items-center gap-3 flex-1 min-w-0 text-left">
-              <div className="w-10 h-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 bg-[var(--color-neutral-3)]">
+              <div className="w-10 h-10 rounded-[var(--radius-legacy-md)] flex items-center justify-center shrink-0 bg-[var(--color-neutral-3)]">
                 {calendarComplete
                   ? <Check size={16} className="text-[var(--color-accent-9)]" />
                   : <Calendar size={15} className="text-[var(--color-neutral-9)]" />}
@@ -1110,7 +1110,7 @@ function CreateCalendarTriggerModal({
                       const active = form.scheduleType === value
                       return (
                         <button key={value} type="button" onClick={() => set('scheduleType')(value)}
-                          className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-xl)] text-left transition-colors cursor-pointer ${active ? 'bg-[var(--color-accent-1)]' : 'bg-[var(--color-neutral-2)] hover:bg-[var(--color-neutral-3)]'}`}>
+                          className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-sm)] text-left transition-colors cursor-pointer ${active ? 'bg-[var(--color-accent-1)]' : 'bg-[var(--color-neutral-2)] hover:bg-[var(--color-neutral-3)]'}`}>
                           <div className="flex-1 min-w-0">
                             <p className={`text-[14px] font-semibold ${active ? 'text-[var(--color-accent-9)]' : 'text-[var(--color-neutral-12)]'}`}>{label}</p>
                             <p className="text-[12px] text-[var(--color-neutral-8)] mt-0.5 leading-4">{desc}</p>
@@ -1312,12 +1312,12 @@ function CreateCalendarTriggerModal({
             }
             if (meterMode === 'hidden') return null
             return (
-              <div ref={meterCardRef} className={meterHasChrome ? 'shrink-0 rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'shrink-0'}>
+              <div ref={meterCardRef} className={meterHasChrome ? 'shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]' : 'shrink-0'}>
                 {meterHasChrome && (
                 <div className="flex items-center gap-4 px-4 py-3 bg-[var(--color-neutral-2)]">
                   <button type="button" onClick={() => { if (showMeterTrigger) setShowMeterTrigger(false); else openMeterTrigger() }}
                     className="flex items-center gap-4 flex-1 min-w-0 text-left cursor-pointer">
-                    <div className="w-10 h-10 rounded-[var(--radius-md)] flex items-center justify-center shrink-0 bg-[var(--color-neutral-3)]">
+                    <div className="w-10 h-10 rounded-[var(--radius-legacy-md)] flex items-center justify-center shrink-0 bg-[var(--color-neutral-3)]">
                       {meterComplete
                         ? <Check size={16} className="text-[var(--color-accent-9)]" />
                         : <Gauge size={15} className="text-[var(--color-neutral-9)]" />}
@@ -1407,7 +1407,7 @@ function CreateCalendarTriggerModal({
         )}
 
           {/* Add Inactive Periods */}
-          <div className={`shrink-0 rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden transition-opacity transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] ${(!form.scheduleType || !form.period) && !meterComplete ? 'opacity-40 pointer-events-none' : ''}`}>
+          <div className={`shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden transition-opacity transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] ${(!form.scheduleType || !form.period) && !meterComplete ? 'opacity-40 pointer-events-none' : ''}`}>
             {(() => {
               const lastPeriod = inactivePeriods[inactivePeriods.length - 1]
               const lastPeriodComplete = !lastPeriod || (!!lastPeriod.fromDate && !!lastPeriod.toDate)
@@ -1427,7 +1427,7 @@ function CreateCalendarTriggerModal({
               return (
                 <div onClick={headerClick}
                   className="flex items-center gap-4 px-4 py-3 bg-[var(--color-neutral-2)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer select-none">
-                  <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] flex items-center justify-center shrink-0">
                     <Ban size={15} className="text-[var(--color-neutral-9)]" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -1441,7 +1441,7 @@ function CreateCalendarTriggerModal({
                       <button type="button"
                         disabled={!lastPeriodComplete}
                         onClick={e => { e.stopPropagation(); addPeriod() }}
-                        className="h-6 px-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[12px] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+                        className="h-6 px-2 rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[12px] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
                         Add Period
                       </button>
                     )}
@@ -1472,17 +1472,17 @@ function CreateCalendarTriggerModal({
                       <input type="date" value={p.fromDate}
                         ref={el => { if (el) inactiveInputRefs.current.set(p.id, el); else inactiveInputRefs.current.delete(p.id) }}
                         onChange={e => setInactivePeriods(ps => ps.map(x => x.id === p.id ? { ...x, fromDate: e.target.value } : x))}
-                        className={`h-8 px-3 rounded-[var(--radius-md)] border bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors w-full ${!p.fromDate ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)]'}`} />
+                        className={`h-8 px-3 rounded-[var(--radius-legacy-md)] border bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors w-full ${!p.fromDate ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)]'}`} />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[13px] font-medium text-[var(--color-neutral-11)]">To</label>
                       <input type="date" value={p.toDate}
                         onChange={e => setInactivePeriods(ps => ps.map(x => x.id === p.id ? { ...x, toDate: e.target.value } : x))}
-                        className={`h-8 px-3 rounded-[var(--radius-md)] border bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors w-full ${!p.toDate ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)]'}`} />
+                        className={`h-8 px-3 rounded-[var(--radius-legacy-md)] border bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors w-full ${!p.toDate ? 'border-[#CE2C31] shadow-[0_0_1px_3px_rgba(206,44,49,0.1)]' : 'border-[var(--border-default)]'}`} />
                     </div>
                     <button type="button"
                       onClick={() => { setInactivePeriods(ps => ps.filter(x => x.id !== p.id)); if (inactivePeriods.length === 1) setShowInactivePeriods(false) }}
-                      className="w-9 h-9 flex items-center justify-center rounded-[var(--radius-md)] text-[var(--color-error-9,#e5352b)] hover:bg-[var(--color-neutral-3)] cursor-pointer shrink-0">
+                      className="w-9 h-9 flex items-center justify-center rounded-[var(--radius-legacy-md)] text-[var(--color-error-9,#e5352b)] hover:bg-[var(--color-neutral-3)] cursor-pointer shrink-0">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -1560,7 +1560,7 @@ function TriggerRow({ trigger, onRemove, onEdit, meterMissing }: { trigger: Cale
 
 function ImageThumb({ src, onRemove }: { src: string; onRemove: () => void }) {
   return (
-    <div className="relative w-[80px] h-[80px] rounded-[var(--radius-lg)] overflow-hidden group border border-[var(--border-subtle)]">
+    <div className="relative w-[80px] h-[80px] rounded-[var(--radius-xs)] overflow-hidden group border border-[var(--border-subtle)]">
       <img src={src} alt="" className="w-full h-full object-cover" />
       <button
         onClick={onRemove}
@@ -1599,7 +1599,7 @@ function MultiAssetSelect({ selected, onChange }: { selected: string[]; onChange
         Asset <span className="ml-0.5 text-[var(--color-error)]">*</span>
       </label>
       <div
-        className="relative flex items-center min-h-10 px-3 pr-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] cursor-pointer transition-colors focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]"
+        className="relative flex items-center min-h-10 px-3 pr-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] cursor-pointer transition-colors focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]"
         onClick={() => setOpen(o => !o)}
       >
         {selected.length === 0 ? (
@@ -1609,7 +1609,7 @@ function MultiAssetSelect({ selected, onChange }: { selected: string[]; onChange
             {selected.map(a => (
               <span
                 key={a}
-                className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-md)] bg-[var(--color-accent-2)] border border-[var(--color-accent-4)] text-[var(--color-accent-9)] text-[11px] font-medium"
+                className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-2)] border border-[var(--color-accent-4)] text-[var(--color-accent-9)] text-[11px] font-medium"
               >
                 {a}
                 <button
@@ -1625,7 +1625,7 @@ function MultiAssetSelect({ selected, onChange }: { selected: string[]; onChange
         <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-neutral-7)] pointer-events-none" />
       </div>
       {open && (
-        <div className="mt-1 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-lg overflow-hidden z-50">
+        <div className="mt-1 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-lg overflow-hidden z-50">
           {ASSETS.map(asset => (
             <label
               key={asset}
@@ -1685,7 +1685,7 @@ function InlineAssignForm({ onSubmit, onCancel }: { onSubmit: (f: AssignAssetFor
   }
 
   return (
-    <div className={`rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-5 flex flex-col gap-5 transition-all duration-300 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}`}>
+    <div className={`rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-5 flex flex-col gap-5 transition-all duration-300 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}`}>
       <p className="text-[11px] font-semibold tracking-widest text-[var(--color-neutral-8)] uppercase">New Asset</p>
 
       <MultiAssetSelect selected={selectedAssets} onChange={setSelectedAssets} />
@@ -1704,7 +1704,7 @@ function InlineAssignForm({ onSubmit, onCancel }: { onSubmit: (f: AssignAssetFor
             {selectedAssets.map(a => {
               const data = getAssetData(a)
               return (
-                <div key={a} className="flex flex-col gap-0.5 px-3 py-2 rounded-[var(--radius-lg)] bg-[var(--surface-primary)] border border-[var(--border-default)]">
+                <div key={a} className="flex flex-col gap-0.5 px-3 py-2 rounded-[var(--radius-xs)] bg-[var(--surface-primary)] border border-[var(--border-default)]">
                   <span className="text-[12px] font-semibold text-[var(--color-neutral-12)]">{a}</span>
                   {data && (data.location || data.meter) && <span className="text-[11px] text-[var(--color-neutral-7)]">{[data.location, data.meter].filter(Boolean).join(' · ')}</span>}
                 </div>
@@ -1750,7 +1750,7 @@ function TriggerBadge({ icon, label, onEdit, onDelete }: {
     <div className="group relative inline-flex items-center">
       <button
         onClick={onEdit}
-        className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-lg)] bg-[var(--color-neutral-3)] border border-[var(--color-neutral-5)] text-[var(--color-neutral-12)] text-[length:var(--font-size-sm)] font-medium hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer pr-5"
+        className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-xs)] bg-[var(--color-neutral-3)] border border-[var(--color-neutral-5)] text-[var(--color-neutral-12)] text-[length:var(--font-size-sm)] font-medium hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer pr-5"
       >
         {icon}
         <span className="truncate max-w-[120px]">{label}</span>
@@ -1784,12 +1784,12 @@ function FieldDropdown({ icon, value, options, placeholder, label, hasError, isO
   return (
     <Popover.Root open={isOpen} onOpenChange={open => open ? onOpen() : onClose()}>
       <Popover.Trigger asChild>
-        <button className="group/f flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-all duration-200 cursor-pointer min-w-0">
+        <button className="group/f flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-all duration-200 cursor-pointer min-w-0">
           {icon}
           <span className={`text-[13px] truncate ${hasError ? 'text-[#CE2C31]' : value ? 'text-[#60646C]' : 'text-[#8B8D98]'}`}>
             {value || label}
           </span>
-          <span className={`inline-flex items-center gap-0.5 h-5 px-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-9)] opacity-0 group-hover/f:opacity-100 transition-opacity duration-150 shrink-0`}>
+          <span className={`inline-flex items-center gap-0.5 h-5 px-1.5 rounded-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-9)] opacity-0 group-hover/f:opacity-100 transition-opacity duration-150 shrink-0`}>
             {value ? <Pencil size={9} /> : <Plus size={9} className={hasError ? 'text-[#CE2C31]' : ''} />}
           </span>
         </button>
@@ -1797,7 +1797,7 @@ function FieldDropdown({ icon, value, options, placeholder, label, hasError, isO
       <Popover.Portal>
         <Popover.Content
           side="bottom" align="start" sideOffset={4}
-          className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] flex flex-col overflow-hidden"
+          className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] flex flex-col overflow-hidden"
           onOpenAutoFocus={e => e.preventDefault()}
         >
           <div className="flex items-center gap-2 px-3 py-2 border-b border-[var(--border-subtle)]">
@@ -1885,7 +1885,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
     : null
 
   return (
-    <div className={`flex flex-col rounded-[var(--radius-xl)] border bg-[#FCFCFD] overflow-hidden transition-colors ${isSelected ? 'border-[var(--color-accent-7)] shadow-[0_0_0_3px_var(--color-accent-3)]' : meterError ? 'border-[#FFCDC2] shadow-[0_0_0_3px_#FFEAE6]' : 'border-[var(--color-neutral-5)]'}`}>
+    <div className={`flex flex-col rounded-[var(--radius-sm)] border bg-[#FCFCFD] overflow-hidden transition-colors ${isSelected ? 'border-[var(--color-accent-7)] shadow-[0_0_0_3px_var(--color-accent-3)]' : meterError ? 'border-[#FFCDC2] shadow-[0_0_0_3px_#FFEAE6]' : 'border-[var(--color-neutral-5)]'}`}>
 
       {/* Header: checkbox · icon · name · secondary · kebab · chevron */}
       <div className="flex items-center gap-2 px-4 h-12">
@@ -1908,7 +1908,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
         </span>
 
         {primaryType !== 'assignee' && (
-          <span className="inline-flex items-center h-5 px-1.5 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)] text-[10px] font-semibold tracking-[0.06em] text-[var(--color-neutral-8)] shrink-0 select-none uppercase">
+          <span className="inline-flex items-center h-5 px-1.5 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)] text-[10px] font-semibold tracking-[0.06em] text-[var(--color-neutral-8)] shrink-0 select-none uppercase">
             {primaryType === 'location' ? 'Location' : primaryType === 'meter' ? 'Meter' : primaryType === 'team' ? 'Team' : 'Asset'}
           </span>
         )}
@@ -2022,7 +2022,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
                       <Popover.Content
                         align="start"
                         sideOffset={4}
-                        className="z-[var(--z-dropdown)] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1 min-w-[160px]"
+                        className="z-[var(--z-dropdown)] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1 min-w-[160px]"
                         onOpenAutoFocus={e => e.preventDefault()}
                       >
                         {assignees.slice(3).map(name => (
@@ -2046,7 +2046,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
                   <Popover.Content
                     align="start"
                     sideOffset={4}
-                    className="z-[var(--z-dropdown)] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none w-[200px]"
+                    className="z-[var(--z-dropdown)] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none w-[200px]"
                     onOpenAutoFocus={e => e.preventDefault()}
                   >
                     {/* Search */}
@@ -2133,7 +2133,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
                 <Popover.Content
                   align="start"
                   sideOffset={4}
-                  className="z-[var(--z-dropdown)] rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1 min-w-[140px]"
+                  className="z-[var(--z-dropdown)] rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1 min-w-[140px]"
                   onOpenAutoFocus={e => e.preventDefault()}
                 >
                   {['', ...PM_TEAMS].map(t => (
@@ -2153,7 +2153,7 @@ function AssignmentCard({ asset, onRemove, onSelectTrigger, onUpdate, onEdit, is
             {hasTrigger && (
               <button
                 onClick={() => onSelectTrigger(asset.triggerType!)}
-                className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-lg)] bg-[var(--color-accent-1)] border border-[var(--color-accent-3)] text-[var(--color-accent-9)] text-[11px] font-medium hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer truncate max-w-[160px]"
+                className="inline-flex items-center gap-1 h-5 px-2 rounded-[var(--radius-xs)] bg-[var(--color-accent-1)] border border-[var(--color-accent-3)] text-[var(--color-accent-9)] text-[11px] font-medium hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer truncate max-w-[160px]"
               >
                 <Clock size={10} className="shrink-0" />
                 <span className="truncate">{asset.trigger || 'Every Wednesday'}</span>
@@ -2444,7 +2444,7 @@ function AssignAssetModal({
           <div className="pt-6">
           <div key={appliesToType} className="animate-card-in">
           <ModalSectionLabel>{APPLIES_TO_LABEL[appliesToType]}</ModalSectionLabel>
-          <div className="flex items-stretch rounded-[var(--radius-lg)] border border-[var(--border-default)] overflow-hidden">
+          <div className="flex items-stretch rounded-[var(--radius-xs)] border border-[var(--border-default)] overflow-hidden">
             {/* Value selector — searchable multiselect */}
             {/* Hidden measurement row */}
             <div ref={appliesToMeasureRef} style={{ position: 'fixed', top: '-9999px', left: '-9999px', display: 'flex', gap: '4px' }} aria-hidden="true">
@@ -2476,7 +2476,7 @@ function AssignAssetModal({
                 <Popover.Content
                   sideOffset={4}
                   align="start"
-                  className="z-[var(--z-dropdown)] w-[var(--radix-popover-trigger-width)] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden"
+                  className="z-[var(--z-dropdown)] w-[var(--radix-popover-trigger-width)] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden"
                 >
                   <div className="flex items-center gap-2 mt-2 px-3 py-2 border-b border-[var(--border-subtle)]">
                     <Search size={13} className="shrink-0 text-[var(--color-neutral-7)]" />
@@ -2548,7 +2548,7 @@ function AssignAssetModal({
                           onClick={() => !alreadyUsed && toggleAppliesToValue(o)}
                           className={`w-full flex items-start gap-2.5 px-3 py-2 text-[13px] text-left transition-colors ${alreadyUsed ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-[var(--color-neutral-3)]'} ${checked ? 'text-[var(--color-neutral-12)] bg-[var(--color-accent-1)]' : 'text-[var(--color-neutral-11)]'}`}
                         >
-                          <span className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-sm)] border flex items-center justify-center transition-colors ${alreadyUsed ? 'border-[var(--color-neutral-4)] bg-[var(--color-neutral-3)]' : checked ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
+                          <span className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-2xs)] border flex items-center justify-center transition-colors ${alreadyUsed ? 'border-[var(--color-neutral-4)] bg-[var(--color-neutral-3)]' : checked ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
                             {(checked && !alreadyUsed) && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                             {alreadyUsed && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="var(--color-neutral-6)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                           </span>
@@ -2758,7 +2758,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                 <select
                   value={meterUnit}
                   onChange={e => setMeterUnit(e.target.value)}
-                  className="h-10 px-3 pr-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
+                  className="h-10 px-3 pr-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
                 >
                   {['hours', 'miles', 'km', 'cycles', 'PSI'].map(u => <option key={u}>{u}</option>)}
                 </select>
@@ -2800,7 +2800,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                   <button
                     key={opt.key}
                     onClick={() => setScheduleType(opt.key)}
-                    className={`flex flex-col gap-3 p-5 rounded-[var(--radius-xl)] border-2 text-left transition-all cursor-pointer ${
+                    className={`flex flex-col gap-3 p-5 rounded-[var(--radius-sm)] border-2 text-left transition-all cursor-pointer ${
                       scheduleType === opt.key
                         ? 'border-[var(--color-accent-7)] bg-[var(--color-accent-1)]'
                         : 'border-[var(--border-default)] hover:border-[var(--color-neutral-5)]'
@@ -2827,13 +2827,13 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                   type="number"
                   value={interval}
                   onChange={e => setInterval(e.target.value)}
-                  className="w-14 h-9 px-2 text-center rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none focus-visible:outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors shrink-0"
+                  className="w-14 h-9 px-2 text-center rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none focus-visible:outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors shrink-0"
                 />
                 <div className="relative shrink-0">
                   <select
                     value={period}
                     onChange={e => setPeriod(e.target.value)}
-                    className="h-9 pl-3 pr-8 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
+                    className="h-9 pl-3 pr-8 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
                   >
                     {['Day', 'Week', 'Month', 'Year'].map(p => <option key={p}>{p}</option>)}
                   </select>
@@ -2846,7 +2846,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                       <select
                         value={activeDay}
                         onChange={e => setActiveDay(e.target.value)}
-                        className="h-8 pl-3 pr-7 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
+                        className="h-8 pl-3 pr-7 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
                       >
                         {FULL_WEEKDAYS.map(d => <option key={d}>{d}</option>)}
                       </select>
@@ -2864,7 +2864,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
               <div className="flex flex-col gap-2">
                 {/* Before the maintenance date */}
                 <label
-                  className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-lg)] border cursor-pointer transition-colors ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-xs)] border cursor-pointer transition-colors ${
                     createBefore === 'advance' ? 'border-[var(--color-accent-7)] bg-[var(--color-accent-1)]' : 'border-[var(--border-default)] hover:bg-[var(--color-neutral-2)]'
                   }`}
                 >
@@ -2886,7 +2886,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                       <select
                         value={advancePeriod}
                         onChange={e => setAdvancePeriod(e.target.value)}
-                        className="h-8 pl-3 pr-7 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
+                        className="h-8 pl-3 pr-7 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
                       >
                         {['Day', 'Week', 'Month', 'Year'].map(p => <option key={p}>{p}</option>)}
                       </select>
@@ -2900,7 +2900,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
 
                 {/* On the day of maintenance */}
                 <label
-                  className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-lg)] border cursor-pointer transition-colors ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-xs)] border cursor-pointer transition-colors ${
                     createBefore === 'day' ? 'border-[var(--color-accent-7)] bg-[var(--color-accent-1)]' : 'border-[var(--border-default)] hover:bg-[var(--color-neutral-2)]'
                   }`}
                 >
@@ -2917,7 +2917,7 @@ function TriggerSetupModal({ type, onClose, onSave }: {
                       <select
                         value={dayOfWeek}
                         onChange={e => setDayOfWeek(e.target.value)}
-                        className="h-8 pl-3 pr-7 min-w-[120px] rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
+                        className="h-8 pl-3 pr-7 min-w-[120px] rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] text-[var(--color-neutral-11)] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors appearance-none cursor-pointer"
                       >
                         {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(p => <option key={p}>{p}</option>)}
                       </select>
@@ -3137,7 +3137,7 @@ function NovaPanel(props: NovaPanelProps) {
             <p className="text-[14px] font-semibold text-[var(--color-neutral-12)] leading-none">Nova</p>
             <p className="text-[11px] text-[var(--color-neutral-8)] mt-0.5">AI Assistant</p>
           </div>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer">
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer">
             <X size={16} />
           </button>
         </div>
@@ -3146,7 +3146,7 @@ function NovaPanel(props: NovaPanelProps) {
         <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3">
           {messages.map(msg => (
             <div key={msg.id} className={`flex flex-col gap-1.5 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
-              <div className={`max-w-[92%] px-3 py-2.5 rounded-[var(--radius-xl)] text-[13px] leading-relaxed ${
+              <div className={`max-w-[92%] px-3 py-2.5 rounded-[var(--radius-sm)] text-[13px] leading-relaxed ${
                 msg.role === 'user'
                   ? 'bg-[var(--color-accent-9)] text-white rounded-tr-[4px]'
                   : 'bg-[var(--color-neutral-3)] text-[var(--color-neutral-12)] rounded-tl-[4px]'
@@ -3154,7 +3154,7 @@ function NovaPanel(props: NovaPanelProps) {
                 {msg.text}
               </div>
               {msg.fields && (
-                <div className="w-full bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-[var(--radius-lg)] overflow-hidden">
+                <div className="w-full bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-[var(--radius-xs)] overflow-hidden">
                   {msg.fields.map(f => (
                     <div key={f.label} className="flex items-start gap-2 px-3 py-2 border-b border-[var(--border-subtle)] last:border-0">
                       <span className="text-[11px] font-semibold text-[var(--color-neutral-8)] uppercase tracking-widest w-20 shrink-0 pt-0.5">{f.label}</span>
@@ -3169,7 +3169,7 @@ function NovaPanel(props: NovaPanelProps) {
           {/* Live status */}
           {busy && statusText && (
             <div className="flex items-start gap-2">
-              <div className="bg-[var(--color-neutral-3)] rounded-[var(--radius-xl)] rounded-tl-[4px] text-[12px] text-[var(--color-neutral-9)] flex items-center gap-2">
+              <div className="bg-[var(--color-neutral-3)] rounded-[var(--radius-sm)] rounded-tl-[4px] text-[12px] text-[var(--color-neutral-9)] flex items-center gap-2">
                 <ThinkingDots />
                 <span className="pr-3">{statusText}</span>
               </div>
@@ -3180,7 +3180,7 @@ function NovaPanel(props: NovaPanelProps) {
 
         {/* Input */}
         <div className="px-4 py-3 border-t border-[var(--border-subtle)] shrink-0">
-          <div className="flex items-end gap-2 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-3 py-2 focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors">
+          <div className="flex items-end gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-3 py-2 focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors">
             <textarea
               ref={inputRef}
               value={input}
@@ -3469,7 +3469,7 @@ function PreviewScheduleCard({ trigger }: { trigger: PMTrigger }) {
   const noun = types.size === 1 ? [...types][0] : 'Assignment'
 
   return (
-    <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden">
+    <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden">
       <div className="flex items-center gap-2 px-4 h-[56px] bg-[#F9F9FB] border-b border-[var(--border-subtle)]">
         <Clock size={16} className="text-[var(--color-neutral-7)] shrink-0" />
         {(() => {
@@ -3495,7 +3495,7 @@ function PreviewScheduleCard({ trigger }: { trigger: PMTrigger }) {
 
       {scrolls && (
         <div className="flex items-center gap-2 px-4 py-2 border-b border-[var(--border-subtle)]">
-          <div className="flex items-center gap-2 h-8 px-2.5 flex-1 min-w-0 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors">
+          <div className="flex items-center gap-2 h-8 px-2.5 flex-1 min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors">
             <Search size={13} className="shrink-0 text-[var(--color-neutral-7)]" />
             <input
               value={query}
@@ -3593,7 +3593,7 @@ function PMPreview({ title, description, category, priority, duration, signature
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('toggle-sidebar'))}
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer shrink-0"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer shrink-0"
           aria-label="Toggle sidebar"
         >
           <PanelLeft size={20} />
@@ -3603,7 +3603,7 @@ function PMPreview({ title, description, category, priority, duration, signature
           type="button"
           onClick={onBack}
           aria-label="Back to edit"
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer"
         >
           <ChevronLeft size={20} />
         </button>
@@ -3621,7 +3621,7 @@ function PMPreview({ title, description, category, priority, duration, signature
           </div>
 
           {/* At a glance: the shape of the PM before reading any detail. */}
-          <div className="grid grid-cols-2 md:grid-cols-4 rounded-[var(--radius-xl)] border border-[var(--border-default)] divide-x divide-y md:divide-y-0 divide-[var(--border-subtle)] overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 rounded-[var(--radius-sm)] border border-[var(--border-default)] divide-x divide-y md:divide-y-0 divide-[var(--border-subtle)] overflow-hidden">
             <PreviewStat
               value={String(triggers.length)}
               label={triggers.length === 1 ? 'Schedule' : 'Schedules'}
@@ -3644,7 +3644,7 @@ function PMPreview({ title, description, category, priority, duration, signature
             />
           </div>
 
-          <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] overflow-hidden">
+          <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] overflow-hidden">
             <div className="flex items-center gap-3 px-4 h-[56px] bg-[#F9F9FB] border-b border-[var(--border-subtle)]">
               <FileText size={18} className="text-[var(--color-neutral-7)]" />
               <span className="text-[16px] font-semibold text-[var(--color-neutral-12)]">Details</span>
@@ -4188,7 +4188,7 @@ function CreatePMPageContent() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('toggle-sidebar'))}
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer shrink-0"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer shrink-0"
           aria-label="Toggle sidebar"
         >
           <PanelLeft size={20} />
@@ -4197,7 +4197,7 @@ function CreatePMPageContent() {
         <button
           type="button"
           onClick={() => handleNavigateAway('/predictive-maintenance')}
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] transition-colors text-[var(--color-neutral-8)] cursor-pointer"
         >
           <ChevronLeft size={20} />
         </button>
@@ -4233,7 +4233,7 @@ function CreatePMPageContent() {
             <p className="flex-1 min-w-0 text-[16px] leading-6 text-[var(--color-neutral-9)] max-w-[600px]">
               Automatically generate work orders based on a schedule or meter reading. Add the details, assign technicians, and help prevent equipment failures.
             </p>
-            <button type="button" onClick={() => setNovaOpen(true)} className="flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-lg)] border border-[var(--color-accent-6)] bg-[var(--color-accent-1)] hover:bg-[var(--color-accent-2)] text-[13px] font-medium text-[var(--color-accent-11)] transition-colors cursor-pointer shrink-0">
+            <button type="button" onClick={() => setNovaOpen(true)} className="flex items-center gap-1.5 px-3 h-8 rounded-[var(--radius-xs)] border border-[var(--color-accent-6)] bg-[var(--color-accent-1)] hover:bg-[var(--color-accent-2)] text-[13px] font-medium text-[var(--color-accent-11)] transition-colors cursor-pointer shrink-0">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.043 10.834C11.8309 11.1986 9.53257 13.4969 9.16797 17.709C8.78799 13.4314 6.50165 11.3107 2.29297 10.834C6.56817 10.3409 8.67487 8.23419 9.16797 3.95898C9.64468 8.16766 11.7654 10.454 16.043 10.834Z" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/><path d="M16.4902 1.04968C16.4763 0.926913 16.3725 0.834111 16.2489 0.833985C16.1254 0.833858 16.0214 0.926449 16.0072 1.04919C15.9152 1.84733 15.6766 2.40856 15.2916 2.79354C14.9066 3.17851 14.3454 3.41714 13.5472 3.5092C13.4245 3.52335 13.3319 3.62734 13.332 3.7509C13.3322 3.87446 13.425 3.97826 13.5477 3.99216C14.3327 4.08107 14.9058 4.31961 15.3 4.70659C15.6926 5.09212 15.9362 5.65323 16.0066 6.44577C16.0177 6.57128 16.123 6.66746 16.249 6.66732C16.375 6.66718 16.48 6.57076 16.4908 6.44522C16.5583 5.66572 16.8017 5.09281 17.1963 4.69824C17.5909 4.30366 18.1638 4.06028 18.9433 3.9928C19.0688 3.98193 19.1652 3.87693 19.1654 3.75092C19.1655 3.62492 19.0693 3.5197 18.9438 3.50855C18.1513 3.43815 17.5902 3.19454 17.2046 2.80191C16.8177 2.4078 16.5791 1.83464 16.4902 1.04968Z" fill="currentColor"/></svg>
               Create with Nova
             </button>
@@ -4248,7 +4248,7 @@ function CreatePMPageContent() {
 
           {/* DETAILS */}
           <div id="pm-section-details" className="mt-2 pb-6 flex flex-col gap-5 scroll-mt-[92px]">
-              <div className={`rounded-[var(--radius-xl)] border bg-[var(--surface-primary)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${cardChrome}`}>
+              <div className={`rounded-[var(--radius-sm)] border bg-[var(--surface-primary)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${cardChrome}`}>
                 {/* Card header */}
                 <div className="flex items-center gap-3 px-4 h-[56px] bg-[#F9F9FB] border-b border-[var(--border-subtle)]">
                   {/* Same badge the step rows use, so the sections read as steps too. */}
@@ -4256,7 +4256,7 @@ function CreatePMPageContent() {
                     /* Editing has no step sequence, so the section just wears its icon. */
                     <FileText size={18} className="shrink-0 text-[var(--color-neutral-7)]" />
                   ) : (
-                    <span className={`shrink-0 w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[14px] font-semibold ${
+                    <span className={`shrink-0 w-8 h-8 flex items-center justify-center rounded-[var(--radius-2xs)] text-[14px] font-semibold ${
                       title.trim() ? 'bg-[var(--chip-surface-bg)] text-[var(--chip-outline-fg)]' : 'bg-[var(--chip-solid-bg)] text-white'
                     }`}>
                       {title.trim() ? <Check size={16} /> : 1}
@@ -4355,7 +4355,7 @@ function CreatePMPageContent() {
                           <button
                             type="button"
                             onClick={e => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 h-6 px-2.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[12px] font-medium text-[var(--color-neutral-10)] hover:bg-[var(--color-neutral-3)] transition-colors shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1 h-6 px-2.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[12px] font-medium text-[var(--color-neutral-10)] hover:bg-[var(--color-neutral-3)] transition-colors shrink-0 cursor-pointer"
                           >
                             Add
                             <ChevronDown size={11} />
@@ -4389,7 +4389,7 @@ function CreatePMPageContent() {
                       <div>
                         <DropdownMenu modal={false}>
                           <DropdownMenuTrigger asChild>
-                            <button className="inline-flex items-center gap-1.5 h-7 px-3 rounded-[var(--radius-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
+                            <button className="inline-flex items-center gap-1.5 h-7 px-3 rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-9)] text-white text-[13px] font-medium hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
                               Add
                               <ChevronDown size={13} />
                             </button>
@@ -4425,19 +4425,19 @@ function CreatePMPageContent() {
                           {group.open && (
                             <div className="flex flex-col gap-2">
                               {group.tasks.map(task => (
-                                <div key={task.id} className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 flex flex-col gap-3">
+                                <div key={task.id} className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 flex flex-col gap-3">
                                   <div className="flex items-start justify-between gap-2">
                                     <span className="text-[14px] font-semibold text-[var(--color-neutral-12)] flex-1">{task.title}</span>
                                     <div className="flex items-center gap-1 shrink-0">
                                       {[User, Box, RotateCcw, ...(task.type === 'pass-fail' ? [RefreshCw] : [])].map((Icon, i) => (
-                                        <button key={i} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] cursor-pointer">
+                                        <button key={i} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-2xs)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] cursor-pointer">
                                           <Icon size={14} />
                                         </button>
                                       ))}
                                     </div>
                                   </div>
                                   {task.type === 'pass-fail' ? (
-                                    <div className="grid grid-cols-3 rounded-[var(--radius-md)] border border-[var(--border-default)] overflow-hidden">
+                                    <div className="grid grid-cols-3 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] overflow-hidden">
                                       {(['Pass', 'Flag', 'Fail'] as const).map((opt, idx) => (
                                         <button key={opt} onClick={() => setChecklists(cs => cs.map(c => ({ ...c, tasks: c.tasks.map(t => t.id === task.id ? { ...t, value: t.value === opt ? '' : opt } : t) })))}
                                           className={`py-2 text-[13px] font-medium text-center transition-colors cursor-pointer ${idx > 0 ? 'border-l border-[var(--border-default)]' : ''} ${task.value === opt ? opt === 'Pass' ? 'bg-[var(--color-success-subtle)] text-[var(--color-success)]' : opt === 'Flag' ? 'bg-[#FFF3E0] text-[#C85200]' : 'bg-[var(--color-error-subtle)] text-[var(--color-error)]' : 'bg-[var(--surface-secondary)] text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'}`}>
@@ -4448,7 +4448,7 @@ function CreatePMPageContent() {
                                   ) : (
                                     <input type="text" placeholder="Response" value={task.value}
                                       onChange={e => setChecklists(cs => cs.map(c => ({ ...c, tasks: c.tasks.map(t => t.id === task.id ? { ...t, value: e.target.value } : t) })))}
-                                      className="w-full h-9 px-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors" />
+                                      className="w-full h-9 px-3 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[13px] outline-none hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus:border-[var(--color-accent-7)] focus:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] transition-colors" />
                                   )}
                                   <div className="flex items-center gap-4">
                                     {[{ icon: Camera, label: 'Photo' }, { icon: FileText, label: 'Note' }, { icon: Link2, label: 'URL' }].map(({ icon: Icon, label }) => (
@@ -4489,17 +4489,17 @@ function CreatePMPageContent() {
                         {images.length > 0 && (
                           <span className="text-[12px] text-[var(--color-neutral-8)]">{images.length} Images Added</span>
                         )}
-                        <button onClick={() => imageScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                        <button onClick={() => imageScrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                           <ChevronLeft size={14} />
                         </button>
-                        <button onClick={() => imageScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                        <button onClick={() => imageScrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                           <ChevronRight size={14} />
                         </button>
                       </div>
                     </div>
                     <div className="relative">
                       <div ref={imageScrollRef} className="flex items-center gap-3 overflow-x-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                        <button onClick={() => imageInputRef.current?.click()} className="shrink-0 w-[80px] h-[80px] rounded-[var(--radius-lg)] border-2 border-dashed border-[var(--color-accent-4)] bg-[var(--color-accent-1)] flex items-center justify-center text-[var(--color-accent-7)] hover:border-[var(--color-accent-6)] transition-colors cursor-pointer">
+                        <button onClick={() => imageInputRef.current?.click()} className="shrink-0 w-[80px] h-[80px] rounded-[var(--radius-xs)] border-2 border-dashed border-[var(--color-accent-4)] bg-[var(--color-accent-1)] flex items-center justify-center text-[var(--color-accent-7)] hover:border-[var(--color-accent-6)] transition-colors cursor-pointer">
                           <Plus size={20} />
                         </button>
                         <input ref={imageInputRef} type="file" accept="image/*" multiple className="hidden" onChange={handleImageUpload} />
@@ -4519,7 +4519,7 @@ function CreatePMPageContent() {
                       <span className="text-[13px] font-semibold text-[var(--color-neutral-11)]">Files</span>
                       <button className="text-[13px] text-[var(--color-accent-9)] font-medium hover:text-[var(--color-accent-11)] cursor-pointer">Add from Saved Files</button>
                     </div>
-                    <button onClick={() => fileInputRef.current?.click()} className="w-full h-[72px] rounded-[var(--radius-lg)] border-2 border-dashed border-[var(--border-default)] flex items-center justify-center gap-3 text-[var(--color-neutral-8)] hover:border-[var(--color-accent-7)] hover:text-[var(--color-accent-9)] transition-colors cursor-pointer">
+                    <button onClick={() => fileInputRef.current?.click()} className="w-full h-[72px] rounded-[var(--radius-xs)] border-2 border-dashed border-[var(--border-default)] flex items-center justify-center gap-3 text-[var(--color-neutral-8)] hover:border-[var(--color-accent-7)] hover:text-[var(--color-accent-9)] transition-colors cursor-pointer">
                       <Upload size={16} />
                       <span className="text-[13px] font-medium">Upload</span>
                       <span className="text-[13px] text-[var(--color-neutral-7)]">or drop a file</span>
@@ -4540,7 +4540,7 @@ function CreatePMPageContent() {
                 <div onClick={e => e.stopPropagation()} className="shrink-0">
                     <DropdownMenu modal={false}>
                       <DropdownMenuTrigger asChild>
-                        <button className="inline-flex items-center gap-1 h-6 px-1.5 rounded-[var(--radius-sm)] bg-[var(--surface-primary)] border border-[var(--border-default)] text-[var(--color-neutral-11)] text-[length:var(--font-size-sm)] leading-4 font-medium hover:bg-[var(--color-neutral-4)] hover:border-[var(--color-neutral-5)] transition-colors cursor-pointer">
+                        <button className="inline-flex items-center gap-1 h-6 px-1.5 rounded-[var(--radius-2xs)] bg-[var(--surface-primary)] border border-[var(--border-default)] text-[var(--color-neutral-11)] text-[length:var(--font-size-sm)] leading-4 font-medium hover:bg-[var(--color-neutral-4)] hover:border-[var(--color-neutral-5)] transition-colors cursor-pointer">
                           Add Part
                         </button>
                       </DropdownMenuTrigger>
@@ -4562,7 +4562,7 @@ function CreatePMPageContent() {
 
           {/* TRIGGERS */}
           <div id="pm-section-schedules" className="scroll-mt-[92px]">
-            <div className={`rounded-[var(--radius-xl)] border bg-[var(--surface-primary)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${cardChrome}`}>
+            <div className={`rounded-[var(--radius-sm)] border bg-[var(--surface-primary)] overflow-hidden transition-[border-color,box-shadow] duration-[var(--duration-fast)] ${cardChrome}`}>
 
               {/* Card header */}
               <div className="flex items-center justify-between px-5 h-[56px] bg-[var(--color-neutral-2)] border-b border-[var(--border-subtle)]">
@@ -4644,13 +4644,13 @@ function CreatePMPageContent() {
                             <div className="w-[140px] h-3 rounded-full bg-[var(--color-neutral-4)] skeleton-shimmer" />
                             <div className="flex-1" />
                             <div className="w-[90px] h-5 rounded-full bg-[var(--color-neutral-4)] skeleton-shimmer" />
-                            <div className="w-7 h-7 rounded-[var(--radius-md)] bg-[var(--color-neutral-4)] skeleton-shimmer" />
-                            <div className="w-7 h-7 rounded-[var(--radius-md)] bg-[var(--color-neutral-4)] skeleton-shimmer" />
+                            <div className="w-7 h-7 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-4)] skeleton-shimmer" />
+                            <div className="w-7 h-7 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-4)] skeleton-shimmer" />
                           </div>
                           <div className="flex flex-col items-center justify-center p-8 gap-3">
                             <div className="w-[160px] h-3 rounded-full bg-[var(--color-neutral-3)] skeleton-shimmer" />
                             <div className="w-[260px] h-2.5 rounded-full bg-[var(--color-neutral-3)] skeleton-shimmer" />
-                            <div className="w-[80px] h-7 rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] skeleton-shimmer mt-1" />
+                            <div className="w-[80px] h-7 rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] skeleton-shimmer mt-1" />
                           </div>
                         </div>
                       ) : null}
@@ -4745,7 +4745,7 @@ function CreatePMPageContent() {
                         )}
                         <DropdownMenu modal={false}>
                           <DropdownMenuTrigger asChild>
-                            <button onClick={e => e.stopPropagation()} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer text-[var(--color-neutral-10)]">
+                            <button onClick={e => e.stopPropagation()} className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer text-[var(--color-neutral-10)]">
                               <MoreHorizontal size={15} />
                             </button>
                           </DropdownMenuTrigger>
@@ -4771,7 +4771,7 @@ function CreatePMPageContent() {
                         </DropdownMenu>
                         <button
                           onClick={e => { e.stopPropagation(); setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, expanded: !t.expanded } : t)) }}
-                          className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer text-[var(--color-neutral-10)]"
+                          className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-4)] transition-colors cursor-pointer text-[var(--color-neutral-10)]"
                         >
                           {trigger.expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                         </button>
@@ -4858,7 +4858,7 @@ function CreatePMPageContent() {
                                         Assets, Locations & Meters ({trigger.assignments.length})
                                       </span>
                                       <div className="flex-1" />
-                                      <div className="flex items-center gap-1.5 max-w-[180px] h-6 px-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
+                                      <div className="flex items-center gap-1.5 max-w-[180px] h-6 px-2 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
                                         <Search size={11} className="text-[var(--color-neutral-6)] shrink-0" />
                                         <input
                                           type="text"
@@ -4876,7 +4876,7 @@ function CreatePMPageContent() {
                                         const sel = af.technicians ?? []
                                         if (techs.length === 0) return (
                                           <button type="button" disabled title="No technicians assigned yet"
-                                            className="shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-md)] border text-[11px] font-medium border-[var(--border-default)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)] cursor-not-allowed">
+                                            className="shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-legacy-md)] border text-[11px] font-medium border-[var(--border-default)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)] cursor-not-allowed">
                                             Technicians: <FilterTag>All</FilterTag>
                                             <ChevronDown size={10} />
                                           </button>
@@ -4888,13 +4888,13 @@ function CreatePMPageContent() {
                                         return (
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
+                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-legacy-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
                                                 Technicians: <FilterTag>{sel.length || 'All'}</FilterTag>
                                                 <ChevronDown size={10} />
                                               </button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <button type="button" onClick={() => setAssignmentFilters(f => ({ ...f, [trigger.id]: { ...f[trigger.id], technicians: [] } }))} className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] cursor-pointer transition-colors hover:bg-[var(--color-neutral-3)] ${sel.length === 0 ? 'font-semibold text-[var(--color-neutral-12)]' : 'text-[var(--color-neutral-11)]'}`}>
                                                   All
                                                 </button>
@@ -4924,13 +4924,13 @@ function CreatePMPageContent() {
                                         return (
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
+                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-legacy-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
                                                 Meter{sel.length ? <FilterTag>{sel.length}</FilterTag> : null}
                                                 <ChevronDown size={10} />
                                               </button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <button type="button" onClick={() => setAssignmentFilters(f => ({ ...f, [trigger.id]: { ...f[trigger.id], meters: [] } }))} className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] cursor-pointer transition-colors hover:bg-[var(--color-neutral-3)] ${sel.length === 0 ? 'font-semibold text-[var(--color-neutral-12)]' : 'text-[var(--color-neutral-11)]'}`}>
                                                   All
                                                 </button>
@@ -4954,7 +4954,7 @@ function CreatePMPageContent() {
                                         const sel = af.teams ?? []
                                         if (teams.length === 0) return (
                                           <button type="button" disabled title="No teams assigned yet"
-                                            className="shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-md)] border text-[11px] font-medium border-[var(--border-default)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)] cursor-not-allowed">
+                                            className="shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-legacy-md)] border text-[11px] font-medium border-[var(--border-default)] bg-[var(--color-neutral-2)] text-[var(--color-neutral-7)] cursor-not-allowed">
                                             Teams: <FilterTag>All</FilterTag>
                                             <ChevronDown size={10} />
                                           </button>
@@ -4966,13 +4966,13 @@ function CreatePMPageContent() {
                                         return (
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
+                                              <button type="button" className={`shrink-0 flex items-center gap-1 px-2 h-6 rounded-[var(--radius-legacy-md)] border text-[11px] font-medium transition-colors cursor-pointer border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--color-neutral-8)] hover:bg-[var(--color-neutral-3)]`}>
                                                 Teams: <FilterTag>{sel.length || 'All'}</FilterTag>
                                                 <ChevronDown size={10} />
                                               </button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none py-1" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <button type="button" onClick={() => setAssignmentFilters(f => ({ ...f, [trigger.id]: { ...f[trigger.id], teams: [] } }))} className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] cursor-pointer transition-colors hover:bg-[var(--color-neutral-3)] ${sel.length === 0 ? 'font-semibold text-[var(--color-neutral-12)]' : 'text-[var(--color-neutral-11)]'}`}>
                                                   All
                                                 </button>
@@ -4997,7 +4997,7 @@ function CreatePMPageContent() {
                                       </button>
                                       </div>
                                       <div className="w-px self-stretch bg-[var(--border-default)] shrink-0" />
-                                      <button type="button" onClick={() => setShowAssignModal(trigger.id)} className="shrink-0 flex items-center gap-1 px-2 h-7 rounded-[var(--radius-md)] bg-[#EDF2FE] hover:bg-[#dce8fd] transition-colors cursor-pointer text-[12px] font-medium text-[var(--color-accent-11)]">
+                                      <button type="button" onClick={() => setShowAssignModal(trigger.id)} className="shrink-0 flex items-center gap-1 px-2 h-7 rounded-[var(--radius-legacy-md)] bg-[#EDF2FE] hover:bg-[#dce8fd] transition-colors cursor-pointer text-[12px] font-medium text-[var(--color-accent-11)]">
                                         <Plus size={12} /> Add
                                       </button>
                                     </div>
@@ -5012,7 +5012,7 @@ function CreatePMPageContent() {
                                               <button type="button" className="flex items-center gap-1 text-[13px] font-semibold text-white cursor-pointer hover:opacity-80 transition-opacity shrink-0">Meter</button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <MeterPopoverContent current="" onSelect={meter => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(a => sel.has(a.id) ? { ...a, meter } : a) } : t))} />
                                               </Popover.Content>
                                             </Popover.Portal>
@@ -5023,7 +5023,7 @@ function CreatePMPageContent() {
                                               <button type="button" className="flex items-center gap-1 text-[13px] font-semibold text-white cursor-pointer hover:opacity-80 transition-opacity shrink-0">Technicians</button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <BulkTechniciansContent
                                                   selectedAssignments={trigger.assignments.filter(a => sel.has(a.id))}
                                                   onToggle={name => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(a => sel.has(a.id) ? { ...a, assignees: a.assignees.includes(name) ? a.assignees.filter(n => n !== name) : [...a.assignees, name] } : a) } : t))}
@@ -5037,7 +5037,7 @@ function CreatePMPageContent() {
                                               <button type="button" className="flex items-center gap-1 text-[13px] font-semibold text-white cursor-pointer hover:opacity-80 transition-opacity shrink-0">Team</button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[160px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden py-1" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[160px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden py-1" onOpenAutoFocus={e => e.preventDefault()}>
                                                 {['', ...TEAMS.map(t => t.value)].map(team => (
                                                   <Popover.Close key={team || 'none'} asChild>
                                                     <button type="button" onClick={() => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(a => sel.has(a.id) ? { ...a, team } : a) } : t))} className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] text-left cursor-pointer transition-colors hover:bg-[var(--color-neutral-3)] text-[var(--color-neutral-11)]">
@@ -5055,7 +5055,7 @@ function CreatePMPageContent() {
                                               <button type="button" className="flex items-center gap-1 text-[13px] font-semibold text-white cursor-pointer hover:opacity-80 transition-opacity shrink-0">Start / End</button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 flex flex-col gap-3" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={8} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 flex flex-col gap-3" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <DateInputMDY defaultToday label="Start" value={''} onChange={v => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(a => sel.has(a.id) ? { ...a, startDate: v } : a) } : t))} />
                                                 <DateInputMDY label="End" value={''} onChange={v => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(a => sel.has(a.id) ? { ...a, endDate: v } : a) } : t))} />
                                               </Popover.Content>
@@ -5070,7 +5070,7 @@ function CreatePMPageContent() {
                                     )}
                                     {/* Column headers — always visible */}
                                     <div className="flex items-center gap-5 px-3 h-[56px] bg-[#F9F9FB] mt-4">
-                                      <button type="button" onClick={toggleAll} className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-sm)] border flex items-center justify-center transition-colors ${allChecked || someChecked ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
+                                      <button type="button" onClick={toggleAll} className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-2xs)] border flex items-center justify-center transition-colors ${allChecked || someChecked ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
                                         {allChecked && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                                         {someChecked && <svg width="8" height="2" viewBox="0 0 8 2" fill="none"><rect x="0" y="0.5" width="8" height="1" rx="0.5" fill="white"/></svg>}
                                       </button>
@@ -5106,7 +5106,7 @@ function CreatePMPageContent() {
                                       )}
                                       {filtered.map(a => skeletonAssignmentIds.has(a.id) ? (
                                         <div key={a.id} id={`assignment-row-${a.id}`} className="flex items-center gap-5 px-3 py-4 border-b border-[#F0F0F3] last:border-0 bg-white skeleton-shimmer">
-                                          <div className="flex-shrink-0 w-4 h-4 rounded-[var(--radius-sm)] bg-[var(--color-neutral-3)]" />
+                                          <div className="flex-shrink-0 w-4 h-4 rounded-[var(--radius-2xs)] bg-[var(--color-neutral-3)]" />
                                           <div className="flex-1 flex flex-col gap-1.5">
                                             <div className="h-3 w-32 rounded-full bg-[var(--color-neutral-3)]" />
                                             <div className="h-2.5 w-20 rounded-full bg-[var(--color-neutral-3)]" />
@@ -5127,7 +5127,7 @@ function CreatePMPageContent() {
                                                 /* In its own column the meter behaves like the people
                                                    cells: a full-width target that lights up on hover with
                                                    the edit affordance tucked inside. */
-                                                className={`group/meter relative flex items-center gap-1 rounded-[var(--radius-md)] text-left outline-none cursor-pointer hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] ${showLabel ? 'text-[11px] -ml-1.5 px-1.5 w-fit' : 'text-[12px] w-full justify-between h-7 px-1'} ${isMeterTrigger && meters.length === 0 ? 'text-[var(--color-error,#CE2C31)] font-medium' : 'text-[var(--color-neutral-11)]'}`}
+                                                className={`group/meter relative flex items-center gap-1 rounded-[var(--radius-legacy-md)] text-left outline-none cursor-pointer hover:bg-[var(--color-neutral-2)] transition-colors duration-[var(--duration-fast)] ${showLabel ? 'text-[11px] -ml-1.5 px-1.5 w-fit' : 'text-[12px] w-full justify-between h-7 px-1'} ${isMeterTrigger && meters.length === 0 ? 'text-[var(--color-error,#CE2C31)] font-medium' : 'text-[var(--color-neutral-11)]'}`}
                                               >
                                                 {showLabel && <span className="text-[10px] text-[var(--color-neutral-8)] uppercase tracking-wide">Meter:</span>}
                                                 {meters.length === 0 ? (
@@ -5159,7 +5159,7 @@ function CreatePMPageContent() {
                                               </button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <MeterPopoverContent current={a.meter || ''} onSelect={m => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(x => x.id === a.id ? { ...x, meter: m } : x) } : t))} />
                                               </Popover.Content>
                                             </Popover.Portal>
@@ -5167,7 +5167,7 @@ function CreatePMPageContent() {
                                         )
                                         return (
                                         <div key={a.id} id={`assignment-row-${a.id}`} className={`flex items-center gap-5 px-3 py-4 border-b border-[#F0F0F3] last:border-0 text-[13px] ${newAssignmentIds.has(a.id) ? 'assignment-row-new' : ''} ${sel.has(a.id) ? 'bg-[#F8FAFF]' : 'bg-white'}`}>
-                                          <button type="button" onClick={() => toggleOne(a.id)} className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-sm)] border flex items-center justify-center transition-colors ${sel.has(a.id) ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
+                                          <button type="button" onClick={() => toggleOne(a.id)} className={`flex-shrink-0 w-4 h-4 rounded-[var(--radius-2xs)] border flex items-center justify-center transition-colors ${sel.has(a.id) ? 'bg-[var(--color-accent-9)] border-[var(--color-accent-9)]' : 'border-[var(--color-neutral-6)] bg-[var(--surface-primary)]'}`}>
                                             {sel.has(a.id) && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                                           </button>
                                           {/* Name + type badge + subtext */}
@@ -5205,7 +5205,7 @@ function CreatePMPageContent() {
                                           {/* Primary technician — one avatar, picked inline */}
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <div className="group/primary w-[64px] shrink-0 flex items-center gap-1 h-7 cursor-pointer rounded-[var(--radius-md)] px-1">
+                                              <div className="group/primary w-[64px] shrink-0 flex items-center gap-1 h-7 cursor-pointer rounded-[var(--radius-legacy-md)] px-1">
                                                 {a.assignees[0] ? (
                                                   <TooltipProvider delayDuration={300}>
                                                     <Tooltip content={a.assignees[0]} side="top">
@@ -5219,7 +5219,7 @@ function CreatePMPageContent() {
                                               </div>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <div className="py-1 max-h-[220px] overflow-y-auto">
                                                   <Popover.Close asChild>
                                                     <button type="button"
@@ -5249,7 +5249,7 @@ function CreatePMPageContent() {
                                           {/* Additional technicians — inline edit */}
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <div className="group/user w-[116px] shrink-0 flex items-center justify-between h-7 cursor-pointer rounded-[var(--radius-md)] px-1">
+                                              <div className="group/user w-[116px] shrink-0 flex items-center justify-between h-7 cursor-pointer rounded-[var(--radius-legacy-md)] px-1">
                                                 {/* The primary has its own column; this one holds the rest. */}
                                                 {a.assignees.length <= 1 ? (
                                                   <EmptyAvatarSlot size={28} groupHoverClass="group-hover/user:bg-[var(--color-neutral-3)] group-hover/user:border-[var(--color-neutral-9)] group-hover/user:text-[var(--color-neutral-9)]" />
@@ -5269,7 +5269,7 @@ function CreatePMPageContent() {
                                               </div>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <div className="flex items-center gap-1.5 px-2.5 py-2 border-b border-[var(--border-subtle)]">
                                                   <Search size={12} className="text-[var(--color-neutral-7)] shrink-0" />
                                                   <input type="text" placeholder="Search..." autoFocus className="flex-1 text-[12px] bg-transparent outline-none text-[var(--color-neutral-11)] placeholder:text-[var(--color-neutral-7)]" />
@@ -5298,7 +5298,7 @@ function CreatePMPageContent() {
                                           <Popover.Root>
                                             {/* Whole cell opens the team picker, like the technicians cell. */}
                                             <Popover.Trigger asChild>
-                                            <div className="group/team w-[64px] shrink-0 flex items-center justify-between h-7 px-1 cursor-pointer rounded-[var(--radius-md)]">
+                                            <div className="group/team w-[64px] shrink-0 flex items-center justify-between h-7 px-1 cursor-pointer rounded-[var(--radius-legacy-md)]">
                                               {a.team ? (
                                                 <TooltipProvider delayDuration={300}>
                                                   <Tooltip content={a.team} side="top">
@@ -5314,7 +5314,7 @@ function CreatePMPageContent() {
                                             </div>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[160px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden py-1" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[160px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none overflow-hidden py-1" onOpenAutoFocus={e => e.preventDefault()}>
                                                 {['', ...TEAMS.map(t => t.value)].map(team => (
                                                   <Popover.Close key={team || 'none'} asChild>
                                                     <button type="button" onClick={() => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(x => x.id === a.id ? { ...x, team } : x) } : t))} className={`w-full flex items-center gap-2 px-3 py-1.5 text-[13px] text-left cursor-pointer transition-colors hover:bg-[var(--color-neutral-3)] ${a.team === team ? 'text-[var(--color-accent-9)] font-medium' : 'text-[var(--color-neutral-11)]'}`}>
@@ -5333,7 +5333,7 @@ function CreatePMPageContent() {
                                           {/* Date range — inline edit */}
                                           <Popover.Root>
                                             <Popover.Trigger asChild>
-                                              <button className="group/dates w-[150px] shrink-0 flex items-center justify-between gap-1 py-1 px-1.5 rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer outline-none text-[11px] text-[var(--color-neutral-8)]">
+                                              <button className="group/dates w-[150px] shrink-0 flex items-center justify-between gap-1 py-1 px-1.5 rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer outline-none text-[11px] text-[var(--color-neutral-8)]">
                                                 <span className="flex flex-col items-start min-w-0">
                                                   <span><span className="text-[10px] text-[var(--color-neutral-8)] uppercase tracking-wide">Start:</span> {a.startDate ? displayDate(a.startDate) : '—'}</span>
                                                   <span><span className="text-[10px] text-[var(--color-neutral-8)] uppercase tracking-wide">End:</span> {a.endDate ? displayDate(a.endDate) : <span className="underline">Add</span>}</span>
@@ -5342,7 +5342,7 @@ function CreatePMPageContent() {
                                               </button>
                                             </Popover.Trigger>
                                             <Popover.Portal>
-                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 flex flex-col gap-3" onOpenAutoFocus={e => e.preventDefault()}>
+                                              <Popover.Content sideOffset={4} align="start" className="z-[var(--z-dropdown)] w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] outline-none p-3 flex flex-col gap-3" onOpenAutoFocus={e => e.preventDefault()}>
                                                 <DateInputMDY defaultToday label="Start" value={a.startDate} onChange={v => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(x => x.id === a.id ? { ...x, startDate: v } : x) } : t))} />
                                                 <DateInputMDY label="End" value={a.endDate} minIso={a.startDate || undefined} onChange={v => setTriggers(ts => ts.map(t => t.id === trigger.id ? { ...t, assignments: t.assignments.map(x => x.id === a.id ? { ...x, endDate: v } : x) } : t))} />
                                               </Popover.Content>
@@ -5351,7 +5351,7 @@ function CreatePMPageContent() {
                                           {/* Actions */}
                                           <DropdownMenu modal={false}>
                                             <DropdownMenuTrigger asChild>
-                                              <button className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-7)] shrink-0">
+                                              <button className="w-7 h-7 flex items-center justify-center rounded-[var(--radius-legacy-md)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer text-[var(--color-neutral-7)] shrink-0">
                                                 <MoreHorizontal size={14} />
                                               </button>
                                             </DropdownMenuTrigger>
@@ -5385,7 +5385,7 @@ function CreatePMPageContent() {
                     <DropdownMenuTrigger asChild>
                       <button
                         type="button"
-                        className="w-full h-11 mt-2 flex items-center justify-center gap-1.5 rounded-[var(--radius-lg)] bg-[var(--color-accent-1)] text-[14px] font-medium text-[var(--color-accent-11)] hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer"
+                        className="w-full h-11 mt-2 flex items-center justify-center gap-1.5 rounded-[var(--radius-xs)] bg-[var(--color-accent-1)] text-[14px] font-medium text-[var(--color-accent-11)] hover:bg-[var(--color-accent-2)] transition-colors cursor-pointer"
                       >
                         New Schedule
                         <ChevronDown size={14} />
@@ -5417,7 +5417,7 @@ function CreatePMPageContent() {
               action={createDisabled ? (
                 /* A span while locked: the row itself is a button then, and
                    nesting buttons is invalid HTML. */
-                <span className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-8)]">
+                <span className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] bg-[var(--color-neutral-3)] text-[var(--color-neutral-8)]">
                   <Play size={14} />
                 </span>
               ) : (
@@ -5504,7 +5504,7 @@ function CreatePMPageContent() {
               </div>
               {/* Anchored above the bar now that the actions sit at the bottom. */}
               {showCreateErrors && createErrorPos && missingFields.length > 0 && (
-                <div style={{ position: 'fixed', top: createErrorPos.top, right: createErrorPos.right, transform: 'translateY(-100%)' }} className="flex flex-col gap-1 bg-[var(--color-neutral-12)] text-white rounded-[var(--radius-lg)] px-3 py-2.5 shadow-lg pointer-events-none z-[9999] min-w-[220px]">
+                <div style={{ position: 'fixed', top: createErrorPos.top, right: createErrorPos.right, transform: 'translateY(-100%)' }} className="flex flex-col gap-1 bg-[var(--color-neutral-12)] text-white rounded-[var(--radius-xs)] px-3 py-2.5 shadow-lg pointer-events-none z-[9999] min-w-[220px]">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-white/60 mb-0.5">Required to create</span>
                   {missingFields.map(f => (
                     <span key={f} className="flex items-center gap-1.5 text-[12px]">

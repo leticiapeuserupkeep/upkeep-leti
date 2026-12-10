@@ -40,9 +40,9 @@ const variantStyles: Record<IconButtonVariant, string> = {
 }
 
 const sizeStyles: Record<IconButtonSize, string> = {
-  sm: 'w-6 h-6 rounded-[var(--radius-sm)]',
-  md: 'w-8 h-8 rounded-[var(--radius-lg)]',
-  lg: 'w-10 h-10 rounded-[var(--radius-xl)]',
+  sm: 'w-6 h-6 rounded-[var(--radius-2xs)]',
+  md: 'w-8 h-8 rounded-[var(--radius-xs)]',
+  lg: 'w-10 h-10 rounded-[var(--radius-sm)]',
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(

@@ -20,7 +20,7 @@ import { STAGING_WORKFLOWS } from '@/app/(app)/supernova/staging/lib/staging-wor
 import { useSuperNovaStagingNav } from '@/app/components/supernova-staging/supernova-staging-nav-context'
 
 const stagingShellHeaderIconButtonClass =
-  'flex shrink-0 items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]'
+  'flex shrink-0 items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]'
 
 const tableHeadClass =
   '!h-11 !px-4 !py-3 text-left !text-[length:var(--font-size-xs)] !font-semibold uppercase tracking-wide !text-[var(--color-neutral-8)]'
@@ -86,7 +86,7 @@ export function SuperNovaStagingAgentsIndex() {
           <p className="max-w-[var(--supernova-staging-prose-max)] text-[length:var(--font-size-body-1)] leading-6 text-[var(--color-neutral-12)]">
             Select an agent to open chat, workflows, and integrations.
           </p>
-          <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)]">
+          <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xs)]">
             <Table className="overflow-x-auto">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
@@ -148,11 +148,11 @@ export function SuperNovaStagingAgentsIndex() {
                         const parts = a.model.split('/')
                         return (
                           <div className="flex items-center gap-1">
-                            <span className="inline-flex items-center rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 font-mono text-[length:var(--font-size-xs)] text-[var(--color-neutral-8)] max-w-[120px] truncate">
+                            <span className="inline-flex items-center rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 font-mono text-[length:var(--font-size-xs)] text-[var(--color-neutral-8)] max-w-[120px] truncate">
                               {parts[0]}
                             </span>
                             {parts.length > 1 && (
-                              <span className="inline-flex items-center rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 font-mono text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)] shrink-0">
+                              <span className="inline-flex items-center rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 font-mono text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)] shrink-0">
                                 +{parts.length - 1}
                               </span>
                             )}
@@ -165,7 +165,7 @@ export function SuperNovaStagingAgentsIndex() {
                         {a.connectedSystems.map((sys) => (
                           <span
                             key={sys}
-                            className="inline-flex items-center rounded-[var(--radius-md)] border border-[var(--color-neutral-4)] bg-[var(--color-neutral-3)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-semibold uppercase tracking-wide text-[var(--color-neutral-8)]"
+                            className="inline-flex items-center rounded-[var(--radius-legacy-md)] border border-[var(--color-neutral-4)] bg-[var(--color-neutral-3)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-semibold uppercase tracking-wide text-[var(--color-neutral-8)]"
                           >
                             {sys.toUpperCase()}
                           </span>
@@ -180,7 +180,7 @@ export function SuperNovaStagingAgentsIndex() {
                             <button
                               type="button"
                               onClick={() => router.push('/supernova/staging/workflows/new')}
-                              className="inline-flex items-center gap-1 rounded-[var(--radius-md)] border border-dashed border-[var(--color-neutral-5)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-6)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] hover:text-[var(--color-accent-9)] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-[var(--radius-legacy-md)] border border-dashed border-[var(--color-neutral-5)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-6)] hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] hover:text-[var(--color-accent-9)] transition-colors cursor-pointer"
                             >
                               <Plus size={10} className="shrink-0" aria-hidden />
                               Assign workflow
@@ -194,14 +194,14 @@ export function SuperNovaStagingAgentsIndex() {
                                 key={wf.id}
                                 type="button"
                                 onClick={() => router.push(`/supernova/staging/workflows/${wf.id}`)}
-                                className="inline-flex items-center gap-1 rounded-[var(--radius-md)] border border-[var(--color-neutral-4)] bg-[var(--color-neutral-2)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-10)] hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)] hover:text-[var(--color-accent-10)] transition-colors cursor-pointer max-w-[120px]"
+                                className="inline-flex items-center gap-1 rounded-[var(--radius-legacy-md)] border border-[var(--color-neutral-4)] bg-[var(--color-neutral-2)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-10)] hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)] hover:text-[var(--color-accent-10)] transition-colors cursor-pointer max-w-[120px]"
                               >
                                 <Zap size={10} className="shrink-0" aria-hidden />
                                 <span className="truncate">{wf.title}</span>
                               </button>
                             ))}
                             {wfs.length > 1 && (
-                              <span className="inline-flex items-center rounded-[var(--radius-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-7)]">
+                              <span className="inline-flex items-center rounded-[var(--radius-legacy-md)] bg-[var(--color-neutral-3)] px-2 py-0.5 text-[length:var(--font-size-xs)] font-medium text-[var(--color-neutral-7)]">
                                 +{wfs.length - 1}
                               </span>
                             )}

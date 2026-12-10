@@ -85,7 +85,7 @@ export function SyncMeterModal({ open, onOpenChange, sensorName, totalRuntime }:
                 }}
                 onFocus={() => setDropdownOpen(true)}
                 placeholder="Select or type a meter name…"
-                className="w-full px-[var(--space-md)] py-[10px] pr-9 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none focus:border-[var(--color-accent-7)] transition-colors duration-[var(--duration-fast)]"
+                className="w-full px-[var(--space-md)] py-[10px] pr-9 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none focus:border-[var(--color-accent-7)] transition-colors duration-[var(--duration-fast)]"
               />
               <button
                 type="button"
@@ -97,7 +97,7 @@ export function SyncMeterModal({ open, onOpenChange, sensorName, totalRuntime }:
               </button>
             </div>
             {dropdownOpen && filtered.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1 z-10 max-h-[200px] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 dropdown-animate">
+              <div className="absolute left-0 right-0 top-full mt-1 z-10 max-h-[200px] overflow-y-auto rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 dropdown-animate">
                 {filtered.map((option) => (
                   <button
                     key={option}
@@ -120,7 +120,7 @@ export function SyncMeterModal({ open, onOpenChange, sensorName, totalRuntime }:
           <label className="block text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-12)] mb-[var(--space-sm)] pb-1">
             Total runtime
           </label>
-          <div className="flex items-center rounded-[var(--radius-lg)] border border-[var(--border-default)] overflow-hidden transition-colors hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]">
+          <div className="flex items-center rounded-[var(--radius-xs)] border border-[var(--border-default)] overflow-hidden transition-colors hover:border-[var(--color-accent-7)] hover:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_1px_3px_rgba(0,106,220,0.1)]">
             <input
               type="number"
               value={runtimeValue}

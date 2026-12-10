@@ -108,7 +108,7 @@ export function AIMatesColumn({ onOpenChat, onManage, onOpenWorkflows }: AIMates
           {aiMates.map((mate) => (
             <div
               key={mate.id}
-              className="flex items-center gap-3 rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 hover:shadow-sm transition-shadow duration-150"
+              className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 hover:shadow-sm transition-shadow duration-150"
             >
               <div className="relative shrink-0">
                 <img
@@ -137,7 +137,7 @@ export function AIMatesColumn({ onOpenChat, onManage, onOpenWorkflows }: AIMates
               </div>
               <button
                 onClick={() => onOpenChat?.(mate.id)}
-                className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-md)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-accent-9)] cursor-pointer transition-colors"
+                className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-legacy-md)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-accent-9)] cursor-pointer transition-colors"
               >
                 <MessageCircle size={16} />
               </button>
@@ -153,7 +153,7 @@ export function AIMatesColumn({ onOpenChat, onManage, onOpenWorkflows }: AIMates
           <span className="text-[12px] font-medium text-[var(--color-neutral-8)]">25 actions</span>
         </div>
 
-        <div className="rounded-[var(--radius-2xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
+        <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
           {handledActions.map((action, i) => (
             <div
               key={action.id}

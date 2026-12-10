@@ -1,0 +1,753 @@
+/* Ranger inside UpKeep (/ranger/chat). html.in-cms is set when the page is the CMS iframe.
+   Chat, apps and the task panel take the design system: Inter, slate and indigo, DS radii,
+   control heights, borders and elevation. Standalone Ranger (no .in-cms) is unchanged.
+   Loaded last so these rules win over the prototype's hardcoded colors. */
+
+html.in-cms[data-theme] {
+  --font-display: var(--font-system);
+  --font-body: var(--font-system);
+  --font-chip: var(--font-system);
+  --bg: var(--color-background-base);
+  --ink: var(--color-text-default);
+  --ink-soft: var(--color-text-subtle);
+  --bar: var(--color-surface-panel);
+  --brand: var(--color-surface-accent-strong-rest);
+  --un-page: var(--color-background-base);
+  --un-paper: var(--color-surface-panel);
+  --un-paper-line: var(--color-border-neutral-base);
+  --un-tile: var(--color-background-subtle);
+  --un-text: var(--color-text-default);
+  --un-text-soft: var(--color-text-subtle);
+  --un-text-muted: var(--color-text-muted);
+  --un-ink: var(--color-text-default);
+  --un-ink-soft: var(--color-text-subtle);
+  --un-brand: var(--color-surface-accent-strong-rest);
+  --un-brand-ink: var(--color-text-accent);
+  --un-brand-line: var(--color-border-accent-soft-rest);
+  --un-brand-soft: var(--color-surface-accent-soft-rest);
+  --un-focus: var(--color-border-accent-strong-rest);
+  --un-ok: var(--color-text-success);
+  --un-on-ok: var(--color-text-keep-white);
+  --un-warn: var(--color-text-warning);
+  --un-bad: var(--color-text-error);
+  --un-hold-bg: var(--color-surface-warning-soft-hover);
+  --un-hold-ink: var(--color-text-warning);
+  --un-bad-bg: var(--color-surface-error-soft-hover);
+  --un-line: var(--color-border-neutral-base);
+  --un-glass: var(--color-background-subtle);
+  --un-surface: var(--color-surface-panel);
+  --un-surface-raised: var(--color-surface-panel);
+  --un-shadow: var(--elevation-2);
+  --focus-ring: var(--color-border-accent-strong-rest);
+  --focus-halo: color-mix(in srgb, var(--color-surface-accent-strong-rest) 12%, transparent);
+  --ease: var(--motion-ease-standard);
+  color-scheme: light;
+  background: var(--color-background-base);
+  color: var(--color-text-default);
+  font-family: var(--font-system);
+}
+
+html.in-cms[data-theme] body {
+  background: var(--color-background-base);
+  color: var(--color-text-default);
+  font-family: var(--font-system);
+}
+
+html.in-cms[data-theme] :focus-visible {
+  outline: 2px solid var(--color-border-accent-soft-rest);
+  outline-offset: 2px;
+}
+
+/* the prototype's glow and photo sit behind UpKeep's own canvas */
+html.in-cms[data-theme] .backdrop,
+html.in-cms[data-theme] .un-glow { display: none; }
+
+/* ---------- page chrome: one surface under the CMS header, panel as a rail ---------- */
+html.in-cms[data-theme] #app {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  column-gap: 0;
+  padding: 0;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--color-background-base);
+}
+html.in-cms[data-theme] #app.panel-closed { grid-template-columns: minmax(0, 1fr) 56px; }
+/* The task panel (Progress, Outputs, Context) is hidden for now; in app view the right column is still the app drawer. Remove these two rules to bring it back. */
+html.in-cms[data-theme] #app:not(.app-mode),
+html.in-cms[data-theme] #app.panel-closed:not(.app-mode) { grid-template-columns: minmax(0, 1fr); }
+html.in-cms[data-theme] #app:not(.app-mode) > .panel { display: none; }
+html.in-cms[data-theme] #app.app-mode { grid-template-columns: minmax(0, 1fr) 400px; }
+html.in-cms[data-theme] #app.app-mode.drawer-closed { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px) {
+  html.in-cms[data-theme] #app,
+  html.in-cms[data-theme] #app.panel-closed { grid-template-columns: minmax(0, 1fr); }
+  html.in-cms[data-theme] #app .panel { display: none; }
+  html.in-cms[data-theme] #app.app-mode { grid-template-columns: minmax(0, 1fr) 340px; }
+  html.in-cms[data-theme] #app.app-mode.drawer-closed { grid-template-columns: minmax(0, 1fr); }
+}
+
+html.in-cms[data-theme] .main,
+html.in-cms[data-theme] .main.chatting {
+  height: 100dvh;
+  min-height: 0;
+  padding: var(--space-2xl) var(--space-3xl) var(--space-xl);
+  border-radius: 0;
+  /* Plain white, as the user asked (the Figma had two faint washes; they are gone). */
+  background: #ffffff;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+html.in-cms[data-theme] .panel {
+  height: 100dvh;
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  border-radius: 0;
+  border-left: 1px solid var(--color-border-neutral-base);
+  background: var(--color-surface-panel);
+  box-shadow: none;
+}
+html.in-cms[data-theme] .panel-closed .panel { padding: var(--space-sm); }
+
+/* ---------- greeting and starter cards ---------- */
+/* Mascot + greeting in one block: fills the height above the cards and centers its content vertically. */
+html.in-cms[data-theme] .main:not(.chatting) .stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+html.in-cms[data-theme] .stage > .hero {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+html.in-cms[data-theme] .chatting .stage > .hero { display: contents; }
+html.in-cms[data-theme] .greeting h1 {
+  font-weight: 300;
+  font-size: 32px;
+  line-height: var(--text-line-height-3xl);
+  letter-spacing: 0;
+  background-image: linear-gradient(90deg, #0021dc 42.7%, #8d0bff 97.9%);   /* Figma's greeting gradient */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html.in-cms[data-theme] .greeting .role { color: var(--color-text-muted); }
+html.in-cms[data-theme] .greeting p {
+  color: var(--color-text-default);
+  font-size: var(--text-font-size-sm);
+  line-height: var(--text-line-height-md);
+}
+html.in-cms[data-theme] .wows .un-wow {
+  isolation: isolate;
+  border: 1px solid transparent;   /* no visible border or shadow; the hover glint shows through this 1px */
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+  background-clip: padding-box;
+  box-shadow: none;
+  color: var(--color-text-default);
+  transition: background-color 280ms var(--motion-ease-standard), border-color 280ms var(--motion-ease-standard), box-shadow 280ms var(--motion-ease-standard);
+}
+html.in-cms[data-theme] .wows .un-wow:hover,
+html.in-cms[data-theme] .wows .un-wow:focus-visible {
+  transform: none;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-surface-neutral-soft-rest) 55%, #fff);   /* light gray on hover */
+  box-shadow: none;
+}
+html.in-cms[data-theme] .wows .un-wow:hover .un-wow__icon,
+html.in-cms[data-theme] .wows .un-wow:focus-visible .un-wow__icon { background: var(--color-background-base); }
+html.in-cms[data-theme] .wows .un-wow--test,
+html.in-cms[data-theme] .wows .un-wow--test:hover,
+html.in-cms[data-theme] .wows .un-wow--test:focus-visible {
+  box-shadow: none;
+}
+/* Same border light as New chat: a blurred streak behind the fill, visible only in the transparent border. Plays while hovered. */
+@keyframes un-wow-glint {
+  0% { background-position: 88% 0; opacity: 0; animation-timing-function: cubic-bezier(0.12, 0.65, 0.2, 1); }
+  3% { opacity: 1; animation-timing-function: linear; }
+  18% { opacity: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1); }
+  40% { background-position: 12% 0; opacity: 0; }
+  100% { background-position: 12% 0; opacity: 0; }
+}
+html.in-cms[data-theme] .wows .un-wow::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: linear-gradient(110deg, transparent 14%, #d0f09b 28%, #710bff 40%, #ffffff 52%, #b896ff 66%, transparent 84%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 88% 0;
+  opacity: 0;
+  filter: blur(1px);
+  transition: opacity 280ms var(--motion-ease-standard);
+}
+html.in-cms[data-theme] .wows .un-wow:hover::before,
+html.in-cms[data-theme] .wows .un-wow:focus-visible::before {
+  opacity: 1;
+  animation: un-wow-glint 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.in-cms[data-theme] .wows .un-wow:hover::before,
+  html.in-cms[data-theme] .wows .un-wow:focus-visible::before { animation: none; opacity: 0; }
+}
+html.in-cms[data-theme] .wows .un-wow__icon {
+  border-radius: var(--radius-xs);
+  background: var(--color-background-subtle);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .wows .un-wow__title {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-font-size-sm);
+  line-height: var(--text-line-height-sm);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .wows .un-wow__go { color: var(--color-text-default); }
+html.in-cms[data-theme] .wows .un-wow:hover .un-wow__go { color: var(--color-text-default); }
+
+/* ---------- buttons, chips, menus ---------- */
+html.in-cms[data-theme] .un-btn {
+  --h: var(--control-height-lg);
+  --px: var(--space-md);
+  --fs: var(--text-font-size-sm);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
+  box-shadow: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+html.in-cms[data-theme] .un-btn--sm {
+  --h: var(--control-height-md);
+  --px: var(--space-sm);
+  --fs: var(--text-font-size-sm);
+  border-radius: var(--radius-xs);
+}
+html.in-cms[data-theme] .un-btn:hover,
+html.in-cms[data-theme] .un-btn:active { transform: none; box-shadow: none; }
+/* Main CTA: the DS's dark blue (indigo-12), lighter on hover. */
+html.in-cms[data-theme] .un-btn--primary,
+html.in-cms[data-theme] .un-res__acts .un-btn--primary:not(.done) {
+  --c: var(--color-text-keep-white);
+  --bg: var(--indigo-12);
+  --on: var(--color-text-keep-white);
+  border-color: transparent;
+  background: var(--indigo-12);
+  color: var(--color-text-keep-white);
+}
+html.in-cms[data-theme] .un-btn--primary:hover,
+html.in-cms[data-theme] .un-res__acts .un-btn--primary:not(.done):hover {
+  background: var(--indigo-11);
+  border-color: transparent;
+}
+html.in-cms[data-theme] .un-btn--soft.un-btn--gray,
+html.in-cms[data-theme] .un-res__acts .un-btn--soft {
+  --c: var(--color-text-default);
+  background: transparent;
+  color: var(--color-text-default);
+  border-color: var(--color-border-neutral-hover);
+}
+html.in-cms[data-theme] .un-btn--soft.un-btn--gray:hover,
+html.in-cms[data-theme] .un-res__acts .un-btn--soft:hover {
+  background: var(--color-surface-neutral-soft-rest);
+  border-color: var(--color-border-neutral-hover);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .un-chip,
+html.in-cms[data-theme] .mk-chip {
+  height: var(--control-height-md);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-neutral-rest);
+  background: transparent;
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-medium);
+}
+html.in-cms[data-theme] .un-chip:hover,
+html.in-cms[data-theme] .mk-chip:hover {
+  background: var(--color-surface-neutral-soft-rest);
+  border-color: var(--color-border-neutral-hover);
+}
+html.in-cms[data-theme] .un-chip[aria-pressed="true"],
+html.in-cms[data-theme] .meet-pick .un-chip[aria-pressed="true"],
+html.in-cms[data-theme] .mk-chip[aria-pressed="true"] {
+  background: var(--color-surface-accent-soft-rest);
+  border-color: var(--color-border-accent-soft-rest);
+  color: var(--color-text-accent);
+  box-shadow: none;
+}
+html.in-cms[data-theme] .un-menu,
+html.in-cms[data-theme] .flyout,
+html.in-cms[data-theme] .ap-menu {
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+  border-color: var(--color-border-neutral-base);
+  box-shadow: var(--elevation-5);
+}
+html.in-cms[data-theme] .un-tooltip {
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-neutral-contrast-dark);
+  border-color: transparent;
+  color: var(--color-text-keep-white);
+}
+
+/* ---------- chat ---------- */
+/* Composer: at rest a plain gray border and no shadow. Hover plays a soft violet glow sweeping from the left to the lower right
+   (blurred light behind the box, so it reads as an animated shadow). Focus shows the blue-to-magenta border and a still glow. */
+@keyframes chatbar-glow {
+  0% { background-position: 0% 0%; opacity: 0; }
+  30% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { background-position: 100% 100%; opacity: 0; }
+}
+
+html.in-cms[data-theme] .chatbar {
+  position: relative;
+  isolation: isolate;
+  width: min(760px, 100%);
+  border: 1px solid var(--color-border-neutral-rest);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+  box-shadow: none;
+  transition: border-color 280ms var(--motion-ease-standard), box-shadow 280ms var(--motion-ease-standard);
+}
+html.in-cms[data-theme] .chatbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: linear-gradient(120deg, transparent 14%, rgba(208, 240, 155, 0.4) 28%, rgba(0, 33, 198, 0.28) 42%, rgba(183, 0, 255, 0.28) 56%, transparent 72%);
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  filter: blur(18px);
+  opacity: 0;
+}
+/* white fill over the glow, so the light shows only outside the box, never over its content */
+html.in-cms[data-theme] .chatbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--color-surface-panel);
+}
+html.in-cms[data-theme] .chatbar:hover:not(:focus-within) { border-color: var(--color-border-neutral-hover); }
+/* the soft light sweeping from the top left to the bottom right plays while the composer has focus */
+html.in-cms[data-theme] .chatbar:focus-within::before { animation: chatbar-glow 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html.in-cms[data-theme] .chatbar:focus-within::before { animation: none; opacity: 0; }
+}
+html.in-cms[data-theme] .chatbar:focus-within {
+  border-color: transparent;
+  /* white fill on the padding box, blue-to-magenta on the 1px border */
+  background: linear-gradient(var(--color-surface-panel), var(--color-surface-panel)) padding-box,
+    linear-gradient(100deg, #0021c6 0%, #b700ff 100%) border-box;
+  /* a still violet glow all round, with a touch of yellow-green low on the left. The whole box takes the focus, not just the textarea. */
+  box-shadow: 0 0 10px 4px rgba(183, 0, 255, 0.09), -6px 8px 16px -2px rgba(208, 240, 155, 0.35);
+}
+html.in-cms[data-theme] .chatbar textarea { color: var(--color-text-default); }
+html.in-cms[data-theme] .chatbar textarea::placeholder,
+html.in-cms[data-theme] .tabhint { color: var(--color-text-soft); opacity: 1; }
+html.in-cms[data-theme] .bar-row .un-icon-btn,
+html.in-cms[data-theme] .chatbar .un-icon-btn:not(.un-icon-btn--send) {
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-icon-subtle);
+}
+html.in-cms[data-theme] .chatbar .un-icon-btn:not(.un-icon-btn--send):hover,
+html.in-cms[data-theme] .bar-row .un-icon-btn:hover {
+  background: var(--color-surface-neutral-soft-rest);
+  color: var(--color-icon-default);
+}
+html.in-cms[data-theme] .un-icon-btn--send.ready,
+html.in-cms[data-theme] .chatbar .un-icon-btn--send.ready {
+  background: var(--color-surface-accent-strong-rest);
+  color: var(--color-text-keep-white);
+  border-radius: var(--radius-full);
+}
+html.in-cms[data-theme] .un-icon-btn--send.ready:hover { background: var(--color-surface-accent-strong-hover); }
+html.in-cms[data-theme] .chatbar .un-icon-btn--send:not(.ready) { color: var(--color-icon-soft); }
+
+html.in-cms[data-theme] .thread,
+html.in-cms[data-theme] .chatting .thread { width: min(760px, 100%); }
+html.in-cms[data-theme] .un-msg { border-radius: var(--radius-md); color: var(--color-text-default); }
+html.in-cms[data-theme] .un-msg--user {
+  background: var(--color-surface-accent-soft-rest);
+  color: var(--color-text-accent-strong);
+  border-radius: var(--radius-md);
+}
+html.in-cms[data-theme] .un-msg--ai {
+  background: transparent;
+  border: 0;
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .un-msg--ai > b { color: var(--color-text-accent); }
+html.in-cms[data-theme] .meet-hi { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+html.in-cms[data-theme] .meet-sub,
+html.in-cms[data-theme] .meet-links { color: var(--color-text-subtle); }
+html.in-cms[data-theme] .chatting .bot-hi {
+  background: var(--color-surface-panel);
+  color: var(--color-text-default);
+  border: 1px solid var(--color-border-neutral-base);
+}
+
+html.in-cms[data-theme] .un-res,
+html.in-cms[data-theme] .wo-card {
+  border: 1px solid var(--color-border-neutral-base);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-panel);
+  box-shadow: var(--elevation-2);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .wo-card:hover { border-color: var(--color-border-accent-soft-rest); background: var(--color-surface-panel); }
+html.in-cms[data-theme] .wo-head,
+html.in-cms[data-theme] .wo-row,
+html.in-cms[data-theme] .un-res__head { border-color: var(--color-border-neutral-base); }
+html.in-cms[data-theme] .un-res__head .un-wow__icon {
+  background: var(--color-surface-accent-soft-rest);
+  color: var(--color-icon-accent);
+  box-shadow: none;
+}
+html.in-cms[data-theme] .un-res__inset,
+html.in-cms[data-theme] .pcard {
+  border-radius: var(--radius-xs);
+  background: var(--color-background-subtle);
+}
+html.in-cms[data-theme] .un-badge {
+  border-color: var(--color-border-accent-soft-rest);
+  color: var(--color-text-accent);
+}
+html.in-cms[data-theme] .un-badge::before { background: var(--color-surface-accent-strong-rest); }
+html.in-cms[data-theme] .un-status--hold,
+html.in-cms[data-theme] .un-status--due {
+  background: var(--color-surface-warning-soft-hover);
+  color: var(--color-text-warning);
+}
+html.in-cms[data-theme] .un-status--late,
+html.in-cms[data-theme] .un-status--risk {
+  background: var(--color-surface-error-soft-hover);
+  color: var(--color-text-error);
+}
+html.in-cms[data-theme] .un-bar i { background: var(--color-surface-warning-strong-rest); }
+
+/* ---------- task panel ---------- */
+html.in-cms[data-theme] .prow,
+html.in-cms[data-theme] .pcollapse { color: var(--color-text-default); }
+html.in-cms[data-theme] .prow .un-icon,
+html.in-cms[data-theme] .prow .picon { stroke: var(--color-icon-default); }
+html.in-cms[data-theme] .prow .go { stroke: var(--color-icon-muted); }
+html.in-cms[data-theme] .panel > .prow:hover,
+html.in-cms[data-theme] .pcollapse:hover { background: var(--color-surface-neutral-soft-rest); }
+html.in-cms[data-theme] .ptag {
+  border-color: var(--color-border-neutral-rest);
+  color: var(--color-text-subtle);
+  background: transparent;
+}
+html.in-cms[data-theme] .ptag.live {
+  border-color: var(--color-border-accent-soft-rest);
+  color: var(--color-text-accent);
+}
+html.in-cms[data-theme] #tagProgress,
+html.in-cms[data-theme] #tagProgress.live,
+html.in-cms[data-theme] #tagProgress.done {
+  border-color: transparent;
+  background: var(--color-surface-neutral-soft-rest);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .steps::before,
+html.in-cms[data-theme] .steps .dot { background: var(--color-border-neutral-rest); }
+html.in-cms[data-theme] .steps::after,
+html.in-cms[data-theme] .steps .dot.done { background: var(--color-surface-accent-strong-rest); }
+html.in-cms[data-theme] .steps .dot.now {
+  background: var(--color-surface-accent-soft-rest);
+  box-shadow: 0 0 0 3px var(--color-surface-accent-soft-rest);
+}
+html.in-cms[data-theme] .steps .dot.now::after { background: var(--color-surface-accent-strong-rest); }
+
+/* ---------- apps: bar, detail, marketplace ---------- */
+html.in-cms[data-theme] .app.app-mode .appview {
+  gap: 0;
+  height: 100dvh;
+  background: var(--color-surface-panel);
+}
+html.in-cms[data-theme] .app.app-mode .main,
+html.in-cms[data-theme] .app.app-mode .main.chatting {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border-radius: 0;
+  border-left: 1px solid var(--color-border-neutral-base);
+  background: var(--color-surface-panel);
+}
+html.in-cms[data-theme] .ap-bar,
+html.in-cms[data-theme] .ap-card {
+  border-radius: 0;
+  background: var(--color-surface-panel);
+  box-shadow: none;
+}
+html.in-cms[data-theme] .ap-bar {
+  min-height: 56px;
+  border-bottom: 1px solid var(--color-border-neutral-base);
+}
+html.in-cms[data-theme] .ap-card { background: var(--color-background-base); }
+html.in-cms[data-theme] .ap-crumb { color: var(--color-text-subtle); }
+html.in-cms[data-theme] .ap-crumb b,
+html.in-cms[data-theme] .ap-crumb__link:hover,
+html.in-cms[data-theme] .ap-title h2,
+html.in-cms[data-theme] .mk-head h2,
+html.in-cms[data-theme] .mk-meta b,
+html.in-cms[data-theme] .ap-panel h3,
+html.in-cms[data-theme] .ap-kpi b,
+html.in-cms[data-theme] .ap-row,
+html.in-cms[data-theme] .ap-steps b { color: var(--color-text-default); }
+html.in-cms[data-theme] .ap-crumb .sep,
+html.in-cms[data-theme] .ap-title p,
+html.in-cms[data-theme] .mk-head p,
+html.in-cms[data-theme] .mk-count,
+html.in-cms[data-theme] .mk-meta small,
+html.in-cms[data-theme] .mk-empty,
+html.in-cms[data-theme] .ap-kpi span,
+html.in-cms[data-theme] .ap-th,
+html.in-cms[data-theme] .ap-steps span { color: var(--color-text-subtle); }
+html.in-cms[data-theme] .ap-icon {
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-accent-soft-rest);
+  color: var(--color-icon-accent);
+}
+html.in-cms[data-theme] .ap-fav .un-icon,
+html.in-cms[data-theme] .ap-btn.on .un-icon { fill: var(--color-icon-accent); stroke: var(--color-icon-accent); }
+html.in-cms[data-theme] .ap-btn,
+html.in-cms[data-theme] .ap-more,
+html.in-cms[data-theme] .ap-select {
+  height: var(--control-height-md);
+  border: 1px solid var(--color-border-neutral-rest);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-panel);
+  color: var(--color-text-default);
+}
+html.in-cms[data-theme] .ap-more { width: var(--control-height-md); border-radius: var(--radius-full); }
+html.in-cms[data-theme] .ap-btn:hover,
+html.in-cms[data-theme] .ap-more:hover,
+html.in-cms[data-theme] .ap-select:hover {
+  background: var(--color-surface-neutral-soft-rest);
+  border-color: var(--color-border-neutral-hover);
+}
+html.in-cms[data-theme] .ap-select:focus-within {
+  border-color: var(--color-border-accent-strong-rest);
+  box-shadow: var(--control-ring-focus);
+}
+html.in-cms[data-theme] .ap-kpi:not(.ap-kpi--hero),
+html.in-cms[data-theme] .ap-steps li {
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+  border: 1px solid var(--color-border-neutral-base);
+  box-shadow: var(--elevation-1);
+}
+html.in-cms[data-theme] .ap-kpi.bad b { color: var(--color-text-error); }
+html.in-cms[data-theme] .ap-table,
+html.in-cms[data-theme] .ap-panel {
+  border: 1px solid var(--color-border-neutral-base);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+}
+html.in-cms[data-theme] .ap-row { border-top-color: var(--color-border-neutral-base); }
+html.in-cms[data-theme] .ap-steps li::before {
+  background: var(--color-surface-accent-strong-rest);
+  color: var(--color-text-keep-white);
+}
+
+html.in-cms[data-theme] .mk-head h2 {
+  font-size: var(--text-font-size-2xl);
+  line-height: var(--text-line-height-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+html.in-cms[data-theme] .mk-search {
+  height: var(--control-height-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-panel);
+  color: var(--color-text-default);
+  box-shadow: inset 0 0 0 1px var(--color-border-neutral-rest);
+}
+html.in-cms[data-theme] .mk-search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--color-border-accent-strong-rest), var(--control-ring-focus);
+}
+html.in-cms[data-theme] .mk-search .un-icon,
+html.in-cms[data-theme] .ap-select .un-icon { color: var(--color-icon-muted); }
+html.in-cms[data-theme] .mk-app {
+  border: 1px solid var(--color-border-neutral-base);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-panel);
+  box-shadow: var(--elevation-2);
+}
+html.in-cms[data-theme] .mk-app:hover {
+  transform: none;
+  border-color: var(--color-border-accent-soft-rest);
+  box-shadow: var(--elevation-3);
+}
+html.in-cms[data-theme] .mk-thumb {
+  background: var(--color-background-subtle);
+  border-bottom: 1px solid var(--color-border-neutral-base);
+}
+html.in-cms[data-theme] .mk-kind {
+  border-radius: var(--radius-full);
+  background: var(--color-surface-neutral-soft-rest);
+  color: var(--color-text-subtle);
+}
+html.in-cms[data-theme] .mk-mark {
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  border-radius: var(--radius-full);
+  border-color: var(--color-border-neutral-rest);
+  background: var(--color-surface-panel);
+  color: var(--color-icon-muted);
+}
+html.in-cms[data-theme] .mk-mark:hover {
+  color: var(--color-icon-default);
+  border-color: var(--color-border-neutral-hover);
+}
+html.in-cms[data-theme] .mk-mark.on {
+  background: var(--color-surface-accent-strong-rest);
+  border-color: var(--color-surface-accent-strong-rest);
+  color: var(--color-text-keep-white);
+}
+
+html.in-cms[data-theme] .fab-say {
+  border-radius: var(--radius-md);
+  background: var(--color-surface-panel);
+  color: var(--color-text-default);
+  box-shadow: var(--elevation-4);
+}
+html.in-cms[data-theme] .bot-fab::before {
+  background: radial-gradient(closest-side, var(--color-surface-panel) 30%, transparent 100%);
+}
+
+/* ---------- charts: the old brand purple becomes the DS accent ---------- */
+html.in-cms[data-theme] .ap-kpi.ap-kpi--hero {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-accent-strong-rest);
+  box-shadow: var(--elevation-3);
+  color: var(--color-text-keep-white);
+}
+html.in-cms[data-theme] .ap-kpi--hero b,
+html.in-cms[data-theme] .ap-kpi--hero .ap-kpi__main > span,
+html.in-cms[data-theme] .ap-kpi--hero p,
+html.in-cms[data-theme] .ap-kpi--hero .ap-kpi__bar small {
+  color: var(--color-text-keep-white);
+}
+html.in-cms[data-theme] .ap-delta {
+  background: var(--color-surface-accent-soft-rest);
+  color: var(--color-text-accent);
+}
+html.in-cms[data-theme] .ap-delta.bad {
+  background: var(--color-surface-error-soft-hover);
+  color: var(--color-text-error);
+}
+html.in-cms[data-theme] .ap-vbar:not(.bad) i,
+html.in-cms[data-theme] .ap-hbar:not(.bad) > i,
+html.in-cms[data-theme] .ap-meter i,
+html.in-cms[data-theme] .ap-agenda li::before {
+  background: var(--color-surface-accent-strong-rest);
+}
+html.in-cms[data-theme] .ap-vbar.bad i { background: var(--color-surface-error-strong-rest); }
+html.in-cms[data-theme] .ap-donut .seg,
+html.in-cms[data-theme] .ap-legend i {
+  stroke: var(--color-surface-accent-strong-rest);
+  background: var(--color-surface-accent-strong-rest);
+}
+html.in-cms[data-theme] .ap-donut .seg.warn,
+html.in-cms[data-theme] .ap-legend i.warn {
+  stroke: var(--color-surface-warning-strong-rest);
+  background: var(--color-surface-warning-strong-rest);
+}
+html.in-cms[data-theme] .ap-donut .seg.bad,
+html.in-cms[data-theme] .ap-legend i.bad {
+  stroke: var(--color-surface-error-strong-rest);
+  background: var(--color-surface-error-strong-rest);
+}
+html.in-cms[data-theme] .ap-area .fill { fill: var(--color-surface-accent-strong-rest); }
+html.in-cms[data-theme] .ap-area .line { stroke: var(--color-surface-accent-strong-rest); }
+html.in-cms[data-theme] .ap-day.today {
+  background: var(--color-surface-accent-strong-rest);
+  color: var(--color-text-keep-white);
+  box-shadow: none;
+}
+html.in-cms[data-theme] .ap-day.today b,
+html.in-cms[data-theme] .ap-day.today span { color: var(--color-text-keep-white); }
+html.in-cms[data-theme] .ap-mark.on { color: var(--color-icon-accent); }
+html.in-cms[data-theme] .ap-person i {
+  background: var(--color-surface-accent-soft-rest);
+  color: var(--color-text-accent);
+}
+html.in-cms[data-theme] .ap-meta.ink {
+  background: var(--color-surface-accent-strong-rest);
+  border-color: transparent;
+}
+
+/* In a conversation inside the CMS the floating mascot and its blurred band are off: the fixed top-12px mascot overlapped the UpKeep header
+   and the messages. The mascot already introduces itself in the thread (.meet). */
+html.in-cms[data-theme] .chatting .assistant { position: absolute; z-index: 5; top: -28px; left: 50%; transform: translateX(-50%); width: 76px; height: 76px; }
+/* the messages dissolve as they scroll up (a mask, so the page's glows behind show through) */
+html.in-cms[data-theme] .main.chatting::before { display: none; }
+html.in-cms[data-theme] .chatting .thread { -webkit-mask-image: linear-gradient(transparent 0, #000 72px); mask-image: linear-gradient(transparent 0, #000 72px); }
+html.in-cms[data-theme] .chatting .thread { padding-top: 88px; scroll-padding-top: 88px; }
+
+/* Assistant replies: no border (and no box), just the text. */
+html.in-cms[data-theme] .un-msg--ai { border: 0; box-shadow: none; background: transparent; }
+
+/* Your messages: light gray bubble with the default text color (was light blue). */
+html.in-cms[data-theme] .un-msg--user { background: var(--color-surface-neutral-soft-rest); color: var(--color-text-default); }
+
+/* The page background (white + two soft glows) comes from UpKeep behind the iframe, shared with the top bar. */
+html.in-cms[data-theme], html.in-cms[data-theme] body, html.in-cms[data-theme] #app, html.in-cms[data-theme] .main, html.in-cms[data-theme] .main.chatting { background: transparent !important; }
+
+/* the textarea shows no outline of its own: the composer's gradient border is the focus ring */
+html.in-cms[data-theme] .chatbar textarea:focus, html.in-cms[data-theme] .chatbar textarea:focus-visible { outline: none; box-shadow: none; }
+
+/* Result cards: no shadow, just the border. */
+html.in-cms[data-theme] .un-res { box-shadow: none; }
+
+/* An open app fills the page: its chat drawer is UpKeep's own Lumen drawer (app/components/ranger/LumenDrawer.tsx), outside this page,
+   and Lumen floats there too, so this page's drawer, fab and rail are not shown. */
+html.in-cms[data-theme] #app.app-mode { grid-template-columns: minmax(0, 1fr) !important; overflow: clip; }   /* !important: ultranova.css forces 281px */
+html.in-cms[data-theme] #app.app-mode .main,
+html.in-cms[data-theme] .app-rail,
+html.in-cms[data-theme] .bot-fab { display: none !important; }
+
+/* The iframe runs from the very top of the window (UpKeep pulls it up over the top bar), so the drawer/rail get the full height: the page content
+   keeps its place below the bar by taking the bar's 60px as padding. */
+/* The app's own top row becomes the actions part of UpKeep's top bar: the title ("Apps / <app>") lives in UpKeep's bar, so the crumb is
+   dropped and the favorite / Edit / ⋮ buttons sit right-aligned in that 60px strip. */
+html.in-cms.drawer-full[data-theme] #app.app-mode { padding-top: 0; }
+html.in-cms.drawer-full[data-theme] #app.app-mode .ap-bar { height: 60px; min-height: 60px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html.in-cms.drawer-full[data-theme] #app.app-mode .ap-bar .ap-crumb { visibility: hidden; }
+
+/* rail + assistant hover together (see home.html) */
+html.in-cms[data-theme] body.rail-hover:has(.app.app-mode.drawer-closed) .app-rail { background: var(--color-surface-neutral-soft-rest); color: var(--color-text-default); }
+html.in-cms[data-theme] body:has(.app.app-mode.drawer-closed) .bot-fab { transform-origin: 50% 100%; transition: scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1), translate 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }   /* scale/translate, not transform: the fab-in animation holds transform */
+html.in-cms[data-theme] body.rail-hover:has(.app.app-mode.drawer-closed) .bot-fab { scale: 1.18; translate: 0 -2px; }
+
+/* The app's chat drawer matches UpKeep's Lumen drawer (app/components/ranger/LumenDrawer.tsx): 14px messages, and a one-line composer
+   (message + send; attachment and voice are left out) */
+html.in-cms[data-theme] #app.app-mode .un-msg { font-size: var(--font-size-base, 14px); line-height: 22px; }
+html.in-cms[data-theme] #app.app-mode .chatbar { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 0; padding: 8px; border-radius: var(--radius-sm); }
+html.in-cms[data-theme] #app.app-mode .chatbar .field { flex: 1; min-width: 0; padding: 0; }
+html.in-cms[data-theme] #app.app-mode .chatbar textarea { height: 24px; min-height: 0; max-height: 24px; overflow: hidden; resize: none; padding: 0 4px; font-size: var(--font-size-base, 14px); line-height: 24px; }
+html.in-cms[data-theme] #app.app-mode .chatbar .tabhint { display: none; }
+html.in-cms[data-theme] #app.app-mode .chatbar .bar-row { display: flex; padding: 0; margin: 0; }
+html.in-cms[data-theme] #app.app-mode .chatbar .bar-row > button,
+html.in-cms[data-theme] #app.app-mode .chatbar .bar-row .right > button:not(.un-icon-btn--send) { display: none; }
+
+/* The top strip of an open app shows UpKeep's shared page background (the glow behind the top bar), not a panel of its own. */
+html.in-cms.drawer-full[data-theme] #app.app-mode .appview { background: transparent; }
+html.in-cms[data-theme] .backdrop { display: none; }
+
+/* The drawer's header shows just the close arrow (same as UpKeep's Lumen drawer): the name stays for screen readers only */
+html.in-cms[data-theme] #app.app-mode .drawer-head .aname { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html.in-cms[data-theme] #app.app-mode .drawer-head { justify-content: flex-end; }

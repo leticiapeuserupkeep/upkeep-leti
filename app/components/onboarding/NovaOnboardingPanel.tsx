@@ -52,7 +52,7 @@ export function NovaOnboardingPanel({
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`max-w-[85%] rounded-[var(--radius-lg)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-sm)] leading-5 ${
+            className={`max-w-[85%] rounded-[var(--radius-xs)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-sm)] leading-5 ${
               m.role === 'nova'
                 ? 'self-start bg-[var(--color-neutral-3)] text-[var(--color-neutral-11)]'
                 : 'self-end bg-[var(--color-accent-9)] text-white'
@@ -72,7 +72,7 @@ export function NovaOnboardingPanel({
             onKeyDown={handleKeyDown}
             placeholder={inputPlaceholder}
             rows={1}
-            className="flex-1 resize-none rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none placeholder:text-[var(--color-neutral-7)] hover:border-[var(--color-accent-7)] focus:border-[var(--color-accent-7)] transition-colors duration-[var(--duration-fast)]"
+            className="flex-1 resize-none rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-[var(--space-md)] py-[var(--space-sm)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none placeholder:text-[var(--color-neutral-7)] hover:border-[var(--color-accent-7)] focus:border-[var(--color-accent-7)] transition-colors duration-[var(--duration-fast)]"
           />
           <IconButton label="Send" variant="primary" size="md" onClick={() => onSend?.()} disabled={!inputValue.trim()}>
             <ArrowUp size={16} />

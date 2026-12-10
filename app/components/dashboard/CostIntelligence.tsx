@@ -78,7 +78,7 @@ export function CostIntelligence({ lines }: CostIntelligenceProps) {
             return (
               <div key={line.id} className="flex items-center gap-3">
                 <div
-                  className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-lg)] shrink-0"
+                  className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-xs)] shrink-0"
                   style={{ backgroundColor: `color-mix(in srgb, ${segColor} 12%, transparent)` }}
                 >
                   <Icon size={18} style={{ color: segColor }} />

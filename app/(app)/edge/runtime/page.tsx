@@ -131,7 +131,7 @@ export default function RuntimePage() {
             Export
           </Button>
           {/* Search */}
-          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
+          <div className="flex items-center gap-[var(--space-xs)] px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
             <Search size={14} className="text-[var(--color-neutral-7)] shrink-0" />
             <input
               type="text"
@@ -146,7 +146,7 @@ export default function RuntimePage() {
           <div className="relative">
             <button
               onClick={() => setShowDatePicker((v) => !v)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
             >
               <Calendar size={14} className="text-[var(--color-neutral-7)]" />
               {period === 'custom'
@@ -158,13 +158,13 @@ export default function RuntimePage() {
             {showDatePicker && (
               <>
                 <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setShowDatePicker(false)} />
-                <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
+                <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
                   <div className="flex flex-col gap-0.5 mb-[var(--space-sm)]">
                     {rangePresets.map((p) => (
                       <button
                         key={p.key}
                         onClick={() => { setPeriod(p.key); setShowDatePicker(false) }}
-                        className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
+                        className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-legacy-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
                           period === p.key
                             ? 'bg-[var(--color-accent-1)] text-[var(--color-accent-9)]'
                             : 'text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'
@@ -186,14 +186,14 @@ export default function RuntimePage() {
                         type="date"
                         value={dateFrom}
                         onChange={(e) => setDateFrom(e.target.value)}
-                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                       />
                       <span className="text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)]">to</span>
                       <input
                         type="date"
                         value={dateTo}
                         onChange={(e) => setDateTo(e.target.value)}
-                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                        className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                       />
                     </div>
                     <Button variant="primary" size="sm" className="w-full mt-[var(--space-sm)]" onClick={() => { setPeriod('custom'); setShowDatePicker(false) }}>
@@ -216,7 +216,7 @@ export default function RuntimePage() {
         <div className="flex items-center gap-[var(--space-xs)]">
           <button
             onClick={() => setStatusFilter(statusFilter === 'connected' ? 'all' : 'connected')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-lg)] border text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-xs)] border text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] ${
               statusFilter === 'connected'
                 ? 'bg-[var(--color-accent-1)] border-[var(--color-accent-4)] text-[var(--color-accent-11)]'
                 : 'bg-[var(--surface-primary)] border-[var(--border-default)] text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'
@@ -226,12 +226,12 @@ export default function RuntimePage() {
             Status: Connected
             <ChevronDown size={13} />
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]">
             <MapPin size={13} />
             Location
             <ChevronDown size={13} />
           </button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]">
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]">
             <Box size={13} />
             Asset
             <ChevronDown size={13} />
@@ -251,7 +251,7 @@ export default function RuntimePage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortBy)}
-              className="appearance-none pl-8 pr-7 py-1.5 rounded-[var(--radius-lg)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer outline-none bg-transparent"
+              className="appearance-none pl-8 pr-7 py-1.5 rounded-[var(--radius-xs)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] cursor-pointer outline-none bg-transparent"
             >
               <option value="hours_desc">Most Hours</option>
               <option value="hours_asc">Least Hours</option>
@@ -379,14 +379,14 @@ export default function RuntimePage() {
 
       {/* Floating selection banner */}
       {selectedIds.size > 0 && (
-        <div className="sticky bottom-6 z-[var(--z-sticky)] flex items-center gap-4 px-5 py-3 rounded-[var(--radius-xl)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-lg)] mx-auto w-fit">
+        <div className="sticky bottom-6 z-[var(--z-sticky)] flex items-center gap-4 px-5 py-3 rounded-[var(--radius-sm)] bg-[var(--color-neutral-12)] text-white shadow-[var(--shadow-lg)] mx-auto w-fit">
           <span className="text-[length:var(--font-size-base)] font-medium whitespace-nowrap">
             {selectedIds.size} Sensor{selectedIds.size !== 1 ? 's' : ''} selected
           </span>
           <div className="w-px h-5 bg-white/20" />
           <button
             onClick={allSelected ? deselectAll : selectAll}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] bg-white/10 hover:bg-white/20 text-[length:var(--font-size-base)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)]"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-legacy-md)] bg-white/10 hover:bg-white/20 text-[length:var(--font-size-base)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)]"
           >
             {allSelected ? (
               <><CheckSquare size={14} /> Deselect all</>
@@ -396,7 +396,7 @@ export default function RuntimePage() {
           </button>
           <button
             onClick={() => { setEditSensorId([...selectedIds][0]); setShowEditModal(true) }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] bg-white/10 hover:bg-white/20 text-[length:var(--font-size-base)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)]"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-legacy-md)] bg-white/10 hover:bg-white/20 text-[length:var(--font-size-base)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)]"
           >
             <Pencil size={14} />
             Edit

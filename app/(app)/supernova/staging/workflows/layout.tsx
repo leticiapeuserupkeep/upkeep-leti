@@ -80,7 +80,7 @@ function WorkflowRailItem({
     <button
       type="button"
       onClick={() => onNavigate(wf.id)}
-      className={`mb-1.5 flex w-full items-center gap-3 rounded-[var(--radius-lg)] text-left transition-colors duration-[var(--duration-fast)] last:mb-0 ${
+      className={`mb-1.5 flex w-full items-center gap-3 rounded-[var(--radius-xs)] text-left transition-colors duration-[var(--duration-fast)] last:mb-0 ${
         collapsed ? 'justify-center px-0 py-1' : 'px-3 py-2.5'
       } ${
         selected
@@ -169,7 +169,7 @@ export default function WorkflowsLayout({ children }: { children: React.ReactNod
               <button
                 type="button"
                 onClick={() => router.push('/supernova/staging/workflows/new')}
-                className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-accent-9)] text-white hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-legacy-md)] bg-[var(--color-accent-9)] text-white hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer"
                 aria-label="New workflow"
               >
                 <Plus size={16} aria-hidden />
@@ -188,7 +188,7 @@ export default function WorkflowsLayout({ children }: { children: React.ReactNod
             <button
               type="button"
               onClick={() => router.push('/supernova/staging/workflows/new')}
-              className={`mb-1.5 flex w-full items-center gap-3 rounded-[var(--radius-lg)] text-left transition-colors ${
+              className={`mb-1.5 flex w-full items-center gap-3 rounded-[var(--radius-xs)] text-left transition-colors ${
                 railCollapsed ? 'justify-center px-0 py-1' : 'px-3 py-2.5'
               } border border-[var(--color-accent-7)] bg-[var(--color-accent-1)] shadow-[var(--shadow-xs)]`}
             >
@@ -225,7 +225,7 @@ export default function WorkflowsLayout({ children }: { children: React.ReactNod
               <button
                 type="button"
                 onClick={() => setArchivedOpen((o) => !o)}
-                className="flex w-full items-center gap-1.5 px-2 py-1.5 rounded-[var(--radius-md)] text-left hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer group"
+                className="flex w-full items-center gap-1.5 px-2 py-1.5 rounded-[var(--radius-legacy-md)] text-left hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer group"
               >
                 <Archive size={12} className="text-[var(--color-neutral-6)] shrink-0" aria-hidden />
                 <span className="flex-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-neutral-6)]">
@@ -246,7 +246,7 @@ export default function WorkflowsLayout({ children }: { children: React.ReactNod
                     return (
                       <div
                         key={aw.id}
-                        className="flex items-center gap-3 px-3 py-2 rounded-[var(--radius-lg)] border border-transparent opacity-60 hover:opacity-80 hover:bg-[var(--color-neutral-2)] transition-all cursor-pointer"
+                        className="flex items-center gap-3 px-3 py-2 rounded-[var(--radius-xs)] border border-transparent opacity-60 hover:opacity-80 hover:bg-[var(--color-neutral-2)] transition-all cursor-pointer"
                       >
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-neutral-3)] border border-[var(--color-neutral-5)]">
                           <Icon size={13} className="text-[var(--color-neutral-7)]" aria-hidden />

@@ -12,7 +12,7 @@ interface ModalProps {
   /** Fixes the dialog's height instead of sizing to content — for a flow
    * with several steps of varying length that shouldn't visibly resize. */
   height?: string
-  /** Overrides the default var(--radius-2xl) corner radius. */
+  /** Overrides the default var(--radius-md) corner radius. */
   radius?: string
   /**
    * Accessible name for modals that render their own heading instead of
@@ -29,14 +29,14 @@ export function Modal({ open, onOpenChange, children, maxWidth = '480px', height
         <Dialog.Overlay className="modal-overlay fixed inset-0 z-[var(--z-overlay)] bg-black/40" />
         <Dialog.Content
           className="modal-content fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[var(--z-modal)] w-[calc(100%-32px)] max-h-[calc(100dvh-48px)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-xl)] focus:outline-none flex flex-col overflow-visible"
-          style={{ maxWidth, height, borderRadius: radius ?? 'var(--radius-2xl)' }}
+          style={{ maxWidth, height, borderRadius: radius ?? 'var(--radius-md)' }}
         >
           {srTitle && <Dialog.Title className="sr-only">{srTitle}</Dialog.Title>}
           {/* Matches the content cap above so short screens give the body as much
               room as possible instead of squeezing it into 85vh. */}
           <div
             className={`flex flex-col overflow-hidden max-h-[calc(100dvh-48px)] ${height ? 'h-full' : ''}`}
-            style={{ borderRadius: radius ?? 'var(--radius-2xl)' }}
+            style={{ borderRadius: radius ?? 'var(--radius-md)' }}
           >
             {children}
           </div>

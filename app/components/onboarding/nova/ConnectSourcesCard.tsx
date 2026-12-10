@@ -93,12 +93,12 @@ export function ConnectSourcesCard({ connected, onConnect, onContinue, locked, o
           return (
             <div
               key={source.id}
-              className={`flex items-center gap-2 rounded-[var(--radius-xl)] border p-3 transition-colors duration-[var(--duration-normal)] nova-enter ${
+              className={`flex items-center gap-2 rounded-[var(--radius-sm)] border p-3 transition-colors duration-[var(--duration-normal)] nova-enter ${
                 isConnected ? 'border-[var(--color-success-border)] bg-[var(--color-success-light)]' : 'border-[var(--border-default)] bg-[var(--surface-primary)]'
               }`}
               style={{ animationDelay: `${i * 80}ms` }}
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
                 <Image src={source.logo} alt="" width={18} height={18} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
@@ -127,8 +127,8 @@ export function ConnectSourcesCard({ connected, onConnect, onContinue, locked, o
           )
         })}
         {extraApps.map(app => (
-          <div key={app.id} className="flex items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--color-success-border)] bg-[var(--color-success-light)] p-3 nova-enter">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+          <div key={app.id} className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-success-border)] bg-[var(--color-success-light)] p-3 nova-enter">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
               <Image src={app.logo} alt="" width={18} height={18} />
             </span>
             <span className="min-w-0 flex-1 truncate text-[length:var(--font-size-base)] font-semibold text-[var(--color-neutral-12)]">{app.name}</span>
@@ -142,10 +142,10 @@ export function ConnectSourcesCard({ connected, onConnect, onContinue, locked, o
           <button
             type="button"
             onClick={() => setCatalogOpen(true)}
-            className="group flex items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
+            className="group flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3 text-left transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-5)] hover:bg-[var(--color-accent-1)] cursor-pointer nova-enter"
             style={{ animationDelay: `${sources.length * 80}ms` }}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-[var(--color-neutral-10)]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-[var(--color-neutral-10)]">
               <LayoutGrid size={16} />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
@@ -185,7 +185,7 @@ export function ConnectSourcesCard({ connected, onConnect, onContinue, locked, o
             <ModalHeader title={`Connect ${consentFor.name} to Nova`} description={consentFor.description} />
             <ModalBody className="flex flex-col gap-2">
               <span className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)]">Nova can read:</span>
-              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
+              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xs)] border border-[var(--border-subtle)]">
                 {consentFor.access.map(a => (
                   <li key={a} className="flex items-center justify-between gap-3 px-3 py-2.5 text-[length:var(--font-size-base)] text-[var(--color-neutral-11)]">
                     {a}

@@ -42,7 +42,7 @@ export function DateRangePicker({
     <div className={`relative ${className}`}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
       >
         <Calendar size={14} className="text-[var(--color-neutral-7)]" />
         {activeLabel}
@@ -52,13 +52,13 @@ export function DateRangePicker({
       {open && (
         <>
           <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
+          <div className="absolute right-0 top-full mt-1 z-[var(--z-modal)] min-w-[200px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] p-[var(--space-sm)] pb-4 dropdown-animate">
             <div className="flex flex-col gap-0.5 mb-[var(--space-sm)]">
               {presets.map((p) => (
                 <button
                   key={p.key}
                   onClick={() => { onPresetChange(p.key); setOpen(false) }}
-                  className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
+                  className={`text-left px-[var(--space-sm)] py-[var(--space-xs)] rounded-[var(--radius-legacy-md)] text-[length:var(--font-size-sm)] font-medium cursor-pointer transition-colors duration-[var(--duration-fast)] whitespace-nowrap ${
                     activePreset === p.key
                       ? 'bg-[var(--color-accent-1)] text-[var(--color-accent-9)]'
                       : 'text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)]'
@@ -80,14 +80,14 @@ export function DateRangePicker({
                   type="date"
                   value={dateFrom}
                   onChange={(e) => onDateFromChange(e.target.value)}
-                  className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                  className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                 />
                 <span className="text-[length:var(--font-size-xs)] text-[var(--color-neutral-7)]">to</span>
                 <input
                   type="date"
                   value={dateTo}
                   onChange={(e) => onDateToChange(e.target.value)}
-                  className="flex-1 px-2 py-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
+                  className="flex-1 px-2 py-1.5 rounded-[var(--radius-legacy-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] outline-none"
                 />
               </div>
               <Button variant="primary" size="sm" className="w-full mt-[var(--space-sm)]" onClick={() => { onApplyCustom(); setOpen(false) }}>

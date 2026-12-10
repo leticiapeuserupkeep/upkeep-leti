@@ -675,7 +675,7 @@
       });
 
       var shadow = new THREE.Mesh(geo('blob', function () { return new THREE.PlaneGeometry(2.6, 2.6); }), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }));
-      shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.6; group.add(shadow);
+      shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.6; shadow.visible = !opts.noShadow; group.add(shadow);
 
       var wakeT = 0, seen = false, sl = 0, tx = 0, ty = 0, hopY = 0, hopV = 0, squash = 0, squashV = 0, waveT = -1, blinkT = 0, nextBlink = 1 + Math.random() * 3, phase = Math.random() * 6.28, amp = reduce ? 0.3 : 1;
       return {

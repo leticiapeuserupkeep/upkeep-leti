@@ -66,7 +66,7 @@ export function PlansModal({ open, onOpenChange }: { open: boolean; onOpenChange
             </div>
 
             {/* Annual / Monthly */}
-            <div className="flex rounded-[var(--radius-xl)] bg-[var(--color-neutral-4)] p-1" role="radiogroup" aria-label="Billing period">
+            <div className="flex rounded-[var(--radius-sm)] bg-[var(--color-neutral-4)] p-1" role="radiogroup" aria-label="Billing period">
               {(['annual', 'monthly'] as const).map(b => (
                 <button
                   key={b}
@@ -74,7 +74,7 @@ export function PlansModal({ open, onOpenChange }: { open: boolean; onOpenChange
                   role="radio"
                   aria-checked={billing === b}
                   onClick={() => setBilling(b)}
-                  className={`h-9 w-[180px] rounded-[var(--radius-lg)] text-[length:var(--font-size-base)] font-medium capitalize transition-colors cursor-pointer ${
+                  className={`h-9 w-[180px] rounded-[var(--radius-xs)] text-[length:var(--font-size-base)] font-medium capitalize transition-colors cursor-pointer ${
                     billing === b ? 'bg-[var(--surface-primary)] text-[var(--color-neutral-12)] shadow-[var(--shadow-sm)]' : 'text-[var(--color-neutral-11)] hover:text-[var(--color-neutral-12)]'
                   }`}
                 >
@@ -98,12 +98,12 @@ export function PlansModal({ open, onOpenChange }: { open: boolean; onOpenChange
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(plan.id) } }}
                     // Hover previews choosing it: blue border, blue CTA, a slight lift,
                     // and what it would drop slides in.
-                    className={`group/plan relative flex cursor-pointer flex-col rounded-[var(--radius-xl)] outline-none focus-visible:border-[var(--color-accent-9)] border bg-[var(--surface-primary)] p-4 border-[var(--border-default)] transition-[scale,translate,border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:z-10 hover:-translate-y-2 hover:scale-[1.05] hover:border-[var(--color-accent-9)] hover:shadow-[0_24px_48px_-12px_rgba(31,45,92,0.25)] ${
+                    className={`group/plan relative flex cursor-pointer flex-col rounded-[var(--radius-sm)] outline-none focus-visible:border-[var(--color-accent-9)] border bg-[var(--surface-primary)] p-4 border-[var(--border-default)] transition-[scale,translate,border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:z-10 hover:-translate-y-2 hover:scale-[1.05] hover:border-[var(--color-accent-9)] hover:shadow-[0_24px_48px_-12px_rgba(31,45,92,0.25)] ${
                       isRec ? 'hover:bg-[var(--color-accent-1)]' : ''
                     }`}
                   >
                     {isRec && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[var(--radius-sm)] bg-[var(--color-accent-9)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[var(--radius-2xs)] bg-[var(--color-accent-9)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
                         Recommended
                       </span>
                     )}
@@ -158,13 +158,13 @@ export function PlansModal({ open, onOpenChange }: { open: boolean; onOpenChange
         {/* Picking a smaller plan than what the trial used: say exactly what goes. */}
         {pending && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/20 p-6 nova-enter" onClick={() => setPending(null)}>
-            <div role="alertdialog" aria-label={`Switch to ${planById(pending).name}?`} onClick={e => e.stopPropagation()} className="flex w-full max-w-[440px] flex-col gap-4 rounded-[var(--radius-2xl)] bg-[var(--surface-primary)] p-6 shadow-[var(--shadow-xl)]">
+            <div role="alertdialog" aria-label={`Switch to ${planById(pending).name}?`} onClick={e => e.stopPropagation()} className="flex w-full max-w-[440px] flex-col gap-4 rounded-[var(--radius-md)] bg-[var(--surface-primary)] p-6 shadow-[var(--shadow-xl)]">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-warning-light)] text-[var(--color-warning)]"><AlertTriangle size={18} /></span>
               <div className="flex flex-col gap-1">
                 <h3 className="text-[length:var(--font-size-lg)] font-semibold text-[var(--color-neutral-12)]">Switch to {planById(pending).name}?</h3>
                 <p className="text-[length:var(--font-size-base)] text-[var(--color-neutral-10)]">Your team made these during the trial. {planById(pending).name} doesn’t include them, so they’ll be lost:</p>
               </div>
-              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xl)] border border-[var(--border-subtle)]">
+              <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-[var(--radius-sm)] border border-[var(--border-subtle)]">
                 {pendingLosses.map(l => (
                   <li key={l.feature} className="flex items-center justify-between gap-3 px-3 py-2.5 text-[length:var(--font-size-base)]">
                     <span className="font-medium text-[var(--color-neutral-12)]">{formatUsage(l.feature, l.count)} will be lost</span>

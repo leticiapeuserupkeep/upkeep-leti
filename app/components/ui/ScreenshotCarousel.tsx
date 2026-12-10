@@ -27,7 +27,7 @@ export function ScreenshotCarousel({
 
   return (
     <div className={`relative ${className}`}>
-      <div className="relative rounded-[var(--radius-xl)] overflow-hidden" style={{ height }}>
+      <div className="relative rounded-[var(--radius-sm)] overflow-hidden" style={{ height }}>
         <div
           className="flex h-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-default)]"
           style={{ transform: `translateX(-${index * 100}%)` }}
@@ -41,7 +41,7 @@ export function ScreenshotCarousel({
           ) : (
             <>
               <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-2 p-5">
+                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-2 p-5">
                   <div className="grid grid-cols-3 gap-2 flex-1">
                     <div className="rounded bg-[var(--color-neutral-4)]" />
                     <div className="rounded" style={{ backgroundColor: `${accentColor}20` }} />
@@ -51,7 +51,7 @@ export function ScreenshotCarousel({
                 </div>
               </div>
               <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-2 p-5">
+                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-2 p-5">
                   {Array.from({ length: 4 }).map((_, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded bg-[var(--color-neutral-4)] shrink-0" />
@@ -61,7 +61,7 @@ export function ScreenshotCarousel({
                 </div>
               </div>
               <div className="flex items-center justify-center min-w-full h-full px-[var(--space-2xl)] py-[var(--space-lg)]" style={{ backgroundColor: accentColor }}>
-                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-lg)] bg-white/90 flex flex-col gap-3 p-5">
+                <div className="w-full max-w-[600px] h-full rounded-[var(--radius-xs)] bg-white/90 flex flex-col gap-3 p-5">
                   <div className="h-5 w-2/3 rounded bg-[var(--color-neutral-4)]" />
                   <div className="h-3 w-full rounded bg-[var(--color-neutral-4)]" />
                   <div className="flex gap-2 flex-1">

@@ -206,7 +206,7 @@ export function AttentionQueue({ onOpenChat }: AttentionQueueProps) {
             return (
               <div
                 key={item.id}
-                className={`rounded-l-none rounded-r-[var(--radius-2xl)] border border-l-[3px] ${badge.border} bg-[var(--surface-primary)] transition-all duration-200 ${
+                className={`rounded-l-none rounded-r-[var(--radius-md)] border border-l-[3px] ${badge.border} bg-[var(--surface-primary)] transition-all duration-200 ${
                   isExpanded ? 'border-[var(--border-default)] ring-2 ring-[#d1d5db] shadow-[0_4px_24px_rgba(0,0,0,0.08)]' : 'border-[var(--border-default)] hover:shadow-md'
                 }`}
               >

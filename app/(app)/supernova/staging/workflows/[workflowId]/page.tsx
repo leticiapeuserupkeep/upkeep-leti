@@ -94,7 +94,7 @@ function TypingBubble() {
       <div className="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-[var(--color-neutral-3)] flex items-center justify-center">
         <SuperNovaStagingOrb size="sm" />
       </div>
-      <div className="rounded-[var(--radius-xl)] rounded-tl-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 shadow-[var(--shadow-xs)]">
+      <div className="rounded-[var(--radius-sm)] rounded-tl-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 shadow-[var(--shadow-xs)]">
         <div className="flex items-center gap-1 h-4">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-neutral-6)] animate-bounce" style={{ animationDelay: '0ms', animationDuration: '900ms' }} />
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-neutral-6)] animate-bounce" style={{ animationDelay: '180ms', animationDuration: '900ms' }} />
@@ -135,7 +135,7 @@ function StepNode({ step, index, isLast }: {
       <div className={`flex-1 min-w-0 pb-4 ${isLast ? 'pb-0' : ''}`}>
         <button type="button" onClick={() => setExpanded((p) => !p)} className="w-full text-left">
           <div className="flex items-start gap-2 flex-wrap">
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[var(--radius-sm)] shrink-0 mt-0.5"
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[var(--radius-2xs)] shrink-0 mt-0.5"
               style={{ color: meta.color, background: meta.bg }}>
               {index + 1} · {meta.label}
             </span>
@@ -158,7 +158,7 @@ function StepNode({ step, index, isLast }: {
                 {step.branches.map((b, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <ArrowRight size={11} className="text-[var(--color-neutral-6)] shrink-0" aria-hidden />
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-[var(--radius-sm)]"
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-[var(--radius-2xs)]"
                       style={{ color: meta.color, background: meta.bg }}>{b.label}</span>
                   </div>
                 ))}
@@ -176,9 +176,9 @@ function CloseConfirmOverlay({ onConfirm, onCancel }: { onConfirm: () => void; o
   return (
     <div className="absolute inset-0 z-20 flex items-center justify-center p-5 sn-fade-in"
       style={{ background: 'color-mix(in srgb, var(--surface-primary) 85%, transparent)', backdropFilter: 'blur(6px)' }}>
-      <div className="w-full max-w-[272px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] overflow-hidden">
+      <div className="w-full max-w-[272px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] overflow-hidden">
         <div className="px-5 pt-5 pb-4 flex flex-col items-start gap-3">
-          <div className="w-9 h-9 rounded-[var(--radius-lg)] bg-[var(--color-neutral-3)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-[var(--radius-xs)] bg-[var(--color-neutral-3)] flex items-center justify-center">
             <AlertTriangle size={17} className="text-[var(--color-neutral-9)]" aria-hidden />
           </div>
           <div className="flex flex-col gap-1">
@@ -191,11 +191,11 @@ function CloseConfirmOverlay({ onConfirm, onCancel }: { onConfirm: () => void; o
         <div className="h-px bg-[var(--border-default)]" />
         <div className="px-4 py-3.5 flex flex-col gap-2">
           <button type="button" onClick={onConfirm}
-            className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[var(--radius-lg)] bg-[var(--color-neutral-12)] text-[var(--color-neutral-1)] text-[length:var(--font-size-sm)] font-semibold hover:opacity-85 transition-opacity cursor-pointer">
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[var(--radius-xs)] bg-[var(--color-neutral-12)] text-[var(--color-neutral-1)] text-[length:var(--font-size-sm)] font-semibold hover:opacity-85 transition-opacity cursor-pointer">
             Discard &amp; close
           </button>
           <button type="button" onClick={onCancel}
-            className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
             Keep editing
           </button>
         </div>
@@ -365,7 +365,7 @@ export default function WorkflowDetailPage() {
         <ModalBody className="!pt-6 !pb-5">
           <div className="flex flex-col gap-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[color-mix(in_srgb,var(--color-error)_12%,transparent)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-xs)] bg-[color-mix(in_srgb,var(--color-error)_12%,transparent)]">
                 <Trash2 size={18} className="text-[var(--color-error)]" aria-hidden />
               </div>
               <div className="flex flex-col gap-1 min-w-0 pt-0.5">
@@ -412,7 +412,7 @@ export default function WorkflowDetailPage() {
           <button
             type="button"
             onClick={() => router.push('/supernova/staging')}
-            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)] shrink-0"
+            className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)] shrink-0"
             aria-label="Back to Workflows"
           >
             <ArrowLeft size={18} className="text-[var(--color-neutral-7)]" aria-hidden />
@@ -427,7 +427,7 @@ export default function WorkflowDetailPage() {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 cursor-pointer rounded-[var(--radius-md)] hover:opacity-75 transition-opacity focus-visible:outline-none"
+                  className="inline-flex items-center gap-1 cursor-pointer rounded-[var(--radius-legacy-md)] hover:opacity-75 transition-opacity focus-visible:outline-none"
                   aria-label={`Workflow status: ${currentStatus}. Click to change.`}
                 >
                   <StatusBadge status={currentStatus} />
@@ -509,7 +509,7 @@ export default function WorkflowDetailPage() {
               {/* Assigned agent */}
               <div
                 onClick={() => handleEditWithOption(assignOption)}
-                className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card"
+                className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card"
               >
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)] mb-1">Assigned agent</p>
                 <div className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] group-hover/meta-card:text-[var(--color-accent-10)]">
@@ -530,7 +530,7 @@ export default function WorkflowDetailPage() {
               </div>
 
               {/* Trigger */}
-              <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3">
+              <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)] mb-1">Trigger</p>
                 <div className="text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)]">
                   <TriggerChip type={wf.triggerType} />
@@ -541,7 +541,7 @@ export default function WorkflowDetailPage() {
               {/* Total runs */}
               <div
                 onClick={wf.runHistory.length > 0 ? () => setHistoryModalOpen(true) : undefined}
-                className={`rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 ${wf.runHistory.length > 0 ? 'cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card' : ''}`}
+                className={`rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 ${wf.runHistory.length > 0 ? 'cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card' : ''}`}
               >
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)] mb-1">Total runs</p>
                 <div className={`text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] ${wf.runHistory.length > 0 ? 'group-hover/meta-card:text-[var(--color-accent-10)]' : ''}`}>
@@ -555,7 +555,7 @@ export default function WorkflowDetailPage() {
               {/* Last run */}
               <div
                 onClick={wf.runHistory.length > 0 ? () => setHistoryModalOpen(true) : undefined}
-                className={`rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 ${wf.runHistory.length > 0 ? 'cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card' : ''}`}
+                className={`rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-3 ${wf.runHistory.length > 0 ? 'cursor-pointer hover:border-[var(--color-accent-6)] hover:bg-[var(--color-accent-1)] transition-colors group/meta-card' : ''}`}
               >
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-neutral-7)] mb-1">Last run</p>
                 <div className={`text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] ${wf.runHistory.length > 0 ? 'group-hover/meta-card:text-[var(--color-accent-10)]' : ''}`}>
@@ -586,7 +586,7 @@ export default function WorkflowDetailPage() {
             </div>
 
             {/* Workflow graph */}
-            <div className="rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
+            <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] overflow-hidden">
               <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[var(--border-subtle)]">
                 <GitBranch size={15} className="text-[var(--color-neutral-7)] shrink-0" aria-hidden />
                 <span className="text-[length:var(--font-size-sm)] font-semibold text-[var(--color-neutral-11)]">Workflow steps</span>
@@ -627,7 +627,7 @@ export default function WorkflowDetailPage() {
             <button
               type="button"
               onClick={handleCloseRequest}
-              className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-lg)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
+              className="flex items-center justify-center w-7 h-7 rounded-[var(--radius-xs)] text-[var(--color-neutral-7)] hover:bg-[var(--color-neutral-3)] hover:text-[var(--color-neutral-11)] transition-colors cursor-pointer"
               aria-label="Close edit panel"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
@@ -646,7 +646,7 @@ export default function WorkflowDetailPage() {
                       <SuperNovaStagingOrb size="sm" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="rounded-[var(--radius-xl)] rounded-tl-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)]">
+                      <div className="rounded-[var(--radius-sm)] rounded-tl-[var(--radius-2xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3.5 py-3 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-11)] shadow-[var(--shadow-xs)]">
                         {m.text}
                       </div>
                     </div>
@@ -655,7 +655,7 @@ export default function WorkflowDetailPage() {
 
                 {m.role === 'user' && (
                   <div className="flex justify-end sn-fade-in">
-                    <div className="max-w-[85%] rounded-[var(--radius-xl)] rounded-tr-[var(--radius-sm)] bg-[var(--color-neutral-4)] px-3.5 py-2.5 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-12)]">
+                    <div className="max-w-[85%] rounded-[var(--radius-sm)] rounded-tr-[var(--radius-2xs)] bg-[var(--color-neutral-4)] px-3.5 py-2.5 text-[length:var(--font-size-sm)] leading-relaxed text-[var(--color-neutral-12)]">
                       {m.text}
                     </div>
                   </div>
@@ -690,7 +690,7 @@ export default function WorkflowDetailPage() {
                               }, 600)
                             }, 900)
                           }}
-                          className="flex items-center justify-between gap-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-accent-1)] hover:border-[var(--color-accent-4)] transition-colors cursor-pointer group/edit-opt"
+                          className="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-11)] hover:bg-[var(--color-accent-1)] hover:border-[var(--color-accent-4)] transition-colors cursor-pointer group/edit-opt"
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <Icon size={13} className="text-[var(--color-neutral-7)] group-hover/edit-opt:text-[var(--color-accent-9)] shrink-0 transition-colors" aria-hidden />
@@ -717,7 +717,7 @@ export default function WorkflowDetailPage() {
                             window.setTimeout(() => setChatOpen(false), 1800)
                           }, 300)
                         }}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-[var(--radius-lg)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-semibold hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
+                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-[var(--radius-xs)] bg-[var(--color-accent-9)] text-white text-[length:var(--font-size-sm)] font-semibold hover:bg-[var(--color-accent-10)] transition-colors cursor-pointer">
                         <CheckCircle2 size={13} aria-hidden /> Apply changes
                       </button>
                       <button type="button"
@@ -727,7 +727,7 @@ export default function WorkflowDetailPage() {
                             setMessages((prev) => [...prev, { id: `a-cancel-${Date.now()}`, role: 'assistant', text: 'No problem — nothing was changed. Want to try something else?' }])
                           }, 300)
                         }}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
+                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] font-medium text-[var(--color-neutral-9)] hover:bg-[var(--color-neutral-3)] transition-colors cursor-pointer">
                         Cancel
                       </button>
                     </div>
@@ -751,7 +751,7 @@ export default function WorkflowDetailPage() {
 
           {/* Composer */}
           <div className="shrink-0 border-t border-[var(--border-default)] px-3 py-3">
-            <div className="flex items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
+            <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 shadow-[var(--shadow-xs)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] focus-within:border-[var(--color-accent-7)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent-9)_14%,transparent)]">
               <textarea
                 ref={composerRef}
                 value={draft}

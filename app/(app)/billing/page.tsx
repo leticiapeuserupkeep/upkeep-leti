@@ -159,7 +159,7 @@ function MonthSelector({
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 h-8 px-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
+        className="flex items-center gap-1.5 h-8 px-3 rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[length:var(--font-size-sm)] text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-colors duration-[var(--duration-fast)] cursor-pointer"
       >
         <Calendar size={14} className="text-[var(--color-neutral-8)]" />
         {current}
@@ -170,7 +170,7 @@ function MonthSelector({
         <>
           <div className="fixed inset-0 z-[var(--z-dropdown)]" onClick={() => setOpen(false)} />
           <div
-            className="absolute right-0 top-full mt-1 z-[var(--z-dropdown)] min-w-[180px] rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 overflow-hidden"
+            className="absolute right-0 top-full mt-1 z-[var(--z-dropdown)] min-w-[180px] rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-primary)] shadow-[var(--shadow-lg)] py-1 overflow-hidden"
             style={{ animation: 'dropdown-in var(--duration-normal) var(--ease-default) forwards' }}
           >
             {options.map((opt) => {
@@ -214,7 +214,7 @@ function InvoiceRow({ label, delay }: { label: string; delay: number }) {
         {label}
       </span>
       <button
-        className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-all duration-[var(--duration-fast)] cursor-pointer"
+        className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] text-[var(--color-neutral-7)] hover:text-[var(--color-neutral-11)] hover:bg-[var(--color-neutral-3)] transition-all duration-[var(--duration-fast)] cursor-pointer"
         aria-label={`Download ${label} invoice`}
         onClick={(e) => { e.stopPropagation() }}
       >
@@ -278,7 +278,7 @@ export default function BillingPage() {
       >
         <button
           onClick={() => window.dispatchEvent(new CustomEvent('toggle-sidebar'))}
-          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-lg)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
+          className="flex items-center justify-center w-8 h-8 rounded-[var(--radius-xs)] hover:bg-[var(--color-neutral-3)] cursor-pointer transition-colors duration-[var(--duration-fast)]"
           aria-label="Toggle sidebar"
         >
           <PanelLeft size={20} className="text-[color:var(--color-neutral-7)]" />
