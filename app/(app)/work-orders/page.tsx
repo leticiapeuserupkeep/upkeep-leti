@@ -20,40 +20,10 @@ import { IconButton } from '@/app/components/ui/IconButton'
 import { ModuleEmptyState } from '@/app/components/onboarding/ModuleEmptyState'
 import { NovaSidePanel, OPEN_NOVA_PANEL_EVENT } from '@/app/components/onboarding/NovaSidePanel'
 import { setupStore, useSetupState } from '@/app/lib/onboarding/setup-store'
+import { CreateWorkOrderForm } from '@/app/components/work-orders/CreateWorkOrderForm'
+import { woDraft } from '@/app/lib/lumen/workOrderDraft'
+import { SEED_WORK_ORDERS, applyFilter, setWorkOrderFilter, useWorkOrderFilter, type WOCategory, type WOPriority, type WOStatus, type WorkOrderItem } from '@/app/lib/workOrders'
 import { SUGGESTED_WORK_ORDER_CARDS, itemFromPrompt, type ModuleSuggestion } from '@/app/lib/onboarding/nova-onboarding-data'
-
-/* ── Types ── */
-
-type WOStatus = 'Open' | 'In Progress' | 'On Hold' | 'Complete'
-type WOPriority = 'None' | 'Low' | 'Medium' | 'High'
-type WOCategory = 'Preventative' | 'Electrical' | 'Safety' | 'Upgrade' | 'Damage' | 'Inspection'
-
-interface WorkOrderItem {
-  id: string
-  woNumber: string
-  title: string
-  description: string
-  dueDate?: string
-  startDate?: string
-  status: WOStatus
-  priority: WOPriority
-  category: WOCategory
-  hasAlert?: boolean
-}
-
-/* ── Mock Data ── */
-
-/** The list opens with these (not the empty state). New work orders are numbered after them. */
-const INITIAL_WORK_ORDERS: WorkOrderItem[] = [
-  { id: 'wo-seed-1', woNumber: '001', title: 'Replace conveyor belt #3', description: 'Belt shows wear along the left edge', dueDate: 'Dec 12, 2026', startDate: 'Dec 9, 2026', status: 'In Progress', priority: 'High', category: 'Damage', hasAlert: true },
-  { id: 'wo-seed-2', woNumber: '002', title: 'Monthly lubrication – Press 4', description: 'Recurring PM, every 30 days', dueDate: 'Dec 15, 2026', startDate: 'Dec 15, 2026', status: 'Open', priority: 'Medium', category: 'Preventative' },
-  { id: 'wo-seed-3', woNumber: '003', title: 'Inspect fire extinguishers – Building A', description: 'Quarterly safety walkthrough', dueDate: 'Dec 18, 2026', status: 'Open', priority: 'Medium', category: 'Safety' },
-  { id: 'wo-seed-4', woNumber: '004', title: 'Fix hydraulic leak on forklift #2', description: 'Fluid pooling under the mast', dueDate: 'Dec 10, 2026', startDate: 'Dec 8, 2026', status: 'On Hold', priority: 'High', category: 'Damage' },
-  { id: 'wo-seed-5', woNumber: '005', title: 'Replace HVAC filters – Unit 3', description: 'Filter change', dueDate: 'Dec 20, 2026', status: 'Open', priority: 'Low', category: 'Preventative' },
-  { id: 'wo-seed-6', woNumber: '006', title: 'Check panel wiring in Line 2', description: 'Breaker tripped twice this week', dueDate: 'Dec 11, 2026', startDate: 'Dec 9, 2026', status: 'In Progress', priority: 'High', category: 'Electrical' },
-  { id: 'wo-seed-7', woNumber: '007', title: 'Upgrade PLC firmware – Packaging line', description: 'Vendor patch 4.2', dueDate: 'Jan 8, 2027', status: 'Open', priority: 'Low', category: 'Upgrade' },
-  { id: 'wo-seed-8', woNumber: '008', title: 'Replace forklift batteries', description: 'Battery wear is typical for fleet use', dueDate: 'Dec 5, 2026', startDate: 'Dec 2, 2026', status: 'Complete', priority: 'Medium', category: 'Preventative' },
-]
 
 /* ── Status Config ── */
 
@@ -491,7 +461,7 @@ const WO_TEMPLATES: ModuleTemplate[] = [
 
 export default function WorkOrdersPage() {
   // Only what this user (or Nova, during setup) actually created.
-  const [workOrders, setWorkOrders] = useState<WorkOrderItem[]>(INITIAL_WORK_ORDERS)
+  const [workOrders, setWorkOrders] = useState<WorkOrderItem[]>(SEED_WORK_ORDERS)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [showToast, setShowToast] = useState(false)
   const [searchValue, setSearchValue] = useState('')
@@ -552,6 +522,19 @@ export default function WorkOrdersPage() {
     window.setTimeout(() => setHighlightedWoId(null), 4000)
   }, [])
 
+  // Work orders made with the New Work Order form or drafted by Lumen in the chat (even while this page wasn't open) join the list here.
+  useEffect(() => {
+    woDraft.registerCreate(({ item: created }) => {
+      const id = `${created.id}-${Date.now()}`
+      const item: WorkOrderItem = { ...created, id }
+      setWorkOrders(prev => [item, ...prev])
+      setHighlightedWoId(id)
+      setupStore.update(prev => ({ counts: { ...prev.counts, workOrders: prev.counts.workOrders + 1 } }))
+      window.setTimeout(() => setHighlightedWoId(null), 4000)
+    })
+    return () => { woDraft.registerCreate(null) }
+  }, [])
+
   // A suggestion card opens Nova, which creates it there — then it's in the list.
   const [novaRequest, setNovaRequest] = useState<{ text: string; id: number } | null>(null)
   const [templateOpen, setTemplateOpen] = useState(false)
@@ -583,7 +566,10 @@ export default function WorkOrdersPage() {
   const someSelected = selectedIds.size > 0 && !allSelected
   const selectedCount = selectedIds.size
 
-  const filtered = searchValue
+  // A Lumen list card ("on-hold work orders") brings the user here with its filter applied.
+  const listFilter = useWorkOrderFilter()
+  const hasListFilter = Boolean(listFilter.status || listFilter.priority)
+  const searched = searchValue
     ? workOrders.filter(
         (wo) =>
           wo.title.toLowerCase().includes(searchValue.toLowerCase()) ||
@@ -592,6 +578,7 @@ export default function WorkOrdersPage() {
           wo.category.toLowerCase().includes(searchValue.toLowerCase()),
       )
     : workOrders
+  const filtered = applyFilter(searched, listFilter)
 
   const isEmpty = workOrders.length === 0 && !pendingTitle
   const suggestions = SUGGESTED_WORK_ORDER_CARDS.filter(c => !workOrders.some(wo => wo.title === c.title))
@@ -639,15 +626,35 @@ export default function WorkOrdersPage() {
               animation: 'fadeInUp 0.35s var(--ease-default) 0.04s forwards',
             }}
           >
-            <FilterChip active icon={<SlidersHorizontal size={13} />}>
-              Filters (3)
-            </FilterChip>
-            <FilterChip active icon={<Circle size={13} />} onRemove={() => {}}>
-              Status: Open
-            </FilterChip>
-            <FilterChip active icon={<Flag size={13} />} onRemove={() => {}}>
-              Priority: Low
-            </FilterChip>
+            {hasListFilter ? (
+              <>
+                <FilterChip active icon={<SlidersHorizontal size={13} />}>
+                  Filters ({[listFilter.status, listFilter.priority].filter(Boolean).length})
+                </FilterChip>
+                {listFilter.status && (
+                  <FilterChip active icon={<Circle size={13} />} onRemove={() => setWorkOrderFilter({ ...listFilter, status: undefined })}>
+                    Status: {listFilter.status}
+                  </FilterChip>
+                )}
+                {listFilter.priority && (
+                  <FilterChip active icon={<Flag size={13} />} onRemove={() => setWorkOrderFilter({ ...listFilter, priority: undefined })}>
+                    Priority: {listFilter.priority}
+                  </FilterChip>
+                )}
+              </>
+            ) : (
+              <>
+                <FilterChip active icon={<SlidersHorizontal size={13} />}>
+                  Filters (3)
+                </FilterChip>
+                <FilterChip active icon={<Circle size={13} />} onRemove={() => {}}>
+                  Status: Open
+                </FilterChip>
+                <FilterChip active icon={<Flag size={13} />} onRemove={() => {}}>
+                  Priority: Low
+                </FilterChip>
+              </>
+            )}
             <FilterChip hasDropdown icon={<MapPin size={13} />}>
               Location
             </FilterChip>
@@ -851,6 +858,8 @@ export default function WorkOrdersPage() {
           </div>
         </div>
       )}
+
+      <CreateWorkOrderForm />
 
       <ExportModal
         open={showExportModal}

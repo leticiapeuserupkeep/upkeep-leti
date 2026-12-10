@@ -357,3 +357,20 @@ export function LumenChatHeaderActions() {
     </div>
   )
 }
+
+/**
+ * What Lumen can see, as one quiet line right above the composer (where the eye already is, unlike the header): the page beside the
+ * drawer, kept current as the user moves; while Lumen is working on that page it says so and its dot pulses.
+ */
+export function LumenStatusLine({ viewing, working }: { viewing: string | null; working?: string | null }) {
+  if (!viewing && !working) return null
+  return (
+    <p aria-live="polite" className="m-0 mb-[var(--space-xs)] flex items-center gap-1.5 px-1 text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${working ? 'lumen-dot-pulse' : ''}`} style={{ background: '#710bff' }} aria-hidden />
+      {/* keyed, so each change of page or activity fades in */}
+      <span key={working ?? viewing ?? ''} className="lumen-fade-in truncate">
+        {working ?? <>Looking at <span className="font-medium text-[var(--color-text-default)]">{viewing}</span></>}
+      </span>
+    </p>
+  )
+}

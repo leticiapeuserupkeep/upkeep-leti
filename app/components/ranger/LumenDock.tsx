@@ -8,12 +8,11 @@ import { lumen, useLumenConversation, type LumenPanel } from '@/app/lib/lumen/co
 import { useLumenChat, useLumenScroll } from '@/app/components/ranger/LumenConversation'
 import { resultFor } from '@/app/lib/lumen/results'
 import { LumenThread } from '@/app/components/ranger/LumenThread'
-import { LumenComposer, LumenBot, LumenDrawer, LumenHeaderMenu } from '@/app/components/ranger/LumenDrawer'
+import { LumenComposer, LumenBot, LumenDrawer, LumenHeaderMenu, LumenStatusLine } from '@/app/components/ranger/LumenDrawer'
 import { LumenSidePanel } from '@/app/components/ranger/LumenSidePanel'
 import { LumenWelcome } from '@/app/components/ranger/LumenWelcome'
-
-/** The section Lumen last made suggestions for (module-level: the dock outlives page changes, and a remount must not repeat them). */
-let lastAnnounced: string | null = null
+import { useWODraft, woDraft } from '@/app/lib/lumen/workOrderDraft'
+import { allWorkOrders, applyFilter, matchListQuery, setWorkOrderFilter, type WorkOrderFilter, type WorkOrderQuery } from '@/app/lib/workOrders'
 
 /** True while the page itself shows an AI box (anything marked data-ai-composer, e.g. Nova's panel), so Lumen's drawer steps aside. */
 function useAiComposerOnPage() {
@@ -67,6 +66,13 @@ export function LumenDock() {
     if (pathname === '/chat') lumen.markIntroduced()
     wasOnChat.current = pathname === '/chat'
   }, [pathname])
+  // A card that leads to a page (a created work order) opens its page, then shows itself there once the page has arrived
+  // (after the effects above, which close whatever was open on the way).
+  const pendingPanel = useRef<LumenPanel | null>(null)
+  useEffect(() => {
+    const card = pendingPanel.current
+    if (card && pathname === '/work-orders') { pendingPanel.current = null; lumen.openPanel(card) }
+  }, [pathname])
 
   // The one Lumen surface: the full-size Chat on /chat, the drawer beside any other section (Ranger's own chat page excepted;
   // its Apps catalog counts as a section). It is the same element in both, so going between them is a single smooth motion.
@@ -80,20 +86,54 @@ export function LumenDock() {
   useEffect(() => {
     if (!shown || onChat) return
     lumen.seedHistory()
-    if (sectionKey === lastAnnounced) return
-    lastAnnounced = sectionKey
+    if (!lumen.announce(sectionKey)) return
     if (appId) lumen.ask(`Looking at ${appName}, here’s what I’d improve:`, appIdeas(appName))
     else if (onRanger) lumen.ask('Looking at your apps, here’s what I’d improve:', APPS_CATALOG_IDEAS)
     else lumen.ask(`Looking at ${context.page}, here’s what I’d improve:`, context.ideas)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown, onChat, sectionKey])
 
+  // What Lumen can see right now (the page beside the drawer), shown in its header and kept current as the user moves around.
+  const form = useWODraft()
+  const viewing = form.open && pathname.startsWith('/work-orders') ? 'New Work Order'
+    : appId ? appName
+    : onRanger ? 'Apps'
+    : context.page !== 'UpKeep' ? context.page : null
+
+  // A chat draft can move to the full form (on the Work Orders page): the drawer lends the router.
+  useEffect(() => { woDraft.registerNavigate((path) => router.push(path)); return () => woDraft.registerNavigate(null) }, [router])
+
   const chat = useLumenChat({ context: onChat ? lumenContextFor('/') : context, appId, visible: shown && onChat })
   const { scrollRef, onScroll } = useLumenScroll(shown, messages.length)
   const expand = () => { lumen.setOrigin(pathname); router.push('/chat') }
   // What Lumen makes (an artifact, an app, a work order) shows up in the thread as a card; clicking the card opens it beside the chat.
-  const pick = (text: string) => chat.send(text, resultFor(text))
+  // A page flow Lumen is helping with (e.g. the New Work Order form) takes what the user sends first.
+  const pick = (text: string) => {
+    if (!text.trim() || chat.busy) return
+    if (lumen.handle(text.trim())) { lumen.setDraft(''); return }
+    // "Show me on-hold work orders": the answer is a list card in the chat (clicking it opens the filtered list).
+    const query = matchListQuery(text.trim())
+    if (query) { lumen.setDraft(''); answerListQuery(text.trim(), query); return }
+    // "I need to create a work order…": Lumen drafts it right here in the chat, no form.
+    if (woDraft.isCreateIntent(text.trim())) { lumen.setDraft(''); woDraft.startInChat(text.trim()); return }
+    chat.send(text, resultFor(text))
+  }
+  // Lumen never moves the right-hand side by itself: its cards do, when clicked. A created work order opens on Work Orders; a list opens
+  // the Work Orders list with its filter. Other cards (artifacts, apps) open beside the chat.
+  const openList = (filter: WorkOrderFilter) => {
+    setWorkOrderFilter(filter)
+    lumen.closePanel()
+    lumen.markAnnounced('/work-orders')   // the card is the context; no generic suggestions on arrival
+    if (pathname !== '/work-orders') router.push('/work-orders')
+  }
   const openCard = (card: LumenPanel) => {
+    if (card.kind === 'work-order' && card.workOrder && pathname !== '/work-orders') {
+      setWorkOrderFilter({})
+      lumen.markAnnounced('/work-orders')
+      pendingPanel.current = card
+      router.push('/work-orders')
+      return
+    }
     lumen.openPanel(card)   // on any page: the panel slides over the content beside the drawer, nothing is reloaded
   }
   if (panel) lastPanel.current = panel   // kept while the panel slides out, so it doesn't go blank mid-motion
@@ -115,15 +155,34 @@ export function LumenDock() {
       expanded={onChat && !panel}
       mascot={welcome ? undefined : <LumenBot size={80} wave={wave} noShadow />}
       headerActions={<LumenHeaderMenu />}
-      footer={<LumenComposer value={chat.draft} onChange={chat.setDraft} onSubmit={() => pick(chat.draft)} placeholder={appId ? `Tell me what to change in ${appName}…` : 'Ask anything'} disabled={chat.busy} large={onChat && !panel} />}
+      footer={<>{!onChat && <LumenStatusLine viewing={viewing} working={!form.working ? null : form.mode === 'form' ? 'Filling in New Work Order…' : 'Drafting a work order…'} />}<LumenComposer value={chat.draft} onChange={chat.setDraft} onSubmit={() => pick(chat.draft)} placeholder={appId ? `Tell me what to change in ${appName}…` : 'Ask anything'} disabled={chat.busy} large={onChat && !panel} /></>}
     >
       {welcome ? <LumenWelcome wave={wave} onPick={pick} /> : (
         <>
-          <LumenThread messages={messages} onPick={pick} onOpenCard={openCard} activeCard={panel?.title} />
+          <LumenThread messages={messages} onPick={pick} onOpenCard={openCard} onOpenList={openList} activeCard={panel?.title} />
         </>
       )}
     </LumenDrawer>
     {lastPanel.current && <LumenSidePanel panel={lastPanel.current} open={shown && !!panel} />}
     </>
   )
+}
+
+/** Lumen answers a list question (simulated): a beat of thinking, a line, and the matching work orders as a card. */
+function answerListQuery(text: string, query: WorkOrderQuery) {
+  lumen.post({ kind: 'user', text })
+  lumen.setBusy(true)
+  const thinking = lumen.post({ kind: 'thinking' })
+  window.setTimeout(() => {
+    lumen.remove(thinking)
+    lumen.setBusy(false)
+    const items = applyFilter(allWorkOrders(), query.filter)
+    if (items.length === 0) { lumen.post({ kind: 'lumen', text: `You don’t have any ${query.label} work orders right now.` }); return }
+    lumen.post({ kind: 'lumen', text: `You have ${items.length} ${query.label} work order${items.length === 1 ? '' : 's'}. Open the list to work with ${items.length === 1 ? 'it' : 'them'}.` })
+    const label = query.label.charAt(0).toUpperCase() + query.label.slice(1)
+    lumen.post({
+      kind: 'list', title: `${label} work orders`, filter: query.filter,
+      items: items.map((wo) => ({ number: wo.woNumber, title: wo.title, status: wo.status, priority: wo.priority, due: wo.dueDate })),
+    })
+  }, 1100)
 }

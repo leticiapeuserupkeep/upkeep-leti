@@ -1,22 +1,38 @@
 'use client'
 
-import { ArrowRight, BarChart3, Check, ClipboardList, LayoutGrid, ListChecks, Table2 } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, BarChart3, Check, ChevronDown, ClipboardList, Eye, Flag, ListFilter, LayoutGrid, ListChecks, Loader2, LogOut, Table2 } from 'lucide-react'
 import { LumenChip } from '@/app/components/ranger/LumenDrawer'
+import { LumenDraftCard } from '@/app/components/work-orders/LumenDraftCard'
 import { NovaText, NovaThinking, UserBubble } from '@/app/components/onboarding/nova/NovaPrimitives'
 import type { LumenMessage, LumenPanel } from '@/app/lib/lumen/conversation'
+import type { WorkOrderFilter } from '@/app/lib/workOrders'
 
 /** The messages of the ongoing Lumen conversation (see app/lib/lumen/conversation.ts). Chips under Lumen's last question send themselves. */
-export function LumenThread({ messages, onPick, onOpenCard, activeCard }: { messages: LumenMessage[]; onPick: (text: string) => void; onOpenCard: (card: LumenPanel) => void; activeCard?: string }) {
+export function LumenThread({ messages, onPick, onOpenCard, onOpenList, activeCard }: { messages: LumenMessage[]; onPick: (text: string) => void; onOpenCard: (card: LumenPanel) => void; onOpenList?: (filter: WorkOrderFilter) => void; activeCard?: string }) {
   return (
     <div className="flex flex-col gap-[var(--space-md)] px-[var(--space-lg)] py-[var(--space-md)]">
       {messages.map((m) => (
         <div key={m.id} className="nova-enter flex flex-col gap-[var(--space-sm)]">
           {m.kind === 'lumen' && <NovaText text={m.text} />}
+          {m.kind === 'lumen' && m.buttons && m.buttons.length > 0 && (
+            <div className="flex flex-wrap gap-[var(--space-xs)]">
+              {m.buttons.map((b, i) => (
+                <button key={b} type="button" onClick={() => onPick(b)} className={`h-9 cursor-pointer rounded-[var(--radius-xs)] px-3 text-[length:var(--font-size-base)] font-medium transition-colors duration-[var(--duration-fast)] ${i === 0 ? 'border-0 bg-[var(--color-accent-9)] text-white hover:bg-[var(--color-accent-10)]' : 'border border-[var(--color-border-neutral-hover)] bg-transparent text-[var(--color-text-default)] hover:bg-[var(--color-surface-neutral-soft-rest)]'}`}>
+                  {i === 0 && <Check size={14} aria-hidden className="-ml-0.5 mr-1 inline align-[-2px]" />}{b}
+                </button>
+              ))}
+            </div>
+          )}
           {m.kind === 'lumen' && m.chips && m.chips.length > 0 && (
             <div className="flex flex-wrap gap-[var(--space-xs)]">
               {m.chips.map((c) => <LumenChip key={c} onClick={() => onPick(c)}>{c}</LumenChip>)}
             </div>
           )}
+          {m.kind === 'context' && <ContextLine text={m.text} icon={m.icon} />}
+          {m.kind === 'draft' && <LumenDraftCard />}
+          {m.kind === 'list' && <LumenListCard title={m.title} items={m.items} onOpen={() => onOpenList?.(m.filter)} />}
+          {m.kind === 'activity' && <ActivityLog title={m.title} steps={m.steps} running={m.running} />}
           {m.kind === 'user' && <UserBubble>{m.text}</UserBubble>}
           {m.kind === 'thinking' && <NovaThinking labels={['Reading your request…', 'Working on it…']} />}
           {m.kind === 'card' && <LumenResultCard card={m.panel} active={activeCard === m.panel.title} onOpen={() => onOpenCard(m.panel)} />}
@@ -28,6 +44,73 @@ export function LumenThread({ messages, onPick, onOpenCard, activeCard }: { mess
           )}
         </div>
       ))}
+    </div>
+  )
+}
+
+const PRIORITY_FLAG: Record<string, string> = { High: 'var(--color-error)', Medium: 'var(--color-warning)', Low: 'var(--color-success)', None: 'var(--color-neutral-6)' }
+
+/** Work orders answering a question, listed inline (scrolls past ~5). Clicking it opens the Work Orders list with the same filter. */
+function LumenListCard({ title, items, onOpen }: { title: string; items: Array<{ number: string; title: string; status: string; priority: string; due?: string }>; onOpen: () => void }) {
+  return (
+    <div className="lumen-card group flex w-full flex-col rounded-[var(--radius-sm)] text-left">
+      <button type="button" onClick={onOpen} aria-label={`Open ${title} in Work Orders`} className="flex cursor-pointer items-center gap-[var(--space-sm)] p-[var(--space-md)] pb-[var(--space-sm)] text-left">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)]" style={{ background: 'color-mix(in srgb, #710bff 12%, #fff)', color: '#710bff' }}><ListFilter size={16} aria-hidden /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[length:var(--font-size-base)] font-semibold text-[var(--color-text-default)]">{title}</span>
+          <span className="block truncate text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">{items.length} work order{items.length === 1 ? '' : 's'} · open in Work Orders</span>
+        </span>
+        <ArrowRight size={16} aria-hidden className="shrink-0 text-[var(--color-text-default)] transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5" />
+      </button>
+      <ul className="m-0 max-h-[196px] list-none overflow-y-auto border-t border-[var(--color-border-neutral-rest)] p-0">
+        {items.map((wo) => (
+          <li key={wo.number}>
+            <button type="button" onClick={onOpen} className="flex w-full cursor-pointer items-center gap-[var(--space-sm)] border-b border-[var(--color-border-neutral-rest)] px-[var(--space-md)] py-2 text-left last:border-b-0 hover:bg-[var(--color-surface-neutral-soft-rest)]">
+              <Flag size={12} aria-label={`${wo.priority} priority`} fill="currentColor" className="shrink-0" style={{ color: PRIORITY_FLAG[wo.priority] ?? PRIORITY_FLAG.None }} />
+              <span className="w-8 shrink-0 text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">#{wo.number}</span>
+              <span className="min-w-0 flex-1 truncate text-[length:var(--font-size-sm)] text-[var(--color-text-default)]">{wo.title}</span>
+              {wo.due && <span className="shrink-0 text-[12px] text-[var(--color-text-muted)]">{wo.due.replace(/, \d{4}$/, '')}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** What Lumen can see, as a quiet divider (like Claude's "Ran a command" lines). */
+function ContextLine({ text, icon }: { text: string; icon: 'view' | 'leave' }) {
+  const Icon = icon === 'view' ? Eye : LogOut
+  return (
+    <div className="flex items-center gap-[var(--space-sm)] py-1 text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">
+      <span className="h-px flex-1 bg-[var(--color-border-neutral-rest)]" />
+      <span className="inline-flex items-center gap-1.5"><Icon size={13} aria-hidden />{text}</span>
+      <span className="h-px flex-1 bg-[var(--color-border-neutral-rest)]" />
+    </div>
+  )
+}
+
+/** Lumen's work on the page, step by step. Open while it runs; afterwards a one-line summary that expands. */
+function ActivityLog({ title, steps, running }: { title: string; steps: Array<{ label: string; value: string }>; running: boolean }) {
+  const [expanded, setExpanded] = useState(true)
+  const showSteps = running || expanded
+  return (
+    <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-neutral-rest)] bg-[var(--color-surface-neutral-soft-rest)]">
+      <button type="button" onClick={() => !running && setExpanded((e) => !e)} aria-expanded={showSteps} className="flex w-full cursor-pointer items-center gap-[var(--space-sm)] border-0 bg-transparent px-[var(--space-md)] py-2 text-left text-[length:var(--font-size-sm)] font-medium text-[var(--color-text-default)]">
+        {running ? <Loader2 size={14} aria-hidden className="animate-spin text-[#710bff]" /> : <Check size={14} aria-hidden className="text-[var(--color-success)]" />}
+        <span className="flex-1">{title}</span>
+        {!running && <ChevronDown size={14} aria-hidden className={`text-[var(--color-icon-muted)] transition-transform duration-[var(--duration-fast)] ${showSteps ? 'rotate-180' : ''}`} />}
+      </button>
+      {showSteps && steps.length > 0 && (
+        <ul className="m-0 flex list-none flex-col gap-1 border-t border-[var(--color-border-neutral-rest)] px-[var(--space-md)] py-2">
+          {steps.map((s) => (
+            <li key={s.label} className="nova-enter flex items-baseline gap-2 text-[length:var(--font-size-sm)]">
+              <span className="w-[112px] shrink-0 text-[var(--color-text-muted)]">{s.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[var(--color-text-default)]">{s.value}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

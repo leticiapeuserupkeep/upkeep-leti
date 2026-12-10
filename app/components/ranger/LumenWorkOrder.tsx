@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { Bookmark, ChevronDown, CircleDashed, Copy, Flag, Image as ImageIcon, MoreHorizontal, Pencil, Play, Plus, SquareArrowOutUpRight, X } from 'lucide-react'
 import { Button, IconButton, Switch } from '@/app/components/ui'
-import { lumen } from '@/app/lib/lumen/conversation'
+import { lumen, type LumenWorkOrderData } from '@/app/lib/lumen/conversation'
 
 /**
  * A work order as it looks in the CMS (header with id, actions, status and timer; title; tabs; Details / Assignment / Images sections),
@@ -11,7 +11,17 @@ import { lumen } from '@/app/lib/lumen/conversation'
  */
 const TABS = ['Details', 'Assignment', 'Images', 'Tasks', 'Time', 'Parts', 'Costs', 'Files', 'Links', 'Feedback', 'Activity']
 
-export function LumenWorkOrder({ id }: { id: string }) {
+/** The placeholder work order (the pure-chat flow); a work order made from the form passes its own fields. */
+const PLACEHOLDER: Omit<LumenWorkOrderData, 'id'> = {
+  title: 'Replace conveyor belt #3', description: 'Belt shows wear along the edge and is slipping under load. Replace the belt and check the tensioner before the next shift.',
+  priority: 'High', category: 'Damage', location: 'Main Campus · Building A', asset: 'Conveyor #3', assignee: 'Unassigned',
+  due: 'Dec 12, 2026 07:00 AM', duration: '2 h', createdBy: 'Lumen',
+}
+const FLAG: Record<string, string> = { High: 'text-[var(--color-danger)]', Medium: 'text-[var(--color-warning)]', Low: 'text-[var(--color-success)]', None: 'text-[var(--color-neutral-6)]' }
+
+export function LumenWorkOrder({ id, data }: { id: string; data?: LumenWorkOrderData }) {
+  const wo = data ?? PLACEHOLDER
+  const created = data ? new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Dec 9, 2026 05:01 AM'
   const [tab, setTab] = useState('Details')
   const sections = useRef<Record<string, HTMLElement | null>>({})
   const go = (name: string) => { setTab(name); sections.current[name]?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
@@ -36,9 +46,9 @@ export function LumenWorkOrder({ id }: { id: string }) {
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-[1000px] flex-col px-[var(--space-lg)] pb-[var(--space-xl)] pt-[var(--space-lg)]">
-          <h2 className="m-0 text-[length:var(--font-size-xl)] font-semibold text-[var(--color-text-default)]">Replace conveyor belt #3</h2>
+          <h2 className="m-0 text-[length:var(--font-size-xl)] font-semibold text-[var(--color-text-default)]">{wo.title}</h2>
           <p className="m-0 mt-[var(--space-sm)] border-b border-[var(--color-border-neutral-rest)] pb-[var(--space-lg)] text-[length:var(--font-size-base)] text-[var(--color-text-muted)]">
-            Belt shows wear along the edge and is slipping under load. Replace the belt and check the tensioner before the next shift.
+            {wo.description || 'No description'}
           </p>
 
           <nav className="sticky top-0 z-10 -mx-[var(--space-lg)] flex gap-[var(--space-lg)] overflow-x-auto border-b border-[var(--color-border-neutral-rest)] bg-[var(--color-surface-panel)] px-[var(--space-lg)]" aria-label="Work order sections">
@@ -49,20 +59,20 @@ export function LumenWorkOrder({ id }: { id: string }) {
 
           <Section name="Details" refs={sections}>
             <Rows>
-              <Row label="Location"><Link>Main Campus · Building A</Link></Row>
-              <Row label="Asset"><Link>Conveyor #3</Link><Pill>Operational</Pill></Row>
-              <Row label="Priority"><Flag size={14} aria-hidden className="text-[var(--color-danger)]" fill="currentColor" /><span>High</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
-              <Row label="Estimated duration"><span>2 h</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
-              <Row label="Due date"><span>Dec 12, 2026 07:00 AM</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
-              <Row label="Created"><span>Dec 9, 2026 05:01 AM</span><span className="text-[var(--color-text-muted)]">by</span><Link>Lumen</Link></Row>
-              <Row label="Last updated"><span>Dec 9, 2026 05:01 AM</span><span className="text-[var(--color-text-muted)]">by</span><Link>Lumen</Link></Row>
+              <Row label="Location">{wo.location ? <Link>{wo.location}</Link> : <span className="text-[var(--color-text-muted)]">None</span>}</Row>
+              <Row label="Asset">{wo.asset ? <><Link>{wo.asset}</Link><Pill>Operational</Pill></> : <span className="text-[var(--color-text-muted)]">None</span>}</Row>
+              <Row label="Priority"><Flag size={14} aria-hidden className={FLAG[wo.priority] ?? FLAG.None} fill="currentColor" /><span>{wo.priority}</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
+              <Row label="Estimated duration"><span>{wo.duration || '—'}</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
+              <Row label="Due date"><span>{wo.due || 'No due date'}</span><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
+              <Row label="Created"><span>{created}</span><span className="text-[var(--color-text-muted)]">by</span><Link>Lumen</Link></Row>
+              <Row label="Last updated"><span>{created}</span><span className="text-[var(--color-text-muted)]">by</span><Link>Lumen</Link></Row>
               <Row label="Closeout notes"><button type="button" className="flex h-6 cursor-pointer items-center gap-1 rounded-[var(--radius-2xs)] border-0 bg-[var(--color-surface-neutral-soft-rest)] px-2 text-[length:var(--font-size-sm)] text-[var(--color-text-default)]"><Plus size={12} aria-hidden />Add</button></Row>
             </Rows>
           </Section>
 
           <Section name="Assignment" refs={sections}>
             <Rows>
-              <Row label="Primary"><Link>Unassigned</Link><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
+              <Row label="Primary"><Link>{wo.assignee}</Link><ChevronDown size={12} aria-hidden className="text-[var(--color-icon-muted)]" /></Row>
               <div className="flex flex-col gap-1 border-t border-dashed border-[var(--color-border-neutral-rest)] px-[var(--space-md)] py-3">
                 <div className="flex items-center justify-between"><span className="text-[length:var(--font-size-sm)] font-medium uppercase tracking-[0.02em] text-[var(--color-text-muted)]">Provider portal</span><span className="flex items-center gap-2"><SquareArrowOutUpRight size={14} aria-hidden className="text-[var(--color-icon-muted)]" /><Switch checked={false} onCheckedChange={() => {}} size="sm" disabled aria-label="Provider portal" /></span></div>
                 <p className="m-0 text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">Provider Portal can only be turned on when at least one assigned worker is a provider or vendor.</p>

@@ -23,6 +23,7 @@ import type { PlanId } from '@/app/lib/billing/plans'
 import { TrialBadge } from '@/app/components/dashboard/TrialBadge'
 import { RANGER_SCREENS, rangerScreenFromPath } from '@/app/lib/ranger/screens'
 import { sendRangerCommand, useRangerNav } from '@/app/lib/ranger/bridge'
+import { woDraft } from '@/app/lib/lumen/workOrderDraft'
 
 import { runtimeSensors } from '@/app/lib/edge-data'
 import { sites } from '@/app/lib/mock-data'
@@ -134,8 +135,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     router.push('/work-orders')
   }
   const isWorkOrdersEmptyOnboarding = isWorkOrders && setup.workOrderLanding
-  // Empty list: no view switcher or table toolbar, just the empty state.
-  const isWorkOrdersEmpty = isWorkOrdersEmptyOnboarding || (isWorkOrders && setup.counts.workOrders === 0)
+  // Empty list: no view switcher or table toolbar, just the empty state. (The list opens with seeded work orders now, so only the
+  // onboarding landing is empty; the setup counter only counts what the user made.)
+  const isWorkOrdersEmpty = isWorkOrdersEmptyOnboarding
   const isFleetDetail = /^\/fleet\/vehicles\/[^/]+/.test(pathname)
   const isScheduler = pathname.startsWith('/scheduler')
   // Paid sections open during the trial: the header says which plan keeps them.
@@ -244,7 +246,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       if (isWorkOrdersEmpty) return <div id="page-header-actions" className="flex items-center gap-[var(--space-sm)]" />
       return (
         <>
-          <Button variant="primary" size="md">
+          <Button variant="primary" size="md" onClick={() => woDraft.openForm()}>
             <Plus size={14} />
             New Work Order
           </Button>

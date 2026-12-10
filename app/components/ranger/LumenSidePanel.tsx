@@ -49,7 +49,7 @@ export function LumenSidePanel({ panel, open }: { panel: LumenPanel; open: boole
     >
       {/* switching to another artifact or app while the chat stays: the content is replaced with a fade */}
       <div key={`${panel.title}:${ready}`} className="lumen-fade-in flex min-h-0 flex-1 flex-col">
-      {!ready ? <PanelSkeleton panel={panel} /> : panel.kind === 'work-order' ? <LumenWorkOrder id="WO-009" /> : (
+      {!ready ? <PanelSkeleton panel={panel} /> : panel.kind === 'work-order' ? <LumenWorkOrder id={panel.workOrder?.id ?? 'WO-009'} data={panel.workOrder} /> : (
       <>
       <header className="flex items-center justify-between gap-[var(--space-md)] border-b border-[var(--color-border-neutral-rest)] px-[var(--space-lg)] py-[var(--space-md)]">
         <div className="min-w-0">
