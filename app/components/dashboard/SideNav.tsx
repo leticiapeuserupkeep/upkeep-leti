@@ -111,7 +111,7 @@ const sections: NavSection[] = [
     defaultClosed: true,
     items: [
       { label: 'Parts & Inventory', icon: Package, href: '/parts' },
-      { label: 'Purchase Orders', icon: ScrollText },
+      { label: 'Purchase Orders', icon: ScrollText, href: '/procurement' },
       { label: 'Vendors & Customers', icon: Building2 },
     ],
   },

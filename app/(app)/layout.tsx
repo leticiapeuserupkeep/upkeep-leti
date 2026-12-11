@@ -23,6 +23,7 @@ import type { PlanId } from '@/app/lib/billing/plans'
 import { TrialBadge } from '@/app/components/dashboard/TrialBadge'
 import { RANGER_SCREENS, rangerScreenFromPath } from '@/app/lib/ranger/screens'
 import { sendRangerCommand, useRangerNav } from '@/app/lib/ranger/bridge'
+import { prDraft } from '@/app/lib/lumen/purchaseRequest'
 import { woDraft } from '@/app/lib/lumen/workOrderDraft'
 
 import { runtimeSensors } from '@/app/lib/edge-data'
@@ -54,6 +55,7 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/aimates')) return 'Agents'
   if (pathname.startsWith('/assets')) return 'Assets'
   if (pathname.startsWith('/parts')) return 'Inventory'
+  if (pathname.startsWith('/procurement')) return 'Procurement'
   if (pathname.startsWith('/onboarding')) return 'Welcome'
   if (pathname.startsWith('/locations')) return 'Locations'
   return 'Dashboard'
@@ -256,6 +258,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </>
       )
     }
+    if (pathname.startsWith('/procurement')) {
+      return (
+        <Button variant="primary" size="md" onClick={() => prDraft.newBlank()}>
+          <Plus size={14} />
+          New Purchase Request
+        </Button>
+      )
+    }
     if (isPMList) {
       return (
         <Button variant="primary" size="md" asChild>
@@ -323,7 +333,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             onTimeRangeChange={setTimeRange}
             onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
             sites={sites}
-            minimal={isWelcome || isRanger || pathname === '/chat' || pathname.startsWith('/locations') || pathname.startsWith('/assets') || pathname.startsWith('/parts') || isEdge || isStudioSection || pathname.startsWith('/exports') || pathname.startsWith('/files') || isWorkOrders || pathname.startsWith('/scheduler') || isPMList}
+            minimal={isWelcome || isRanger || pathname === '/chat' || pathname.startsWith('/locations') || pathname.startsWith('/assets') || pathname.startsWith('/parts') || pathname.startsWith('/procurement') || isEdge || isStudioSection || pathname.startsWith('/exports') || pathname.startsWith('/files') || isWorkOrders || pathname.startsWith('/scheduler') || isPMList}
             backHref={isRuntimeDetail ? '/edge/runtime' : undefined}
             onClose={lumenState.open && pathname !== '/chat' ? () => { lumen.setOrigin(null); router.push('/chat') } : undefined}
             afterTitle={isEdgeSensors ? (
@@ -367,7 +377,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   )
                 })}
               </div>
-            ) : pathname.startsWith('/parts') ? (
+            ) : pathname.startsWith('/parts') || pathname.startsWith('/procurement') ? (
               <div id="page-after-title" className="flex items-center self-stretch" />
             ) : sectionPlan ? (
               <PlanTag plan={sectionPlan} />

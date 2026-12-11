@@ -1,11 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, BarChart3, Check, ChevronDown, ClipboardList, Eye, Flag, ListFilter, LayoutGrid, ListChecks, Loader2, LogOut, Table2 } from 'lucide-react'
+import { AlertCircle, ArrowRight, BarChart3, Check, CheckCircle2, ChevronDown, ClipboardList, Eye, FileWarning, Flag, ListFilter, Lightbulb, Send, ShoppingCart, ScrollText, LayoutGrid, ListChecks, Loader2, LogOut, Table2 } from 'lucide-react'
 import { LumenChip } from '@/app/components/ranger/LumenDrawer'
 import { LumenDraftCard } from '@/app/components/work-orders/LumenDraftCard'
+import { LumenPRCard } from '@/app/components/procurement/LumenPRCard'
+import { lumen } from '@/app/lib/lumen/conversation'
 import { NovaText, NovaThinking, UserBubble } from '@/app/components/onboarding/nova/NovaPrimitives'
-import type { LumenMessage, LumenPanel } from '@/app/lib/lumen/conversation'
+import type { LumenLinkIcon, LumenMessage, LumenPanel } from '@/app/lib/lumen/conversation'
 import type { WorkOrderFilter } from '@/app/lib/workOrders'
 
 /** The messages of the ongoing Lumen conversation (see app/lib/lumen/conversation.ts). Chips under Lumen's last question send themselves. */
@@ -31,6 +33,8 @@ export function LumenThread({ messages, onPick, onOpenCard, onOpenList, activeCa
           )}
           {m.kind === 'context' && <ContextLine text={m.text} icon={m.icon} />}
           {m.kind === 'draft' && <LumenDraftCard />}
+          {m.kind === 'pr-draft' && <LumenPRCard />}
+          {m.kind === 'link' && <LumenLinkCard m={m} />}
           {m.kind === 'list' && <LumenListCard title={m.title} items={m.items} onOpen={() => onOpenList?.(m.filter)} />}
           {m.kind === 'activity' && <ActivityLog title={m.title} steps={m.steps} running={m.running} />}
           {m.kind === 'user' && <UserBubble>{m.text}</UserBubble>}
@@ -45,6 +49,39 @@ export function LumenThread({ messages, onPick, onOpenCard, onOpenList, activeCa
         </div>
       ))}
     </div>
+  )
+}
+
+const LINK_ICON: Record<LumenLinkIcon, typeof ArrowRight> = { request: ShoppingCart, quotes: Send, insights: Lightbulb, invoice: FileWarning, list: ListFilter, po: ScrollText }
+
+/** Something Lumen made that has a page behind it: a short summary here; clicking it shows it in depth on the right (its action). */
+function LumenLinkCard({ m }: { m: Extract<LumenMessage, { kind: 'link' }> }) {
+  const tone = TONES[m.tone ?? 'brand'].fg
+  const Icon = LINK_ICON[m.icon]
+  return (
+    <button type="button" onClick={() => lumen.runAction(m.action)} aria-label={`Open ${m.title}`} className="lumen-card group flex w-full cursor-pointer flex-col rounded-[var(--radius-sm)] text-left active:scale-[0.995]">
+      <span className="flex items-center gap-[var(--space-sm)] p-[var(--space-md)] pb-[var(--space-sm)]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-xs)]" style={{ background: `color-mix(in srgb, ${tone} 13%, #fff)`, color: tone }}><Icon size={16} aria-hidden /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[length:var(--font-size-base)] font-semibold leading-5 text-[var(--color-text-default)]">{m.title}</span>
+          {m.subtitle && <span className="block truncate text-[length:var(--font-size-sm)] text-[var(--color-text-muted)]">{m.subtitle}</span>}
+        </span>
+        <ArrowRight size={16} aria-hidden className="shrink-0 text-[var(--color-text-default)] transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5" />
+      </span>
+      {m.rows && m.rows.length > 0 && (
+        <span className="flex max-h-[196px] flex-col overflow-y-auto border-t border-[var(--color-border-neutral-rest)]">
+          {m.rows.map((r) => (
+            <span key={r.label} className="flex items-start gap-[var(--space-sm)] border-b border-[var(--color-border-neutral-rest)] px-[var(--space-md)] py-1.5 text-[length:var(--font-size-sm)] last:border-b-0">
+              {r.tone === 'ok' ? <CheckCircle2 size={13} aria-hidden className="mt-[3px] shrink-0 text-[var(--color-success)]" />
+                : r.tone ? <AlertCircle size={13} aria-hidden className="mt-[3px] shrink-0" style={{ color: TONES.warning.fg }} />
+                : <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--color-neutral-7)]" aria-hidden />}
+              <span className="min-w-0 flex-1 text-[var(--color-text-default)]">{r.label}</span>
+              {r.value && <span className="max-w-[45%] shrink-0 text-right text-[12px] leading-5 text-[var(--color-text-muted)]">{r.value}</span>}
+            </span>
+          ))}
+        </span>
+      )}
+    </button>
   )
 }
 

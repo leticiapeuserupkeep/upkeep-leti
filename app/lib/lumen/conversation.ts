@@ -20,6 +20,14 @@ export type LumenMessage =
   /** Work orders matching a question ("on-hold work orders"), listed inline; clicking it opens the Work Orders list with that filter. */
   | { id: number; kind: 'list'; title: string; filter: WorkOrderFilter; items: Array<{ number: string; title: string; status: string; priority: string; due?: string }> }
   | { id: number; kind: 'activity'; title: string; steps: Array<{ label: string; value: string }>; running: boolean }
+  /** A purchase request Lumen is drafting in the chat: drawn live from its store (app/lib/lumen/purchaseRequest.ts). */
+  | { id: number; kind: 'pr-draft' }
+  /**
+   * Anything Lumen hands back that has a page behind it (a quote request, an invoice check, a list…). The card is a compact summary;
+   * clicking it runs `action`, which shows the same thing in depth on the right. Sections register their actions (see registerAction):
+   * this is how Lumen moves the page, never on its own.
+   */
+  | { id: number; kind: 'link'; action: string; title: string; subtitle?: string; icon: LumenLinkIcon; tone?: 'brand' | 'warning' | 'danger'; rows?: LumenLinkRow[] }
   | { id: number; kind: 'user'; text: string }
   | { id: number; kind: 'thinking' }
   | { id: number; kind: 'done'; text: string; label: string }
@@ -39,6 +47,14 @@ interface LumenState {
   /** What the full-page Chat shows to the right of the conversation, if anything. */
   panel: LumenPanel | null
 }
+
+export type LumenLinkIcon = 'request' | 'quotes' | 'insights' | 'invoice' | 'list' | 'po'
+/** One line of a link card: a label and a value, optionally flagged (ok = checked, warn = needs a look, danger = a problem). */
+export interface LumenLinkRow { label: string; value?: string; tone?: 'ok' | 'warn' | 'danger' }
+
+/* ── Card actions and navigation: how a clicked card shows its content on the right ── */
+const actions = new Map<string, (arg: string) => void>()
+let navigator: ((path: string) => void) | null = null
 
 /** Something Lumen opens beside the conversation: a generated artifact or a small app. */
 export interface LumenPanel {
@@ -154,7 +170,19 @@ export const lumen = {
   patch(id: number, fn: (m: LumenMessage) => LumenMessage) { set({ messages: state.messages.map((m) => (m.id === id ? fn(m) : m)) }) },
   remove(id: number) { set({ messages: state.messages.filter((m) => m.id !== id) }) },
   setBusy(busy: boolean) { set({ busy }) },
+  /** A section says what its cards do when clicked: `key` is the action's prefix ("proc" handles "proc:quotes", "proc:po:108"…). */
+  registerAction(key: string, fn: (arg: string) => void) { actions.set(key, fn) },
+  runAction(action: string) {
+    const i = action.indexOf(':')
+    const key = i < 0 ? action : action.slice(0, i)
+    actions.get(key)?.(i < 0 ? '' : action.slice(i + 1))
+  },
+  /** The drawer registers the router, so card actions can bring the user to a page. */
+  setNavigator(fn: ((path: string) => void) | null) { navigator = fn },
+  go(path: string) { if (typeof window !== 'undefined' && window.location.pathname !== path) navigator?.(path) },
   setHandler(fn: ((text: string) => boolean) | null) { handler = fn },
+  currentHandler() { return handler },
+  isBusy() { return state.busy },
   /** Offers what the user sent to the current handler; true if it took it. */
   handle(text: string) { return handler ? handler(text) : false },
   /** Lumen's per-section suggestions: true the first time for a key (then it's marked). */

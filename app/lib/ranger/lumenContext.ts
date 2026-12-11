@@ -16,6 +16,8 @@ const CONTEXTS: Array<{ prefix: string } & LumenPageContext> = [
     asks: ['Watch for equipment failures and prepare the next steps', 'Which sensors look abnormal?'] },
   { prefix: '/fleet', ideas: ['Sort vehicles by next service due', 'Add a fuel cost trend', 'Flag vehicles with overdue inspections'], page: 'Fleet', blurb: 'I can help with your vehicles.',
     asks: ['Which vehicles are due for service?', 'Track overdue inspections and draft follow-ups'] },
+  { prefix: '/procurement', ideas: ['Show POs waiting for my approval', 'Check this month’s invoices against their quotes'], page: 'Procurement', blurb: 'I can draft requests, get quotes and check invoices.',
+    asks: ['Show POs waiting for my approval', 'We need 2 seal kits for the Line 3 compressor by Friday'] },
   { prefix: '/studio', ideas: ['Start from a template instead of a blank app', 'Add a chart to the app', 'Simplify the app’s first screen'], page: 'Studio', blurb: 'I can help you build.', asks: ['Show me all cards', 'Build an app for downtime'] },
 ]
 

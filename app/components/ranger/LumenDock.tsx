@@ -12,6 +12,8 @@ import { LumenComposer, LumenBot, LumenDrawer, LumenHeaderMenu, LumenStatusLine 
 import { LumenSidePanel } from '@/app/components/ranger/LumenSidePanel'
 import { LumenWelcome } from '@/app/components/ranger/LumenWelcome'
 import { useWODraft, woDraft } from '@/app/lib/lumen/workOrderDraft'
+import { answerProcQuery, isPurchaseIntent, matchProcQuery, prDraft, procurementArrival } from '@/app/lib/lumen/purchaseRequest'
+import { useProcurement } from '@/app/lib/procurement'
 import { allWorkOrders, applyFilter, matchListQuery, setWorkOrderFilter, type WorkOrderFilter, type WorkOrderQuery } from '@/app/lib/workOrders'
 
 /** True while the page itself shows an AI box (anything marked data-ai-composer, e.g. Nova's panel), so Lumen's drawer steps aside. */
@@ -89,19 +91,28 @@ export function LumenDock() {
     if (!lumen.announce(sectionKey)) return
     if (appId) lumen.ask(`Looking at ${appName}, here’s what I’d improve:`, appIdeas(appName))
     else if (onRanger) lumen.ask('Looking at your apps, here’s what I’d improve:', APPS_CATALOG_IDEAS)
+    else if (pathname.startsWith('/procurement')) procurementArrival()   // what needs attention here, as cards
     else lumen.ask(`Looking at ${context.page}, here’s what I’d improve:`, context.ideas)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown, onChat, sectionKey])
 
   // What Lumen can see right now (the page beside the drawer), shown in its header and kept current as the user moves around.
   const form = useWODraft()
+  const proc = useProcurement()
+  const onProcurement = pathname.startsWith('/procurement')
   const viewing = form.open && pathname.startsWith('/work-orders') ? 'New Work Order'
+    : onProcurement && proc.view.kind === 'request' ? (proc.quotesOpen ? 'Request quotes' : 'New Purchase Request')
+    : onProcurement && proc.view.kind === 'po' ? proc.view.id
     : appId ? appName
     : onRanger ? 'Apps'
     : context.page !== 'UpKeep' ? context.page : null
 
   // A chat draft can move to the full form (on the Work Orders page): the drawer lends the router.
-  useEffect(() => { woDraft.registerNavigate((path) => router.push(path)); return () => woDraft.registerNavigate(null) }, [router])
+  useEffect(() => {
+    woDraft.registerNavigate((path) => router.push(path))
+    lumen.setNavigator((path) => router.push(path))
+    return () => { woDraft.registerNavigate(null); lumen.setNavigator(null) }
+  }, [router])
 
   const chat = useLumenChat({ context: onChat ? lumenContextFor('/') : context, appId, visible: shown && onChat })
   const { scrollRef, onScroll } = useLumenScroll(shown, messages.length)
@@ -115,6 +126,10 @@ export function LumenDock() {
     const query = matchListQuery(text.trim())
     if (query) { lumen.setDraft(''); answerListQuery(text.trim(), query); return }
     // "I need to create a work order…": Lumen drafts it right here in the chat, no form.
+    // Procurement: "which POs are waiting for my approval?" → a list card; "we need 2 seal kits…" → a purchase request drafted in the chat.
+    const procQuery = matchProcQuery(text.trim())
+    if (procQuery) { lumen.setDraft(''); void answerProcQuery(text.trim(), procQuery); return }
+    if (isPurchaseIntent(text.trim())) { lumen.setDraft(''); prDraft.start(text.trim()); return }
     if (woDraft.isCreateIntent(text.trim())) { lumen.setDraft(''); woDraft.startInChat(text.trim()); return }
     chat.send(text, resultFor(text))
   }
