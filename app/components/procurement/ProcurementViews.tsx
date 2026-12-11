@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { AlertCircle, ArrowLeft, CheckCircle2, Circle, Send, Sparkles, X } from 'lucide-react'
 import { Button, IconButton } from '@/app/components/ui'
+import { useFullPageTakeover } from '@/app/components/ranger/LumenDrawer'
 import { formatNeedBy, prChecks, prDraft, prTotal, usePRDraft, approveQuotedAmount, type PRField, type Source } from '@/app/lib/lumen/purchaseRequest'
 import { INVOICE_CHECK, PROVIDERS, money, procurement, useProcurement, type PORow, type POStatus } from '@/app/lib/procurement'
 
@@ -81,11 +82,12 @@ function Row({ r, highlighted }: { r: PORow; highlighted: boolean }) {
   )
 }
 
-/* ── A full-content overlay (the request, the PO): over the list, beside the Lumen drawer ── */
+/* ── A full-page takeover (the request, the PO): covers the app nav, beside the Lumen drawer ── */
 
 function Overlay({ label, children }: { label: string; children: ReactNode }) {
+  useFullPageTakeover(true)
   return (
-    <section aria-label={label} className="lumen-fade-in fixed bottom-0 right-0 top-0 z-40 flex flex-col bg-[var(--surface-canvas)]" style={{ left: 'calc(var(--sidebar-w, 344px) + var(--lumen-drawer-w, 0px))', transition: 'left 420ms cubic-bezier(0.32, 0.72, 0, 1)' }}>
+    <section aria-label={label} className="lumen-fade-in fixed bottom-0 right-0 top-0 z-[45] flex flex-col bg-[var(--surface-canvas)]" style={{ left: 'var(--lumen-drawer-w, 0px)', transition: 'left 420ms cubic-bezier(0.32, 0.72, 0, 1)' }}>
       {children}
     </section>
   )

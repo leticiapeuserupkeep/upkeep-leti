@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { Flag, ImagePlus, Sparkles, X } from 'lucide-react'
+import { useFullPageTakeover } from '@/app/components/ranger/LumenDrawer'
 import { Button, IconButton } from '@/app/components/ui'
 import {
   ASSETS, ASSIGNEES, CATEGORIES, DURATIONS, FIELD_LABELS, LOCATIONS, PRIORITIES,
@@ -40,6 +41,7 @@ export function CreateWorkOrderForm() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
+  useFullPageTakeover(open)
   if (!mounted) return null
 
   const filledByLumen = byLumen.length
@@ -48,9 +50,9 @@ export function CreateWorkOrderForm() {
   return (
     <section
       aria-label="New work order"
-      className="fixed bottom-0 right-0 top-0 z-40 flex flex-col bg-[var(--surface-canvas)]"
+      className="fixed bottom-0 right-0 top-0 z-[45] flex flex-col bg-[var(--surface-canvas)]"
       style={{
-        left: 'calc(var(--sidebar-w, 344px) + var(--lumen-drawer-w, 0px))',
+        left: 'var(--lumen-drawer-w, 0px)',
         opacity: shown ? 1 : 0,
         transform: shown ? 'translateY(0)' : 'translateY(12px)',
         transition: 'left 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms ease, transform 320ms cubic-bezier(0.32, 0.72, 0, 1)',

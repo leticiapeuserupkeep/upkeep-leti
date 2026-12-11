@@ -63,6 +63,18 @@ export function useLumenDrawerSpace(open: boolean) {
 }
 
 /** A Lumen mascot (the 3D assistant on a transparent page). `wave` bumps to make it wave. */
+/** A full-page takeover (create forms, record views) covers the app nav; while one is open the Lumen drawer sits at the left edge. */
+let takeovers = 0
+export function useFullPageTakeover(active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const root = document.documentElement
+    takeovers++
+    root.style.setProperty('--lumen-drawer-left', '0px')
+    return () => { if (--takeovers <= 0) { takeovers = 0; root.style.removeProperty('--lumen-drawer-left') } }
+  }, [active])
+}
+
 export function LumenBot({ size, still = false, wave = 0, noShadow = false }: { size: number; still?: boolean; wave?: number; noShadow?: boolean }) {
   const ref = useRef<HTMLIFrameElement>(null)
   useEffect(() => {
@@ -156,10 +168,10 @@ export function LumenDrawer({ open, onClose, onExpand, scrollRef, onScroll, head
       className="fixed z-50 flex flex-col border-r border-solid"
       // Revealed from the left edge. The same element grows from the drawer to the full-size Chat and back, so collapsing is one motion.
       style={{
-        left: 'var(--sidebar-w, 344px)',
+        left: 'var(--lumen-drawer-left, var(--sidebar-w, 344px))',
         top: expanded ? 60 : 0,
         height: expanded ? 'calc(100% - 60px)' : '100%',
-        width: expanded ? 'calc(100vw - var(--sidebar-w, 344px))' : width,
+        width: expanded ? 'calc(100vw - var(--lumen-drawer-left, var(--sidebar-w, 344px)))' : width,
         maxWidth: expanded ? 'none' : '92vw',
         borderRightColor: expanded ? 'transparent' : 'var(--color-border-neutral-rest)',
         clipPath: open ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
